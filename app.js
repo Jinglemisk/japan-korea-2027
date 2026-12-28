@@ -5,6 +5,8 @@
   const DEFAULT_STATE = {
     currency: "EUR",
     tryRate: DATA.meta.fx.TRY,
+    countryFilter: "all",
+    regionFilter: "all",
     statusFilter: "all",
     search: "",
     flightRouteId: "route-b",
@@ -456,10 +458,16 @@
     `;
   }
 
+  function getCountry(region) {
+    return region === "Seoul" ? "korea" : "japan";
+  }
+
   function filterItems(list) {
     const q = state.search.trim().toLowerCase();
     return list.filter(it => {
       const st = getStatus(it.id);
+      if (state.countryFilter !== "all" && getCountry(it.region) !== state.countryFilter) return false;
+      if (state.regionFilter !== "all" && it.region !== state.regionFilter) return false;
       if (state.statusFilter !== "all" && st !== state.statusFilter) return false;
       if (q) {
         const hay = [it.title, it.subtitle, it.summary, it.subtag, it.region, it.dateAnchor, ...(it.details || [])]
@@ -472,6 +480,19 @@
 
   function renderMain() {
     const items = allItems();
+    const countries = [
+      { id: "all", label: "All" },
+      { id: "japan", label: "Japan" },
+      { id: "korea", label: "South Korea" }
+    ];
+    const regions = [
+      { id: "all", label: "All Areas" },
+      { id: "Tokyo", label: "Tokyo" },
+      { id: "Kyoto", label: "Kyoto" },
+      { id: "Lake Biwa & Nagoya", label: "Biwa / Nagoya" },
+      { id: "Kamakura & Fuji", label: "Kamakura / Fuji" },
+      { id: "Seoul", label: "Seoul" }
+    ];
     const statuses = [
       { id: "all", label: "All" },
       { id: "approved", label: "Approved" },
@@ -479,6 +500,13 @@
       { id: "undecided", label: "Undecided" },
       { id: "dismissed", label: "Dismissed" }
     ];
+
+    const isFiltered =
+      state.countryFilter !== "all" ||
+      state.regionFilter !== "all" ||
+      state.statusFilter !== "all" ||
+      state.search.trim().length > 0;
+    const totalVisible = filterItems(items).length;
 
     let html = `
       <header class="doc-header">
@@ -508,19 +536,54 @@
 
       ${renderLogisticsHtml()}
 
-      <div class="filter-bar">
-        <div class="seg-group" role="group" aria-label="Filter pool by triage status">
-          ${statuses.map(s => `
-            <button class="${state.statusFilter === s.id ? "active" : ""}" data-status-filter="${s.id}">${s.label}</button>
-          `).join("")}
+      <div class="filter-bar" id="poolFilters">
+        <div class="filter-row">
+          <div class="filter-cell">
+            <span class="filter-lbl">Country</span>
+            <div class="seg-group" role="group" aria-label="Filter by country">
+              ${countries.map(c => `
+                <button class="${state.countryFilter === c.id ? "active" : ""}" data-country-filter="${c.id}">${c.label}</button>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="filter-cell">
+            <span class="filter-lbl">Status</span>
+            <div class="seg-group" role="group" aria-label="Filter by triage status">
+              ${statuses.map(s => `
+                <button class="${state.statusFilter === s.id ? "active" : ""}" data-status-filter="${s.id}">${s.label}</button>
+              `).join("")}
+            </div>
+          </div>
+
+          <input class="search-input" type="search" id="poolSearch" value="${esc(state.search)}" placeholder="Search (Mahler, Azuchi, vinyl, K-BBQ)..." />
         </div>
-        <input class="search-input" type="search" id="poolSearch" value="${esc(state.search)}" placeholder="Filter pool (Mahler, Azuchi, vinyl, Seoul)..." />
+
+        <div class="filter-row">
+          <div class="filter-cell">
+            <span class="filter-lbl">Area</span>
+            <div class="seg-group" role="group" aria-label="Filter by area">
+              ${regions.map(r => `
+                <button class="${state.regionFilter === r.id ? "active" : ""}" data-region-filter="${esc(r.id)}">${esc(r.label)}</button>
+              `).join("")}
+            </div>
+          </div>
+
+          ${isFiltered ? `
+            <div class="filter-summary mono">
+              Showing ${totalVisible} of ${items.length} · <button class="text-toggle" id="clearFiltersBtn">Reset filters</button>
+            </div>
+          ` : ""}
+        </div>
       </div>
     `;
 
+    let renderedSections = 0;
     DATA.categories.forEach(c => {
       const catAll = items.filter(i => i.category === c.id);
       const visible = filterItems(catAll);
+      if (isFiltered && visible.length === 0) return;
+      renderedSections++;
       const appCount = catAll.filter(i => getStatus(i.id) === "approved").length;
 
       html += `
@@ -531,7 +594,7 @@
           </div>
       `;
 
-      if (c.id === "classical") {
+      if (c.id === "classical" && !isFiltered) {
         html += `
           <div class="callout" style="margin-bottom:14px;">
             <div class="callout-label">COMPOSER SCAN &amp; GAVRIIL POPOV CHECK</div>
@@ -539,18 +602,21 @@
           </div>
         `;
       }
-      if (c.id === "dining") {
+      if (c.id === "dining" && state.countryFilter !== "korea" && state.regionFilter !== "Seoul") {
         html += renderKaisekiBlock();
       }
 
-      if (visible.length === 0) {
-        html += `<div style="padding:14px;border:1px solid var(--border);background:var(--surface);font-size:13px;color:var(--fg-muted);">No options in this category match the active filter.</div>`;
-      } else {
-        html += `<div class="item-list">${visible.map(renderItemRow).join("")}</div>`;
-      }
-
+      html += `<div class="item-list">${visible.map(renderItemRow).join("")}</div>`;
       html += `</section>`;
     });
+
+    if (renderedSections === 0) {
+      html += `
+        <div style="padding:18px;border:1px solid var(--border);background:var(--surface);font-size:13.5px;color:var(--fg-secondary);">
+          No pool options match the active filters. <button class="text-toggle" id="clearFiltersBtnEmpty">Reset filters</button>
+        </div>
+      `;
+    }
 
     document.getElementById("mainContent").innerHTML = html;
     updateMetricStrip();
@@ -778,6 +844,38 @@
 
     if (e.target.id === "quickShareBtn" || e.target.id === "copyShareUrlBtn") {
       copyShareLink();
+      return;
+    }
+
+    const cf = e.target.closest("[data-country-filter]");
+    if (cf) {
+      state.countryFilter = cf.dataset.countryFilter;
+      if (state.countryFilter === "korea") state.regionFilter = "Seoul";
+      else if (state.countryFilter === "japan" && state.regionFilter === "Seoul") state.regionFilter = "all";
+      else if (state.countryFilter === "all") state.regionFilter = "all";
+      saveState();
+      renderMain();
+      return;
+    }
+
+    const rf = e.target.closest("[data-region-filter]");
+    if (rf) {
+      state.regionFilter = rf.dataset.regionFilter;
+      if (state.regionFilter === "Seoul") state.countryFilter = "korea";
+      else if (state.regionFilter === "all") state.countryFilter = "all";
+      else state.countryFilter = "japan";
+      saveState();
+      renderMain();
+      return;
+    }
+
+    if (e.target.id === "clearFiltersBtn" || e.target.id === "clearFiltersBtnEmpty") {
+      state.countryFilter = "all";
+      state.regionFilter = "all";
+      state.statusFilter = "all";
+      state.search = "";
+      saveState();
+      renderMain();
       return;
     }
 
