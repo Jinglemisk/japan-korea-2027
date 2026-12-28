@@ -198,7 +198,7 @@
       { id: "sec-logistics", label: "Flights, Nights & Hotels", count: `${b.koreaPct}% KR` }
     ];
     const catLinks = DATA.categories.map(c => {
-      const list = items.filter(i => i.category === c.id);
+      const list = items.filter(i => i.category === c.id && getStatus(i.id) !== "dismissed");
       const app = list.filter(i => getStatus(i.id) === "approved").length;
       return {
         id: "cat-" + c.id,
@@ -489,9 +489,10 @@
     const q = state.search.trim().toLowerCase();
     return list.filter(it => {
       const st = getStatus(it.id);
+      if (state.statusFilter === "all" && st === "dismissed") return false;
+      if (state.statusFilter !== "all" && st !== state.statusFilter) return false;
       if (state.countryFilter !== "all" && getCountry(it.region) !== state.countryFilter) return false;
       if (state.regionFilter !== "all" && it.region !== state.regionFilter) return false;
-      if (state.statusFilter !== "all" && st !== state.statusFilter) return false;
       if (q) {
         const hay = [it.title, it.subtitle, it.summary, it.subtag, it.region, it.dateAnchor, ...(it.details || [])]
           .join(" ").toLowerCase();
@@ -606,16 +607,17 @@
     let renderedSections = 0;
     DATA.categories.forEach(c => {
       const catAll = items.filter(i => i.category === c.id);
+      const catActive = catAll.filter(i => getStatus(i.id) !== "dismissed");
       const visible = filterItems(catAll);
-      if (isFiltered && visible.length === 0) return;
+      if ((isFiltered || catActive.length === 0) && visible.length === 0) return;
       renderedSections++;
-      const appCount = catAll.filter(i => getStatus(i.id) === "approved").length;
+      const appCount = catActive.filter(i => getStatus(i.id) === "approved").length;
 
       html += `
         <section class="doc-section" id="cat-${c.id}">
           <div class="section-header">
             <h2>${esc(c.label)}</h2>
-            <span class="section-meta">${appCount} approved · ${visible.length} shown of ${catAll.length}</span>
+            <span class="section-meta">${appCount} approved · ${visible.length} active</span>
           </div>
       `;
 
@@ -667,7 +669,7 @@
           <span class="section-meta">${dismissedAll.length} dismissed option${dismissedAll.length === 1 ? "" : "s"}</span>
         </div>
         ${dismissedAll.length === 0
-          ? `<div style="padding:14px;border:1px solid var(--border);background:var(--surface);font-size:13px;color:var(--fg-muted);">No dismissed items yet. Dismissed options stay dimmed in their category and are also collected here for review or one-click restore.</div>`
+          ? `<div style="padding:14px;border:1px solid var(--border);background:var(--surface);font-size:13px;color:var(--fg-muted);">No archived items yet. Dismissed options are removed from the main lists and collected here until you restore or approve them.</div>`
           : `<div class="archive-list">
               ${dismissedAll.map(it => {
                 const catLabel = (DATA.categories.find(c => c.id === it.category) || {}).label || it.category;
