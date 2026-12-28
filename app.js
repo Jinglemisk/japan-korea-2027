@@ -1,10 +1,13 @@
 (() => {
   const STORAGE_KEY = "jk2027_trip_workbench_v1";
-  const DATA = window.TRIP_DATA;
+  const CHUNK_VER = "7";
+  const CORE = window.TRIP_CORE;
+  window.TRIP_CHUNKS = window.TRIP_CHUNKS || {};
 
   const DEFAULT_STATE = {
     currency: "EUR",
-    tryRate: DATA.meta.fx.TRY,
+    tryRate: CORE.meta.fx.TRY,
+    activeView: "sec-alerts", // sec-alerts | sec-logistics | cat-<id> | sec-approved | sec-archive | sec-filtered
     countryFilter: "all",
     regionFilter: "all",
     statusFilter: "all",
@@ -28,8 +31,8 @@
   };
 
   let state = loadState();
-  let activeSectionId = "sec-alerts";
-  let observer = null;
+  let lastDismissed = null;
+  const loadedScripts = {};
 
   function loadState() {
     let base = structuredClone(DEFAULT_STATE);
@@ -76,28 +79,51 @@
     } catch {}
   }
 
-  function buildShareUrl() {
-    const payload = {
-      flightRouteId: state.flightRouteId,
-      flightTier: state.flightTier,
-      nights: state.nights,
-      hotels: state.hotels,
-      statuses: state.statuses,
-      itemNotes: state.itemNotes,
-      globalNotes: state.globalNotes,
-      customItems: state.customItems
-    };
-    const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload))))
-      .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-    return location.origin + location.pathname + "#picks=" + b64;
+  // Lazy <script> chunk loader (works identically on https:// and file://)
+  function loadScript(src) {
+    if (loadedScripts[src]) return loadedScripts[src];
+    loadedScripts[src] = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = `${src}?v=${CHUNK_VER}`;
+      s.async = true;
+      s.onload = () => resolve();
+      s.onerror = () => reject(new Error("Failed to load " + src));
+      document.head.appendChild(s);
+    });
+    return loadedScripts[src];
   }
 
-  function allItems() {
-    return [...DATA.items, ...state.customItems];
+  function ensureCategoryChunk(catId) {
+    if (window.TRIP_CHUNKS[catId]) return Promise.resolve(window.TRIP_CHUNKS[catId]);
+    return loadScript(`chunks/cat-${catId}.js`).then(() => window.TRIP_CHUNKS[catId] || []);
+  }
+
+  function ensureCategories(catIds) {
+    const uniq = [...new Set(catIds)];
+    return Promise.all(uniq.map(ensureCategoryChunk));
+  }
+
+  function ensureCoordsChunk() {
+    if (window.TRIP_CHUNKS.coords) return Promise.resolve(window.TRIP_CHUNKS.coords);
+    return loadScript("chunks/coords.js").then(() => window.TRIP_CHUNKS.coords || {});
+  }
+
+  function allIndexItems() {
+    return [...CORE.itemIndex, ...state.customItems];
+  }
+
+  function getLoadedCategoryItems(catId) {
+    const base = window.TRIP_CHUNKS[catId] || [];
+    const custom = state.customItems.filter(i => i.category === catId);
+    return [...custom, ...base];
   }
 
   function getStatus(id) {
     return state.statuses[id] || "undecided";
+  }
+
+  function getCountry(region) {
+    return region === "Seoul" ? "korea" : "japan";
   }
 
   function fmt(eurAmount, forceCurrency) {
@@ -113,8 +139,6 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
   }
-
-  let lastDismissed = null;
 
   function toast(msg, opts) {
     const el = document.getElementById("toast");
@@ -135,14 +159,30 @@
     toast._t = setTimeout(() => el.classList.remove("show"), duration);
   }
 
+  function buildShareUrl() {
+    const payload = {
+      flightRouteId: state.flightRouteId,
+      flightTier: state.flightTier,
+      nights: state.nights,
+      hotels: state.hotels,
+      statuses: state.statuses,
+      itemNotes: state.itemNotes,
+      globalNotes: state.globalNotes,
+      customItems: state.customItems
+    };
+    const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload))))
+      .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    return location.origin + location.pathname + "#picks=" + b64;
+  }
+
   function computeBudget() {
-    const route = DATA.flightRoutes.find(r => r.id === state.flightRouteId) || DATA.flightRoutes[0];
+    const route = CORE.flightRoutes.find(r => r.id === state.flightRouteId) || CORE.flightRoutes[0];
     const flightCost =
       state.flightTier === "low" ? route.costLow :
       state.flightTier === "high" ? route.costHigh : route.costMid;
 
     const findHotel = (group, id) =>
-      (DATA.hotels[group] || []).find(h => h.id === id) || DATA.hotels[group][0];
+      (CORE.hotels[group] || []).find(h => h.id === id) || CORE.hotels[group][0];
 
     const hTokyo = findHotel("tokyo", state.hotels.tokyo);
     const hKyoto = findHotel("kyoto", state.hotels.kyoto);
@@ -159,9 +199,9 @@
     const hotelsCost = hotelBreakdown.reduce((s, x) => s + x.cost, 0);
     const totalNights = state.nights.tokyo + state.nights.kyoto + transitNights + state.nights.seoul;
     const koreaPct = totalNights > 0 ? Math.round((state.nights.seoul / totalNights) * 100) : 0;
-    const transitCost = DATA.transitBaseline.costFor2;
+    const transitCost = CORE.transitBaseline.costFor2;
 
-    const items = allItems();
+    const items = allIndexItems();
     const approvedItems = items.filter(it => getStatus(it.id) === "approved");
     const maybeItems = items.filter(it => getStatus(it.id) === "maybe");
     const dismissedItems = items.filter(it => getStatus(it.id) === "dismissed");
@@ -179,6 +219,15 @@
     };
   }
 
+  function hasActiveFilter() {
+    return (
+      state.countryFilter !== "all" ||
+      state.regionFilter !== "all" ||
+      state.statusFilter !== "all" ||
+      state.search.trim().length > 0
+    );
+  }
+
   function renderChrome() {
     const b = computeBudget();
     document.getElementById("btnEur").classList.toggle("active", state.currency === "EUR");
@@ -191,13 +240,17 @@
   }
 
   function renderSidebarNav() {
-    const items = allItems();
+    const items = allIndexItems();
     const b = computeBudget();
+    const current = hasActiveFilter() ? "sec-filtered" : state.activeView;
+
     const topLinks = [
-      { id: "sec-alerts", label: "2027 Alerts", count: String(DATA.alerts.length) },
-      { id: "sec-logistics", label: "Flights, Nights & Hotels", count: `${b.koreaPct}% KR` }
+      { id: "sec-alerts", label: "2027 Alerts", count: String(CORE.alerts.length) },
+      { id: "sec-logistics", label: "Flights, Nights & Hotels", count: `${b.koreaPct}% KR` },
+      { id: "sec-approved", label: "Approved Shortlist", count: String(b.approvedItems.length) }
     ];
-    const catLinks = DATA.categories.map(c => {
+
+    const catLinks = CORE.categories.map(c => {
       const list = items.filter(i => i.category === c.id && getStatus(i.id) !== "dismissed");
       const app = list.filter(i => getStatus(i.id) === "approved").length;
       return {
@@ -207,39 +260,142 @@
       };
     });
 
-    const linkHtml = l => `
-      <a href="#${l.id}" data-nav-id="${l.id}" class="${activeSectionId === l.id ? "active" : ""}">
-        <span>${esc(l.label)}</span>
-        <span class="nav-count">${esc(l.count)}</span>
-      </a>
-    `;
-
     const archiveLink = {
       id: "sec-archive",
       label: "Archive (Dismissed)",
       count: String(b.dismissedItems.length)
     };
 
+    const btnHtml = l => `
+      <button type="button" data-view-id="${l.id}" class="nav-item ${current === l.id ? "active" : ""}">
+        <span>${esc(l.label)}</span>
+        <span class="nav-count num">${esc(l.count)}</span>
+      </button>
+    `;
+
     document.getElementById("sidebarNav").innerHTML =
-      topLinks.map(linkHtml).join("") +
+      topLinks.map(btnHtml).join("") +
       `<div class="sidebar-sep"></div>` +
-      catLinks.map(linkHtml).join("") +
+      catLinks.map(btnHtml).join("") +
       `<div class="sidebar-sep"></div>` +
-      linkHtml(archiveLink);
+      btnHtml(archiveLink);
+  }
+
+  function renderTopFrameHtml() {
+    const b = computeBudget();
+    const items = allIndexItems();
+    const activeTotal = items.length - b.dismissedItems.length;
+    const krClass = b.koreaPct > 25 ? "danger" : "ok";
+
+    const countries = [
+      { id: "all", label: "All" },
+      { id: "japan", label: "Japan" },
+      { id: "korea", label: "South Korea" }
+    ];
+    const regions = [
+      { id: "all", label: "All Areas" },
+      { id: "Tokyo", label: "Tokyo" },
+      { id: "Kyoto", label: "Kyoto" },
+      { id: "Osaka", label: "Osaka" },
+      { id: "Lake Biwa & Nagoya", label: "Biwa / Nagoya" },
+      { id: "Kamakura & Fuji", label: "Kamakura / Fuji" },
+      { id: "Day Trip (<=2h)", label: "Towns (<=2h)" },
+      { id: "Seoul", label: "Seoul" }
+    ];
+    const statuses = [
+      { id: "all", label: "Active" },
+      { id: "approved", label: "Approved" },
+      { id: "maybe", label: "Maybe" },
+      { id: "undecided", label: "Undecided" }
+    ];
+
+    const filtered = hasActiveFilter();
+
+    return `
+      <header class="doc-header">
+        <h1>Japan &amp; Seoul — 27 Feb to 13 Mar 2027</h1>
+        <p class="doc-scope">
+          Phase 1 option pool for 2 adults (14 nights, max 25% in South Korea). Select any category on the left or filter across the entire pool below.
+        </p>
+      </header>
+
+      <div class="stat-grid" id="metricStrip">
+        <div class="stat-cell">
+          <div class="stat-label">Approved Pool</div>
+          <div class="stat-val ok num">${b.approvedItems.length} / ${activeTotal}</div>
+          <div class="stat-note num">${b.maybeItems.length} maybe · ${b.dismissedItems.length} archived</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-label">Seoul Share</div>
+          <div class="stat-val ${krClass} num">${b.koreaPct}%</div>
+          <div class="stat-note num">${state.nights.seoul} of ${b.totalNights} nights (cap 25%)</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-label">Dynamic Total (2 pax)</div>
+          <div class="stat-val num">${fmt(b.total)}</div>
+          <div class="stat-note num">${fmt(b.total, state.currency === "EUR" ? "TRY" : "EUR")} · click sidebar for details</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-label">FX Reference</div>
+          <div class="stat-val num">₺${state.tryRate.toFixed(2)}</div>
+          <div class="stat-note">per €1 · ¥173 · ₩1,428</div>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="poolFilters">
+        <div class="filter-row">
+          <div class="filter-cell">
+            <span class="filter-lbl">Country</span>
+            <div class="seg-group" role="group" aria-label="Filter by country">
+              ${countries.map(c => `
+                <button class="${state.countryFilter === c.id ? "active" : ""}" data-country-filter="${c.id}">${c.label}</button>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="filter-cell">
+            <span class="filter-lbl">Status</span>
+            <div class="seg-group" role="group" aria-label="Filter by status">
+              ${statuses.map(s => `
+                <button class="${state.statusFilter === s.id ? "active" : ""}" data-status-filter="${s.id}">${s.label}</button>
+              `).join("")}
+            </div>
+          </div>
+
+          <input class="search-input" type="search" id="poolSearch" value="${esc(state.search)}" placeholder="Search all 76 options (Mahler, Azuchi, vinyl)..." />
+        </div>
+
+        <div class="filter-row">
+          <div class="filter-cell">
+            <span class="filter-lbl">Area</span>
+            <div class="seg-group" role="group" aria-label="Filter by area">
+              ${regions.map(r => `
+                <button class="${state.regionFilter === r.id ? "active" : ""}" data-region-filter="${esc(r.id)}">${esc(r.label)}</button>
+              `).join("")}
+            </div>
+          </div>
+
+          ${filtered ? `
+            <div class="filter-summary mono">
+              <button class="text-toggle" id="clearFiltersBtn">Reset filters</button>
+            </div>
+          ` : ""}
+        </div>
+      </div>
+    `;
   }
 
   function updateMetricStrip() {
     const el = document.getElementById("metricStrip");
     if (!el) return;
     const b = computeBudget();
-    const totalCount = allItems().length;
+    const activeTotal = allIndexItems().length - b.dismissedItems.length;
     const krClass = b.koreaPct > 25 ? "danger" : "ok";
-
     el.innerHTML = `
       <div class="stat-cell">
         <div class="stat-label">Approved Pool</div>
-        <div class="stat-val ok num">${b.approvedItems.length} / ${totalCount}</div>
-        <div class="stat-note num">${b.maybeItems.length} maybe · ${b.dismissedItems.length} dismissed</div>
+        <div class="stat-val ok num">${b.approvedItems.length} / ${activeTotal}</div>
+        <div class="stat-note num">${b.maybeItems.length} maybe · ${b.dismissedItems.length} archived</div>
       </div>
       <div class="stat-cell">
         <div class="stat-label">Seoul Share</div>
@@ -249,7 +405,7 @@
       <div class="stat-cell">
         <div class="stat-label">Dynamic Total (2 pax)</div>
         <div class="stat-val num">${fmt(b.total)}</div>
-        <div class="stat-note num">${fmt(b.total, state.currency === "EUR" ? "TRY" : "EUR")} · click sidebar for breakdown</div>
+        <div class="stat-note num">${fmt(b.total, state.currency === "EUR" ? "TRY" : "EUR")} · click sidebar for details</div>
       </div>
       <div class="stat-cell">
         <div class="stat-label">FX Reference</div>
@@ -259,18 +415,53 @@
     `;
   }
 
-  function renderLogisticsHtml() {
+  function renderAlertsView() {
+    const items = allIndexItems();
+    return `
+      <section class="doc-section">
+        <div class="section-header">
+          <h2>2027 Schedule Alerts &amp; Closures</h2>
+          <span class="section-meta">${CORE.alerts.length} verified notices</span>
+        </div>
+        <div class="callout-list">
+          ${CORE.alerts.map(a => `
+            <div class="callout ${a.severity}">
+              <div class="callout-label">${esc(a.label)}</div>
+              <div class="callout-title">${esc(a.title)}</div>
+              <div class="callout-body">${esc(a.body)}</div>
+            </div>
+          `).join("")}
+        </div>
+
+        <h3 class="subhead">Browse by Category (12 Tracks)</h3>
+        <div class="cat-index-grid">
+          ${CORE.categories.map(c => {
+            const active = items.filter(i => i.category === c.id && getStatus(i.id) !== "dismissed");
+            const app = active.filter(i => getStatus(i.id) === "approved").length;
+            return `
+              <button type="button" class="cat-index-card" data-view-id="cat-${c.id}">
+                <div style="font-weight:600;font-size:14px;">${esc(c.label)}</div>
+                <div class="mono" style="font-size:11.5px;color:var(--fg-muted);margin-top:3px;">${app} approved · ${active.length} active</div>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      </section>
+    `;
+  }
+
+  function renderLogisticsView() {
     const b = computeBudget();
     const jpPct = Math.max(0, 100 - b.koreaPct);
 
     const renderHotels = (key, heading, nightsCount) => `
       <h3 class="subhead">${heading} <span class="mono" style="font-size:12px;color:var(--fg-muted);font-weight:400;">(${nightsCount} nt selected)</span></h3>
       <div class="hotel-list">
-        ${DATA.hotels[key].map(h => {
+        ${CORE.hotels[key].map(h => {
           const sel = state.hotels[key] === h.id;
           return `
             <div class="hotel-row ${sel ? "selected" : ""}" data-select-hotel="${key}:${h.id}">
-              <img class="hotel-thumb" src="${esc(h.img)}" alt="${esc(h.name)}" loading="lazy" />
+              <img class="hotel-thumb" src="${esc(h.img)}" alt="${esc(h.name)}" width="84" height="54" loading="lazy" decoding="async" />
               <div>
                 <div style="font-weight:600;font-size:14px;">${esc(h.name)} <span style="font-weight:400;color:var(--fg-muted);font-size:12.5px;">· ${esc(h.area)}</span></div>
                 <div style="font-size:12.5px;color:var(--fg-secondary);margin-top:2px;">${esc(h.why)}</div>
@@ -286,7 +477,7 @@
     `;
 
     return `
-      <section class="doc-section" id="sec-logistics">
+      <section class="doc-section">
         <div class="section-header">
           <h2>Flights, Night Split &amp; Hotels</h2>
           <div style="display:flex;align-items:center;gap:8px;">
@@ -302,7 +493,7 @@
         </div>
 
         <div class="split-3">
-          ${DATA.flightRoutes.map(r => {
+          ${CORE.flightRoutes.map(r => {
             const sel = state.flightRouteId === r.id;
             const p = state.flightTier === "low" ? r.costLow : state.flightTier === "high" ? r.costHigh : r.costMid;
             return `
@@ -365,7 +556,7 @@
         <h3 class="subhead">Domestic Rail &amp; Airport Transfers</h3>
         <div class="callout ok" style="margin-bottom:10px;">
           <div class="callout-label">JR PASS VERDICT: SKIP</div>
-          <div class="callout-body">${esc(DATA.transitBaseline.jrPassNote)}</div>
+          <div class="callout-body">${esc(CORE.transitBaseline.jrPassNote)}</div>
         </div>
         <div class="table-wrap">
           <table class="data-table">
@@ -373,7 +564,7 @@
               <tr><th>Leg / Pass</th><th>Local Reference</th><th class="num">2 Adults Est.</th></tr>
             </thead>
             <tbody>
-              ${DATA.transitBaseline.items.map(t => `
+              ${CORE.transitBaseline.items.map(t => `
                 <tr>
                   <td>${esc(t.label)}</td>
                   <td class="mono" style="font-size:12px;color:var(--fg-muted);">${esc(t.local)}</td>
@@ -388,7 +579,7 @@
   }
 
   function renderKaisekiBlock() {
-    const k = DATA.comparisons.kaiseki;
+    const k = CORE.comparisons.kaiseki;
     return `
       <div class="compare-block">
         <div class="callout-label" style="color:var(--accent-formula);">KAISEKI COMPARISON &amp; BOOKING PLATFORMS</div>
@@ -431,7 +622,7 @@
 
     return `
       <article class="item-row status-${st}" data-card-id="${esc(item.id)}">
-        <img class="item-photo" src="${esc(item.img || "assets/nijo-castle.jpg")}" alt="${esc(item.title)}" loading="lazy" />
+        <img class="item-photo" src="${esc(item.img || "assets/nijo-castle.jpg")}" alt="${esc(item.title)}" width="168" height="112" loading="lazy" decoding="async" />
         <div>
           <div class="item-kicker">
             <span>${esc(item.region.toUpperCase())}</span>
@@ -481,201 +672,56 @@
     `;
   }
 
-  function getCountry(region) {
-    return region === "Seoul" ? "korea" : "japan";
-  }
+  function renderCategoryHeaderHtml(catId, visibleCount, approvedCount) {
+    const c = CORE.categories.find(x => x.id === catId);
+    const idx = CORE.categories.findIndex(x => x.id === catId);
+    const prev = idx > 0 ? CORE.categories[idx - 1] : null;
+    const next = idx < CORE.categories.length - 1 ? CORE.categories[idx + 1] : null;
 
-  function filterItems(list) {
-    const q = state.search.trim().toLowerCase();
-    return list.filter(it => {
-      const st = getStatus(it.id);
-      if (state.statusFilter === "all" && st === "dismissed") return false;
-      if (state.statusFilter !== "all" && st !== state.statusFilter) return false;
-      if (state.countryFilter !== "all" && getCountry(it.region) !== state.countryFilter) return false;
-      if (state.regionFilter !== "all" && it.region !== state.regionFilter) return false;
-      if (q) {
-        const hay = [it.title, it.subtitle, it.summary, it.subtag, it.region, it.dateAnchor, ...(it.details || [])]
-          .join(" ").toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
-  }
-
-  function renderMain() {
-    const items = allItems();
-    const countries = [
-      { id: "all", label: "All" },
-      { id: "japan", label: "Japan" },
-      { id: "korea", label: "South Korea" }
-    ];
-    const regions = [
-      { id: "all", label: "All Areas" },
-      { id: "Tokyo", label: "Tokyo" },
-      { id: "Kyoto", label: "Kyoto" },
-      { id: "Osaka", label: "Osaka" },
-      { id: "Lake Biwa & Nagoya", label: "Biwa / Nagoya" },
-      { id: "Kamakura & Fuji", label: "Kamakura / Fuji" },
-      { id: "Day Trip (<=2h)", label: "Towns (<=2h)" },
-      { id: "Seoul", label: "Seoul" }
-    ];
-    const statuses = [
-      { id: "all", label: "All" },
-      { id: "approved", label: "Approved" },
-      { id: "maybe", label: "Maybe" },
-      { id: "undecided", label: "Undecided" },
-      { id: "dismissed", label: `Archived (${items.filter(i => getStatus(i.id) === "dismissed").length})` }
-    ];
-
-    const isFiltered =
-      state.countryFilter !== "all" ||
-      state.regionFilter !== "all" ||
-      state.statusFilter !== "all" ||
-      state.search.trim().length > 0;
-    const totalVisible = filterItems(items).length;
-
-    let html = `
-      <header class="doc-header">
-        <h1>Japan &amp; Seoul — 27 Feb to 13 Mar 2027</h1>
-        <p class="doc-scope">
-          Phase 1 option pool for 2 adults (14 nights, max 25% in South Korea). Triage items below, adjust flights and hotels, and share or export selections to schedule dates.
-        </p>
-      </header>
-
-      <div class="stat-grid" id="metricStrip"></div>
-
-      <section class="doc-section" id="sec-alerts">
-        <div class="section-header">
-          <h2>2027 Schedule Alerts &amp; Closures</h2>
-          <span class="section-meta">${DATA.alerts.length} verified notices</span>
-        </div>
-        <div class="callout-list">
-          ${DATA.alerts.map(a => `
-            <div class="callout ${a.severity}">
-              <div class="callout-label">${esc(a.label)}</div>
-              <div class="callout-title">${esc(a.title)}</div>
-              <div class="callout-body">${esc(a.body)}</div>
-            </div>
-          `).join("")}
-        </div>
-      </section>
-
-      ${renderLogisticsHtml()}
-
-      <div class="filter-bar" id="poolFilters">
-        <div class="filter-row">
-          <div class="filter-cell">
-            <span class="filter-lbl">Country</span>
-            <div class="seg-group" role="group" aria-label="Filter by country">
-              ${countries.map(c => `
-                <button class="${state.countryFilter === c.id ? "active" : ""}" data-country-filter="${c.id}">${c.label}</button>
-              `).join("")}
-            </div>
-          </div>
-
-          <div class="filter-cell">
-            <span class="filter-lbl">Status</span>
-            <div class="seg-group" role="group" aria-label="Filter by triage status">
-              ${statuses.map(s => `
-                <button class="${state.statusFilter === s.id ? "active" : ""}" data-status-filter="${s.id}">${s.label}</button>
-              `).join("")}
-            </div>
-          </div>
-
-          <input class="search-input" type="search" id="poolSearch" value="${esc(state.search)}" placeholder="Search (Mahler, Azuchi, vinyl, K-BBQ)..." />
-        </div>
-
-        <div class="filter-row">
-          <div class="filter-cell">
-            <span class="filter-lbl">Area</span>
-            <div class="seg-group" role="group" aria-label="Filter by area">
-              ${regions.map(r => `
-                <button class="${state.regionFilter === r.id ? "active" : ""}" data-region-filter="${esc(r.id)}">${esc(r.label)}</button>
-              `).join("")}
-            </div>
-          </div>
-
-          ${isFiltered ? `
-            <div class="filter-summary mono">
-              Showing ${totalVisible} of ${items.length} · <button class="text-toggle" id="clearFiltersBtn">Reset filters</button>
-            </div>
-          ` : ""}
-        </div>
-      </div>
-    `;
-
-    let renderedSections = 0;
-    DATA.categories.forEach(c => {
-      const catAll = items.filter(i => i.category === c.id);
-      const catActive = catAll.filter(i => getStatus(i.id) !== "dismissed");
-      const visible = filterItems(catAll);
-      if ((isFiltered || catActive.length === 0) && visible.length === 0) return;
-      renderedSections++;
-      const appCount = catActive.filter(i => getStatus(i.id) === "approved").length;
-
-      html += `
-        <section class="doc-section" id="cat-${c.id}">
-          <div class="section-header">
-            <h2>${esc(c.label)}</h2>
-            <span class="section-meta">${appCount} approved · ${visible.length} active</span>
-          </div>
-      `;
-
-      if (c.id === "classical" && !isFiltered) {
-        html += `
-          <div class="callout" style="margin-bottom:14px;">
-            <div class="callout-label">COMPOSER SCAN &amp; GAVRIIL POPOV CHECK</div>
-            <div class="callout-body">${esc(DATA.comparisons.popovNote)}</div>
-          </div>
-        `;
-      }
-      if (c.id === "art" && !isFiltered) {
-        html += `
-          <div class="callout warn" style="margin-bottom:14px;">
-            <div class="callout-label">2027 WINTER EXCLUSIONS VERIFIED</div>
-            <div class="callout-body">${esc(DATA.comparisons.artClosureNote)}</div>
-          </div>
-        `;
-      }
-      if (c.id === "crafts" && !isFiltered) {
-        html += `
-          <div class="callout warn" style="margin-bottom:14px;">
-            <div class="callout-label">2027 OSAKA HARU BASHO TIMING</div>
-            <div class="callout-body">${esc(DATA.comparisons.sumoNote)}</div>
-          </div>
-        `;
-      }
-      if (c.id === "dining" && state.countryFilter !== "korea" && state.regionFilter !== "Seoul") {
-        html += renderKaisekiBlock();
-      }
-
-      html += `<div class="item-list">${visible.map(renderItemRow).join("")}</div>`;
-      html += `</section>`;
-    });
-
-    if (renderedSections === 0) {
-      html += `
-        <div style="padding:18px;border:1px solid var(--border);background:var(--surface);font-size:13.5px;color:var(--fg-secondary);margin-bottom:32px;">
-          No pool options match the active filters. <button class="text-toggle" id="clearFiltersBtnEmpty">Reset filters</button>
-        </div>
-      `;
+    let extra = "";
+    if (catId === "classical") {
+      extra = `<div class="callout" style="margin-bottom:14px;"><div class="callout-label">COMPOSER SCAN &amp; GAVRIIL POPOV CHECK</div><div class="callout-body">${esc(CORE.comparisons.popovNote)}</div></div>`;
+    } else if (catId === "art") {
+      extra = `<div class="callout warn" style="margin-bottom:14px;"><div class="callout-label">2027 WINTER EXCLUSIONS VERIFIED</div><div class="callout-body">${esc(CORE.comparisons.artClosureNote)}</div></div>`;
+    } else if (catId === "crafts") {
+      extra = `<div class="callout warn" style="margin-bottom:14px;"><div class="callout-label">2027 OSAKA HARU BASHO TIMING</div><div class="callout-body">${esc(CORE.comparisons.sumoNote)}</div></div>`;
+    } else if (catId === "dining") {
+      extra = renderKaisekiBlock();
     }
 
-    const dismissedAll = items.filter(it => getStatus(it.id) === "dismissed");
-    html += `
-      <section class="doc-section" id="sec-archive">
+    return {
+      head: `
+        <div class="section-header">
+          <h2>${esc(c.label)}</h2>
+          <span class="section-meta">${approvedCount} approved · ${visibleCount} active</span>
+        </div>
+        ${extra}
+      `,
+      pager: `
+        <div class="pager-row">
+          ${prev ? `<button class="btn" data-view-id="cat-${prev.id}">← ${esc(prev.label)}</button>` : `<span></span>`}
+          ${next ? `<button class="btn" data-view-id="cat-${next.id}">${esc(next.label)} →</button>` : `<button class="btn" data-view-id="sec-approved">View Approved Shortlist →</button>`}
+        </div>
+      `
+    };
+  }
+
+  function renderArchiveView() {
+    const dismissedAll = allIndexItems().filter(it => getStatus(it.id) === "dismissed");
+    return `
+      <section class="doc-section">
         <div class="section-header">
           <h2>Archive (Dismissed)</h2>
-          <span class="section-meta">${dismissedAll.length} dismissed option${dismissedAll.length === 1 ? "" : "s"}</span>
+          <span class="section-meta">${dismissedAll.length} archived option${dismissedAll.length === 1 ? "" : "s"}</span>
         </div>
         ${dismissedAll.length === 0
-          ? `<div style="padding:14px;border:1px solid var(--border);background:var(--surface);font-size:13px;color:var(--fg-muted);">No archived items yet. Dismissed options are removed from the main lists and collected here until you restore or approve them.</div>`
+          ? `<div style="padding:14px;border:1px solid var(--border);background:var(--surface);font-size:13px;color:var(--fg-muted);">No archived items yet. Dismissed options are removed from active category lists and stored here until you restore or approve them.</div>`
           : `<div class="archive-list">
               ${dismissedAll.map(it => {
-                const catLabel = (DATA.categories.find(c => c.id === it.category) || {}).label || it.category;
+                const catLabel = (CORE.categories.find(c => c.id === it.category) || {}).label || it.category;
                 const note = (state.itemNotes[it.id] || "").trim();
                 return `
-                  <div class="archive-row">
+                  <div class="archive-row" data-archive-id="${esc(it.id)}">
                     <div>
                       <div class="item-kicker">
                         <span>${esc(it.region.toUpperCase())}</span>
@@ -697,31 +743,143 @@
         }
       </section>
     `;
-
-    document.getElementById("mainContent").innerHTML = html;
-    updateMetricStrip();
-    bindScrollSpy();
   }
 
-  function bindScrollSpy() {
-    if (observer) observer.disconnect();
-    const sections = document.querySelectorAll(".doc-section[id]");
-    if (!sections.length) return;
-    observer = new IntersectionObserver((entries) => {
-      const visible = entries
-        .filter(e => e.isIntersecting)
-        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-      if (visible.length) {
-        const id = visible[0].target.id;
-        if (id !== activeSectionId) {
-          activeSectionId = id;
-          document.querySelectorAll("#sidebarNav a").forEach(a => {
-            a.classList.toggle("active", a.dataset.navId === id);
-          });
-        }
+  let renderSeq = 0;
+
+  async function renderMain(scrollTop = false) {
+    const seq = ++renderSeq;
+    const root = document.getElementById("mainContent");
+    const topFrame = renderTopFrameHtml();
+    const filtered = hasActiveFilter();
+
+    if (filtered) {
+      const q = state.search.trim().toLowerCase();
+      // Determine which category chunks actually need loading
+      const candidateCats = q
+        ? CORE.categories.map(c => c.id)
+        : [...new Set(
+            allIndexItems()
+              .filter(it => {
+                const st = getStatus(it.id);
+                if (st === "dismissed") return false;
+                if (state.countryFilter !== "all" && getCountry(it.region) !== state.countryFilter) return false;
+                if (state.regionFilter !== "all" && it.region !== state.regionFilter) return false;
+                if (state.statusFilter !== "all" && st !== state.statusFilter) return false;
+                return true;
+              })
+              .map(it => it.category)
+          )];
+
+      await ensureCategories(candidateCats);
+      if (seq !== renderSeq) return;
+
+      let matchedCount = 0;
+      let groupsHtml = "";
+      for (const catId of candidateCats) {
+        const list = getLoadedCategoryItems(catId).filter(it => {
+          const st = getStatus(it.id);
+          if (st === "dismissed") return false;
+          if (state.countryFilter !== "all" && getCountry(it.region) !== state.countryFilter) return false;
+          if (state.regionFilter !== "all" && it.region !== state.regionFilter) return false;
+          if (state.statusFilter !== "all" && st !== state.statusFilter) return false;
+          if (q) {
+            const hay = [it.title, it.subtitle, it.summary, it.subtag, it.region, it.dateAnchor, ...(it.details || [])]
+              .join(" ").toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+        if (!list.length) continue;
+        matchedCount += list.length;
+        const c = CORE.categories.find(x => x.id === catId);
+        groupsHtml += `
+          <section class="doc-section">
+            <div class="section-header">
+              <h2>${esc(c.label)}</h2>
+              <span class="section-meta">${list.length} match${list.length === 1 ? "" : "es"}</span>
+            </div>
+            <div class="item-list">${list.map(renderItemRow).join("")}</div>
+          </section>
+        `;
       }
-    }, { rootMargin: "-10% 0px -72% 0px", threshold: 0 });
-    sections.forEach(sec => observer.observe(sec));
+
+      root.innerHTML = topFrame + (matchedCount === 0
+        ? `<div style="padding:18px;border:1px solid var(--border);background:var(--surface);font-size:13.5px;color:var(--fg-secondary);">No active options match the current filter. <button class="text-toggle" id="clearFiltersBtnEmpty">Reset filters</button></div>`
+        : groupsHtml);
+      return;
+    }
+
+    const view = state.activeView;
+
+    if (view === "sec-alerts") {
+      root.innerHTML = topFrame + renderAlertsView();
+      if (scrollTop) window.scrollTo(0, 0);
+      return;
+    }
+
+    if (view === "sec-logistics") {
+      root.innerHTML = topFrame + renderLogisticsView();
+      if (scrollTop) window.scrollTo(0, 0);
+      return;
+    }
+
+    if (view === "sec-archive") {
+      root.innerHTML = topFrame + renderArchiveView();
+      if (scrollTop) window.scrollTo(0, 0);
+      return;
+    }
+
+    if (view === "sec-approved") {
+      const approvedIdx = allIndexItems().filter(it => getStatus(it.id) === "approved");
+      const neededCats = [...new Set(approvedIdx.map(i => i.category))];
+      await ensureCategories(neededCats);
+      if (seq !== renderSeq) return;
+
+      let body = `
+        <section class="doc-section">
+          <div class="section-header">
+            <h2>Approved Shortlist</h2>
+            <span class="section-meta">${approvedIdx.length} approved option${approvedIdx.length === 1 ? "" : "s"}</span>
+          </div>
+      `;
+      if (approvedIdx.length === 0) {
+        body += `<div style="padding:16px;border:1px solid var(--border);background:var(--surface);font-size:13.5px;color:var(--fg-muted);">No items approved yet. Open any category from the left sidebar and click Approve to build your shortlist.</div>`;
+      } else {
+        const rows = [];
+        for (const catId of neededCats) {
+          getLoadedCategoryItems(catId)
+            .filter(it => getStatus(it.id) === "approved")
+            .forEach(it => rows.push(it));
+        }
+        body += `<div class="item-list">${rows.map(renderItemRow).join("")}</div>`;
+      }
+      body += `</section>`;
+      root.innerHTML = topFrame + body;
+      if (scrollTop) window.scrollTo(0, 0);
+      return;
+    }
+
+    // Single Category Chunk View (cat-<id>)
+    const catId = view.startsWith("cat-") ? view.slice(4) : CORE.categories[0].id;
+    await ensureCategoryChunk(catId);
+    if (seq !== renderSeq) return;
+
+    const list = getLoadedCategoryItems(catId).filter(it => getStatus(it.id) !== "dismissed");
+    const appCount = list.filter(it => getStatus(it.id) === "approved").length;
+    const { head, pager } = renderCategoryHeaderHtml(catId, list.length, appCount);
+
+    root.innerHTML = topFrame + `
+      <section class="doc-section">
+        ${head}
+        ${list.length === 0
+          ? `<div style="padding:16px;border:1px solid var(--border);background:var(--surface);font-size:13px;color:var(--fg-muted);">All options in this category are currently archived. Open Archive in the sidebar to restore any of them.</div>`
+          : `<div class="item-list">${list.map(renderItemRow).join("")}</div>`
+        }
+        ${pager}
+      </section>
+    `;
+    if (scrollTop) window.scrollTo(0, 0);
   }
 
   function renderBudgetModal() {
@@ -733,7 +891,7 @@
         <div>
           <div class="mono" style="font-size:11px;color:var(--fg-muted);">ESTIMATED TOTAL (${b.totalNights} NIGHTS · 2 ADULTS)</div>
           <div style="font-size:22px;font-weight:600;" class="num">${fmt(b.total)}</div>
-          <div style="font-size:12px;color:var(--fg-muted);" class="num">${fmt(b.total, otherCur)} (${DATA.meta.fx.updated})</div>
+          <div style="font-size:12px;color:var(--fg-muted);" class="num">${fmt(b.total, otherCur)} (${CORE.meta.fx.updated})</div>
         </div>
         <div style="text-align:right;">
           <label class="mono" style="display:block;font-size:10.5px;color:var(--fg-muted);margin-bottom:3px;">1 EUR TO TRY</label>
@@ -808,7 +966,7 @@
   }
 
   function renderNotesModal() {
-    const noted = allItems().filter(it => (state.itemNotes[it.id] || "").trim().length > 0);
+    const noted = allIndexItems().filter(it => (state.itemNotes[it.id] || "").trim().length > 0);
     document.getElementById("notesModalBody").innerHTML = `
       <div class="field">
         <label for="globalNotesArea">Global Scratchpad</label>
@@ -856,87 +1014,8 @@
     return lines.join("\n");
   }
 
-  // Verified [lat, lng] coordinates for Google My Maps (.kml) export
-  const ITEM_COORDS = {
-    "cls-spo-mahler5": [37.5136, 127.1043],
-    "cls-ynso-mahler1": [35.7302, 139.7082],
-    "cls-tmso-ravel": [35.7380, 139.6540],
-    "cls-suntory-finale": [35.6669, 139.7406],
-    "cls-prokofiev-double": [35.6833, 139.6871],
-    "cls-nagoya-firebird": [35.1707, 136.9125],
-    "cls-bach-passion": [35.7302, 139.7082],
-    "cls-kabukiza": [35.6694, 139.7678],
-    "din-kikunoi": [35.0005, 135.7811],
-    "din-kitcho": [35.0124, 135.6744],
-    "din-pit-inn": [35.6908, 139.7069],
-    "din-jazz-kissa": [35.6869, 139.7289],
-    "din-kyoto-jazz": [35.0061, 135.7711],
-    "din-tokyo-local": [35.6789, 139.7634],
-    "din-kyoto-local": [35.0066, 135.7674],
-    "his-azuchi": [35.1561, 136.1394],
-    "his-hikone": [35.2764, 136.2519],
-    "his-sekigahara": [35.3667, 136.4628],
-    "his-nagoya": [35.1856, 136.8997],
-    "his-nijo-honnoji": [35.0142, 135.7482],
-    "his-edo-tokyo": [35.6966, 139.7959],
-    "his-kamakura": [35.3167, 139.5357],
-    "vin-ochanomizu": [35.6989, 139.7636],
-    "vin-shibuya-shinjuku": [35.6619, 139.7011],
-    "vin-kyoto": [35.0091, 135.7686],
-    "vin-torch-prime1": [35.6620, 139.6988],
-    "vin-fromsoft-akiba": [35.6997, 139.7710],
-    "nat-nara-omizutori": [34.6890, 135.8442],
-    "nat-early-sakura": [35.1892, 139.6525],
-    "nat-plum-ume": [34.9504, 135.7478],
-    "nat-fuji-easy": [35.6585, 139.7022],
-    "nat-hakone": [35.2048, 139.0256],
-    "nat-kyoto-nature": [35.0170, 135.6713],
-    "sel-kbbq": [37.5572, 127.0118],
-    "sel-markets": [37.5700, 126.9997],
-    "sel-jazz-vinyl": [37.5356, 127.0018],
-    "sel-speakeasies": [37.5798, 126.9708],
-    "sel-art-arch": [37.5384, 126.9991],
-    "sel-hanok-palace": [37.5794, 126.9910],
-    "sel-seongsu-kbeauty": [37.5445, 127.0560],
-    "sel-spa-headspa": [37.4369, 126.4567],
-    "drk-benfiddich": [35.6901, 139.6967],
-    "drk-highfive": [35.6713, 139.7618],
-    "drk-zoetrope": [35.6955, 139.6982],
-    "drk-yamazaki": [34.8926, 135.6749],
-    "drk-fushimi-sake": [34.9301, 135.7601],
-    "drk-rocking-chair": [35.0017, 135.7667],
-    "art-nezu": [35.6622, 139.7171],
-    "art-omotesando": [35.6644, 139.7131],
-    "art-roppongi-triangle": [35.6660, 139.7305],
-    "art-teamlab-borderless": [35.6612, 139.7407],
-    "art-kyocera-kyoto": [35.0127, 135.7836],
-    "art-fukuda-kyoto": [35.0135, 135.6754],
-    "crf-sumo-osaka": [34.6625, 135.4991],
-    "crf-noh-tokyo": [35.6791, 139.7087],
-    "crf-tea-uji": [34.8896, 135.8087],
-    "crf-kintsugi": [34.9967, 135.7785],
-    "crf-woodblock": [35.0020, 135.7628],
-    "crf-sakai-knives": [34.5818, 135.4754],
-    "osa-sengoku-castle": [34.6873, 135.5262],
-    "osa-nakanoshima": [34.6924, 135.4922],
-    "osa-hozenji-uranamba": [34.6680, 135.5028],
-    "osa-tenma": [34.7054, 135.5122],
-    "osa-horie-vinyl": [34.6716, 135.4945],
-    "wlk-yanesen": [35.7274, 139.7657],
-    "wlk-kagurazaka": [35.7029, 139.7385],
-    "wlk-daikanyama": [35.6487, 139.6997],
-    "wlk-kiyosumi": [35.6801, 139.8080],
-    "wlk-kurama-kibune": [35.1216, 135.7630],
-    "wlk-kyoto-dawn": [34.9985, 135.7793],
-    "twn-nikko": [36.7581, 139.5988],
-    "twn-sawara": [35.8902, 140.4979],
-    "twn-atami-moa": [35.1091, 139.0751],
-    "twn-inuyama": [35.3883, 136.9392],
-    "twn-omihachiman": [35.1436, 136.0912],
-    "twn-himeji-shosha": [34.8394, 134.6939]
-  };
-
-  function buildGoogleMapsKml() {
+  async function buildGoogleMapsKml() {
+    const coords = await ensureCoordsChunk();
     const b = computeBudget();
     const list = b.approvedItems.length ? b.approvedItems : b.maybeItems;
     const byRegion = {};
@@ -949,17 +1028,14 @@
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     const folders = Object.entries(byRegion).map(([region, items]) => {
       const placemarks = items.map(it => {
-        const c = ITEM_COORDS[it.id];
+        const c = coords[it.id];
         if (!c) return "";
         const note = (state.itemNotes[it.id] || "").trim();
-        const url = (it.links && it.links[0]) ? it.links[0].url : "";
         const desc = [
           it.subtitle,
-          it.summary,
-          `Est. (2 pax): ${fmt(it.costEur2)} (${it.localPrice || it.costLabel})`,
+          `Est. (2 pax): ${fmt(it.costEur2)} (${it.localPrice})`,
           it.dateAnchor ? `Dates: ${it.dateAnchor}` : "",
-          note ? `Note: ${note}` : "",
-          url ? `Link: ${url}` : ""
+          note ? `Note: ${note}` : ""
         ].filter(Boolean).join("\n");
         return `
       <Placemark>
@@ -986,7 +1062,7 @@
     const b = computeBudget();
     document.getElementById("exportModalBody").innerHTML = `
       <p style="margin:0 0 10px;font-size:13.5px;color:var(--fg-secondary);">
-        Use <strong>Copy Link with Picks</strong> to sync selections over WhatsApp/iMessage, <strong>Google Maps (.kml)</strong> to import all ${b.approvedItems.length} approved pins straight into <a href="https://mymaps.google.com" target="_blank" rel="noopener">Google My Maps</a> (appears in your Google Maps app under Saved → Maps), or copy the summary for Phase 2 scheduling.
+        Use <strong>Copy Link with Picks</strong> to sync selections over WhatsApp/iMessage, <strong>Google Maps (.kml)</strong> to import all ${b.approvedItems.length} approved pins straight into <a href="https://mymaps.google.com" target="_blank" rel="noopener">Google My Maps</a>, or copy the summary for Phase 2 scheduling.
       </p>
       <textarea id="exportMarkdownArea" readonly style="width:100%;min-height:200px;padding:9px;border:1px solid var(--border-strong);background:var(--surface);font-family:var(--font-mono);font-size:12px;">${esc(md)}</textarea>
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;justify-content:space-between;">
@@ -1026,13 +1102,26 @@
     );
   }
 
-  function renderAll() {
+  function switchView(viewId) {
+    state.activeView = viewId;
+    state.countryFilter = "all";
+    state.regionFilter = "all";
+    state.statusFilter = "all";
+    state.search = "";
+    saveState();
+    closeMobileSidebar();
     renderChrome();
     renderSidebarNav();
-    renderMain();
+    renderMain(true);
   }
 
-  document.addEventListener("click", (e) => {
+  function renderAll(scrollTop = false) {
+    renderChrome();
+    renderSidebarNav();
+    renderMain(scrollTop);
+  }
+
+  document.addEventListener("click", async (e) => {
     if (e.target.id === "mobileMenuBtn") {
       document.getElementById("sidebar").classList.toggle("mobile-open");
       document.getElementById("sidebarScrim").classList.toggle("open");
@@ -1043,14 +1132,51 @@
       return;
     }
 
-    const navLink = e.target.closest("#sidebarNav a");
-    if (navLink) {
-      closeMobileSidebar();
+    const viewBtn = e.target.closest("[data-view-id]");
+    if (viewBtn) {
+      switchView(viewBtn.dataset.viewId);
+      return;
+    }
+
+    if (e.target.id === "jumpArchiveBtn" || e.target.id === "toastArchiveBtn") {
+      document.getElementById("toast").classList.remove("show");
+      switchView("sec-archive");
       return;
     }
 
     if (e.target.id === "quickShareBtn" || e.target.id === "copyShareUrlBtn") {
       copyShareLink();
+      return;
+    }
+
+    if (e.target.id === "toastUndoBtn") {
+      if (lastDismissed) {
+        const { id, prevStatus, title } = lastDismissed;
+        state.statuses[id] = prevStatus || "undecided";
+        lastDismissed = null;
+        saveState();
+        renderAll(false);
+        toast(`Restored "${title}"`);
+      }
+      return;
+    }
+
+    const restoreBtn = e.target.closest("[data-restore-item]");
+    if (restoreBtn) {
+      const [id, targetStatus] = restoreBtn.dataset.restoreItem.split(":");
+      const itemObj = allIndexItems().find(i => i.id === id);
+      state.statuses[id] = targetStatus;
+      saveState();
+      renderChrome();
+      renderSidebarNav();
+      updateMetricStrip();
+      document.querySelector(`[data-archive-id="${CSS.escape(id)}"]`)?.remove();
+      if (!document.querySelector(".archive-row")) renderMain(false);
+      toast(
+        targetStatus === "approved"
+          ? `Approved "${itemObj ? itemObj.title : "item"}"`
+          : `Restored "${itemObj ? itemObj.title : "item"}"`
+      );
       return;
     }
 
@@ -1061,7 +1187,8 @@
       else if (state.countryFilter === "japan" && state.regionFilter === "Seoul") state.regionFilter = "all";
       else if (state.countryFilter === "all") state.regionFilter = "all";
       saveState();
-      renderMain();
+      renderSidebarNav();
+      renderMain(false);
       return;
     }
 
@@ -1072,7 +1199,17 @@
       else if (state.regionFilter === "all") state.countryFilter = "all";
       else state.countryFilter = "japan";
       saveState();
-      renderMain();
+      renderSidebarNav();
+      renderMain(false);
+      return;
+    }
+
+    const sf = e.target.closest("[data-status-filter]");
+    if (sf) {
+      state.statusFilter = sf.dataset.statusFilter;
+      saveState();
+      renderSidebarNav();
+      renderMain(false);
       return;
     }
 
@@ -1082,53 +1219,8 @@
       state.statusFilter = "all";
       state.search = "";
       saveState();
-      renderMain();
-      return;
-    }
-
-    const sf = e.target.closest("[data-status-filter]");
-    if (sf) {
-      state.statusFilter = sf.dataset.statusFilter;
-      saveState();
-      renderMain();
-      return;
-    }
-
-    if (e.target.id === "jumpArchiveBtn" || e.target.id === "toastArchiveBtn") {
-      closeMobileSidebar();
-      document.getElementById("toast").classList.remove("show");
-      document.getElementById("sec-archive")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      return;
-    }
-
-    if (e.target.id === "toastUndoBtn") {
-      if (lastDismissed) {
-        const { id, prevStatus, title } = lastDismissed;
-        state.statuses[id] = prevStatus || "undecided";
-        lastDismissed = null;
-        saveState();
-        const y = window.scrollY;
-        renderAll();
-        window.scrollTo(0, y);
-        toast(`Restored "${title}"`);
-      }
-      return;
-    }
-
-    const restoreBtn = e.target.closest("[data-restore-item]");
-    if (restoreBtn) {
-      const [id, targetStatus] = restoreBtn.dataset.restoreItem.split(":");
-      const itemObj = allItems().find(i => i.id === id);
-      state.statuses[id] = targetStatus;
-      saveState();
-      const y = window.scrollY;
-      renderAll();
-      window.scrollTo(0, y);
-      toast(
-        targetStatus === "approved"
-          ? `Approved "${itemObj ? itemObj.title : "item"}"`
-          : `Restored "${itemObj ? itemObj.title : "item"}"`
-      );
+      renderSidebarNav();
+      renderMain(false);
       return;
     }
 
@@ -1136,38 +1228,40 @@
     if (setSt) {
       const [id, nextStatus] = setSt.dataset.setStatus.split(":");
       const cur = getStatus(id);
-      const prevWasDismissed = cur === "dismissed";
       state.statuses[id] = cur === nextStatus ? "undecided" : nextStatus;
-      const nowDismissed = state.statuses[id] === "dismissed";
+      const finalSt = state.statuses[id];
       saveState();
       renderChrome();
       renderSidebarNav();
       updateMetricStrip();
 
-      if (nowDismissed) {
-        const itemObj = allItems().find(i => i.id === id);
+      const row = document.querySelector(`[data-card-id="${CSS.escape(id)}"]`);
+      if (finalSt === "dismissed") {
+        const itemObj = allIndexItems().find(i => i.id === id);
         const title = itemObj ? itemObj.title : "Item";
         lastDismissed = { id, prevStatus: cur, title };
+        // Surgical DOM removal — zero page re-render!
+        if (row) row.remove();
         toast(`"${title}" has been archived`, { undoId: id, duration: 6000 });
-      } else if (prevWasDismissed) {
-        const itemObj = allItems().find(i => i.id === id);
-        toast(`Restored "${itemObj ? itemObj.title : "item"}"`);
+        return;
       }
 
-      if (prevWasDismissed !== nowDismissed || state.statusFilter !== "all") {
-        const y = window.scrollY;
-        renderMain();
-        window.scrollTo(0, y);
-      } else {
-        const row = document.querySelector(`[data-card-id="${CSS.escape(id)}"]`);
-        if (row) {
-          const finalSt = state.statuses[id];
-          row.className = `item-row status-${finalSt}`;
-          row.querySelectorAll("[data-set-status]").forEach(btn => {
-            const [, stKey] = btn.dataset.setStatus.split(":");
-            btn.className = finalSt === stKey ? "active-" + stKey : "";
-          });
-        }
+      if (state.activeView === "sec-approved" && finalSt !== "approved") {
+        if (row) row.remove();
+        return;
+      }
+
+      if (state.statusFilter !== "all" && finalSt !== state.statusFilter) {
+        if (row) row.remove();
+        return;
+      }
+
+      if (row) {
+        row.className = `item-row status-${finalSt}`;
+        row.querySelectorAll("[data-set-status]").forEach(btn => {
+          const [, stKey] = btn.dataset.setStatus.split(":");
+          btn.className = finalSt === stKey ? "active-" + stKey : "";
+        });
       }
       return;
     }
@@ -1196,7 +1290,7 @@
     if (routeCol) {
       state.flightRouteId = routeCol.dataset.selectRoute;
       saveState();
-      renderAll();
+      renderAll(false);
       toast("Flight route updated");
       return;
     }
@@ -1205,7 +1299,7 @@
     if (tierBtn) {
       state.flightTier = tierBtn.dataset.flightTier;
       saveState();
-      renderAll();
+      renderAll(false);
       return;
     }
 
@@ -1219,7 +1313,7 @@
         state.hotels.transit = "htl-hikone";
       }
       saveState();
-      renderAll();
+      renderAll(false);
       return;
     }
 
@@ -1232,7 +1326,7 @@
         else if (state.nights.transit === 0) state.nights.transit = 1;
       }
       saveState();
-      renderAll();
+      renderAll(false);
       toast("Hotel updated");
       return;
     }
@@ -1257,7 +1351,7 @@
     if (e.target.id === "btnEur" || e.target.id === "btnTry") {
       state.currency = e.target.id === "btnTry" ? "TRY" : "EUR";
       saveState();
-      renderAll();
+      renderAll(false);
       return;
     }
 
@@ -1280,13 +1374,13 @@
         toast("Approve at least one item first");
         return;
       }
-      const kml = buildGoogleMapsKml();
+      const kml = await buildGoogleMapsKml();
       const blob = new Blob([kml], { type: "application/vnd.google-earth.kml+xml" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = "japan-seoul-2027-google-maps.kml";
       a.click();
-      toast(`Downloaded KML (${b.approvedItems.length || b.maybeItems.length} pins) — import at mymaps.google.com`);
+      toast(`Downloaded KML (${b.approvedItems.length || b.maybeItems.length} pins)`);
       return;
     }
 
@@ -1304,23 +1398,29 @@
       if (confirm("Reset all Approved / Maybe / Dismissed selections?")) {
         state.statuses = {};
         saveState();
-        renderAll();
+        renderAll(false);
         closeModal("exportModal");
         toast("Triage reset");
       }
     }
   });
 
+  let searchTimer = null;
   document.addEventListener("input", (e) => {
     if (e.target.id === "poolSearch") {
       state.search = e.target.value;
       const pos = e.target.selectionStart;
-      renderMain();
-      const el = document.getElementById("poolSearch");
-      if (el) {
-        el.focus();
-        el.setSelectionRange(pos, pos);
-      }
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        renderSidebarNav();
+        renderMain(false).then(() => {
+          const el = document.getElementById("poolSearch");
+          if (el) {
+            el.focus();
+            el.setSelectionRange(pos, pos);
+          }
+        });
+      }, 120);
       return;
     }
 
@@ -1417,12 +1517,13 @@
       links: url ? [{ label: "Reference", url }] : []
     });
     state.statuses[id] = "approved";
+    state.activeView = "cat-" + category;
     saveState();
     e.target.reset();
     closeModal("addModal");
-    renderAll();
+    renderAll(true);
     toast("Added custom option");
   });
 
-  renderAll();
+  renderAll(false);
 })();
