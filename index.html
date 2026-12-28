@@ -3,101 +3,109 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Japan &amp; Seoul · 27 Feb – 13 Mar 2027 · Trip Pooling Workbench</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Japan &amp; Seoul — 27 Feb to 13 Mar 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Sticky Top Bar -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-title">Japan &amp; Seoul · 2027</div>
-        <div class="brand-sub">27 Feb – 13 Mar · 14 Nights · Pool &amp; Triage</div>
+  <!-- Mobile Compact Top Bar (<= 860px only) -->
+  <div class="mobile-bar">
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open section navigation">Sections</button>
+    <div style="font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Japan &amp; Seoul 2027</div>
+    <button class="mobile-budget-btn num" data-open-modal="budgetModal" id="mobileBudgetVal">€0</button>
+  </div>
+
+  <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+  <div class="layout">
+    <!-- Pinned Left Sticky Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Document sections">
+      <div class="sidebar-head">
+        <div class="sidebar-title">Japan &amp; Seoul 2027</div>
+        <div class="sidebar-meta">27 Feb – 13 Mar · 14 nights</div>
       </div>
 
-      <div class="topbar-actions">
-        <div class="fx-toggle" role="group" aria-label="Currency">
+      <nav class="sidebar-nav" id="sidebarNav"></nav>
+
+      <div class="sidebar-foot">
+        <button class="budget-trigger" data-open-modal="budgetModal" aria-label="Open budget breakdown">
+          <div class="budget-trigger-label">
+            <span>Est. Budget (2 pax)</span>
+            <span>Details</span>
+          </div>
+          <div class="budget-trigger-val num" id="sidebarBudgetVal">€0</div>
+          <div class="budget-trigger-sub num" id="sidebarBudgetSub">0 approved · 0 maybe</div>
+        </button>
+
+        <div class="fx-seg" role="group" aria-label="Display currency">
           <button id="btnEur" class="active">EUR €</button>
           <button id="btnTry">TRY ₺</button>
         </div>
 
-        <button class="budget-pill" data-open-modal="budgetModal" aria-label="Open dynamic budget breakdown">
-          <span class="pill-dot"></span>
-          <span id="budgetPillVal" class="num">€0</span>
-          <span id="budgetPillMeta" class="pill-meta">2 pax</span>
-          <span style="opacity:0.75;font-size:11px;">▾</span>
-        </button>
+        <div class="sidebar-tools">
+          <button class="tool-link" data-open-modal="notesModal">Notes</button>
+          <button class="tool-link" data-open-modal="addModal">+ Add Item</button>
+          <button class="tool-link accent" id="quickShareBtn">Share Link</button>
+          <button class="tool-link" data-open-modal="exportModal">Export</button>
+        </div>
       </div>
-    </div>
-  </header>
+    </aside>
 
-  <!-- Sticky Horizontal Category Nav -->
-  <nav class="nav-ribbon" aria-label="Trip sections">
-    <div class="nav-ribbon-inner" id="navRibbon"></div>
-  </nav>
-
-  <!-- Main Workspace -->
-  <main class="main" id="mainContent"></main>
-
-  <!-- Floating Compact Bottom Bar -->
-  <div class="bottom-bar" role="toolbar" aria-label="Quick trip actions">
-    <button data-open-modal="budgetModal">💰 Budget</button>
-    <button data-open-modal="notesModal">📝 Notes</button>
-    <button data-open-modal="addModal">＋ Add Idea</button>
-    <button class="primary-cta" data-open-modal="exportModal">Export Pool (<span id="bottomApprovedCount" class="num">0</span>)</button>
+    <!-- Single Clean Main Reading Column -->
+    <main class="main" id="mainContent"></main>
   </div>
 
-  <!-- Dynamic Budget Modal -->
+  <!-- Dynamic Budget Pop-up -->
   <div class="modal-backdrop" id="budgetModal" role="dialog" aria-modal="true" aria-labelledby="budgetModalTitle">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <h3 id="budgetModalTitle">Dynamic Budget Breakdown</h3>
-        <button class="close-btn" data-close-modal="budgetModal" aria-label="Close">✕</button>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 id="budgetModalTitle">Budget Breakdown (2 Adults)</h3>
+        <button class="modal-close" data-close-modal="budgetModal">Close</button>
       </div>
       <div class="modal-body" id="budgetModalBody"></div>
     </div>
   </div>
 
-  <!-- Global Notes & Scratchpad Modal -->
+  <!-- Scratchpad & Per-Card Notes -->
   <div class="modal-backdrop" id="notesModal" role="dialog" aria-modal="true" aria-labelledby="notesModalTitle">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <h3 id="notesModalTitle">Trip Scratchpad &amp; Card Notes</h3>
-        <button class="close-btn" data-close-modal="notesModal" aria-label="Close">✕</button>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 id="notesModalTitle">Trip Scratchpad &amp; Item Notes</h3>
+        <button class="modal-close" data-close-modal="notesModal">Close</button>
       </div>
       <div class="modal-body" id="notesModalBody"></div>
     </div>
   </div>
 
-  <!-- Add Custom Idea Modal -->
+  <!-- Add Custom Option -->
   <div class="modal-backdrop" id="addModal" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <h3 id="addModalTitle">Add Custom Idea to Pool</h3>
-        <button class="close-btn" data-close-modal="addModal" aria-label="Close">✕</button>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 id="addModalTitle">Add Custom Option to Pool</h3>
+        <button class="modal-close" data-close-modal="addModal">Close</button>
       </div>
       <div class="modal-body">
         <form id="customIdeaForm">
-          <div class="form-field">
-            <label for="ciTitle">Title *</label>
-            <input id="ciTitle" required placeholder="e.g., TeamLab Borderless or Yanaka Ginza stroll" />
+          <div class="field">
+            <label for="ciTitle">Title</label>
+            <input id="ciTitle" required placeholder="e.g., Yanaka Ginza walk or TeamLab Borderless" />
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-            <div class="form-field">
+            <div class="field">
               <label for="ciCategory">Category</label>
               <select id="ciCategory">
                 <option value="classical">Classical &amp; Kabuki</option>
                 <option value="dining">Dining &amp; Jazz</option>
                 <option value="history">Sengoku &amp; Kamakura</option>
-                <option value="vinyl">Vinyl &amp; FromSoft</option>
+                <option value="vinyl">Vinyl &amp; FromSoftware</option>
                 <option value="nature">Nature, Blossoms &amp; Fuji</option>
                 <option value="seoul">Seoul (3 Nights)</option>
               </select>
             </div>
-            <div class="form-field">
+            <div class="field">
               <label for="ciRegion">Region</label>
               <select id="ciRegion">
                 <option value="Tokyo">Tokyo</option>
@@ -109,34 +117,34 @@
             </div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-            <div class="form-field">
-              <label for="ciCost">Est. Cost for 2 Adults (EUR)</label>
+            <div class="field">
+              <label for="ciCost">Est. Cost for 2 (EUR)</label>
               <input id="ciCost" type="number" min="0" value="40" />
             </div>
-            <div class="form-field">
-              <label for="ciUrl">Optional Link</label>
+            <div class="field">
+              <label for="ciUrl">Reference URL (Optional)</label>
               <input id="ciUrl" type="url" placeholder="https://..." />
             </div>
           </div>
-          <div class="form-field">
-            <label for="ciSummary">Short Note / Why You Want It</label>
-            <textarea id="ciSummary" rows="3" placeholder="Details, booking note, or reason..."></textarea>
+          <div class="field">
+            <label for="ciSummary">Summary / Note</label>
+            <textarea id="ciSummary" rows="3" placeholder="Location, booking details, or reason to include"></textarea>
           </div>
           <div style="display:flex;justify-content:flex-end;gap:8px;">
-            <button type="button" class="btn-outline" data-close-modal="addModal">Cancel</button>
-            <button type="submit" class="btn-solid">Add &amp; Approve</button>
+            <button type="button" class="btn" data-close-modal="addModal">Cancel</button>
+            <button type="submit" class="btn primary">Add &amp; Approve</button>
           </div>
         </form>
       </div>
     </div>
   </div>
 
-  <!-- Export Pool Modal -->
+  <!-- Share & Export Modal -->
   <div class="modal-backdrop" id="exportModal" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <h3 id="exportModalTitle">Your Pool Summary · Phase 2 Handoff</h3>
-        <button class="close-btn" data-close-modal="exportModal" aria-label="Close">✕</button>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 id="exportModalTitle">Share Picks &amp; Export Summary</h3>
+        <button class="modal-close" data-close-modal="exportModal">Close</button>
       </div>
       <div class="modal-body" id="exportModalBody"></div>
     </div>
