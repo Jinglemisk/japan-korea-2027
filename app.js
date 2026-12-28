@@ -199,10 +199,18 @@
       </a>
     `;
 
+    const archiveLink = {
+      id: "sec-archive",
+      label: "Archive (Dismissed)",
+      count: String(b.dismissedItems.length)
+    };
+
     document.getElementById("sidebarNav").innerHTML =
       topLinks.map(linkHtml).join("") +
       `<div class="sidebar-sep"></div>` +
-      catLinks.map(linkHtml).join("");
+      catLinks.map(linkHtml).join("") +
+      `<div class="sidebar-sep"></div>` +
+      linkHtml(archiveLink);
   }
 
   function updateMetricStrip() {
@@ -612,11 +620,48 @@
 
     if (renderedSections === 0) {
       html += `
-        <div style="padding:18px;border:1px solid var(--border);background:var(--surface);font-size:13.5px;color:var(--fg-secondary);">
+        <div style="padding:18px;border:1px solid var(--border);background:var(--surface);font-size:13.5px;color:var(--fg-secondary);margin-bottom:32px;">
           No pool options match the active filters. <button class="text-toggle" id="clearFiltersBtnEmpty">Reset filters</button>
         </div>
       `;
     }
+
+    const dismissedAll = items.filter(it => getStatus(it.id) === "dismissed");
+    html += `
+      <section class="doc-section" id="sec-archive">
+        <div class="section-header">
+          <h2>Archive (Dismissed)</h2>
+          <span class="section-meta">${dismissedAll.length} dismissed option${dismissedAll.length === 1 ? "" : "s"}</span>
+        </div>
+        ${dismissedAll.length === 0
+          ? `<div style="padding:14px;border:1px solid var(--border);background:var(--surface);font-size:13px;color:var(--fg-muted);">No dismissed items yet. Dismissed options stay dimmed in their category and are also collected here for review or one-click restore.</div>`
+          : `<div class="archive-list">
+              ${dismissedAll.map(it => {
+                const catLabel = (DATA.categories.find(c => c.id === it.category) || {}).label || it.category;
+                const note = (state.itemNotes[it.id] || "").trim();
+                return `
+                  <div class="archive-row">
+                    <div>
+                      <div class="item-kicker">
+                        <span>${esc(it.region.toUpperCase())}</span>
+                        <span>·</span>
+                        <span>${esc(catLabel.toUpperCase())}</span>
+                      </div>
+                      <div style="font-weight:600;font-size:14px;">${esc(it.title)}</div>
+                      <div style="font-size:12.5px;color:var(--fg-muted);">${esc(it.subtitle)}</div>
+                      ${note ? `<div style="font-size:12px;color:var(--fg-secondary);margin-top:4px;">Note: ${esc(note)}</div>` : ""}
+                    </div>
+                    <div class="triage-strip">
+                      <button data-restore-item="${esc(it.id)}:undecided">Restore</button>
+                      <button data-restore-item="${esc(it.id)}:approved">Approve</button>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>`
+        }
+      </section>
+    `;
 
     document.getElementById("mainContent").innerHTML = html;
     updateMetricStrip();
@@ -887,26 +932,43 @@
       return;
     }
 
+    const restoreBtn = e.target.closest("[data-restore-item]");
+    if (restoreBtn) {
+      const [id, targetStatus] = restoreBtn.dataset.restoreItem.split(":");
+      state.statuses[id] = targetStatus;
+      saveState();
+      renderAll();
+      toast(targetStatus === "approved" ? "Moved from archive to Approved" : "Restored from archive");
+      return;
+    }
+
     const setSt = e.target.closest("[data-set-status]");
     if (setSt) {
       const [id, nextStatus] = setSt.dataset.setStatus.split(":");
       const cur = getStatus(id);
+      const prevWasDismissed = cur === "dismissed";
       state.statuses[id] = cur === nextStatus ? "undecided" : nextStatus;
+      const nowDismissed = state.statuses[id] === "dismissed";
       saveState();
       renderChrome();
       renderSidebarNav();
       updateMetricStrip();
 
-      const row = document.querySelector(`[data-card-id="${CSS.escape(id)}"]`);
-      if (row) {
-        const finalSt = state.statuses[id];
-        row.className = `item-row status-${finalSt}`;
-        row.querySelectorAll("[data-set-status]").forEach(btn => {
-          const [, stKey] = btn.dataset.setStatus.split(":");
-          btn.className = finalSt === stKey ? "active-" + stKey : "";
-        });
+      if (prevWasDismissed !== nowDismissed || state.statusFilter !== "all") {
+        const y = window.scrollY;
+        renderMain();
+        window.scrollTo(0, y);
+      } else {
+        const row = document.querySelector(`[data-card-id="${CSS.escape(id)}"]`);
+        if (row) {
+          const finalSt = state.statuses[id];
+          row.className = `item-row status-${finalSt}`;
+          row.querySelectorAll("[data-set-status]").forEach(btn => {
+            const [, stKey] = btn.dataset.setStatus.split(":");
+            btn.className = finalSt === stKey ? "active-" + stKey : "";
+          });
+        }
       }
-      if (state.statusFilter !== "all") renderMain();
       return;
     }
 

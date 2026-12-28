@@ -690,6 +690,26 @@ table.data-table th.num { text-align: right; }
   opacity: 0.52;
   background: var(--surface);
 }
+.item-row.status-dismissed .item-title {
+  text-decoration: line-through;
+  color: var(--fg-muted);
+}
+
+/* Archive (Dismissed) Section */
+.archive-list {
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.archive-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.archive-row:last-child { border-bottom: none; }
 
 .item-photo {
   width: 168px;
