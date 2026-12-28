@@ -601,21 +601,23 @@ window.TRIP_DATA = {
       category: "dining",
       region: "Tokyo",
       subtag: "LIVE JAZZ CLUBS",
-      title: "Shinjuku Pit Inn & Body & Soul (Shibuya)",
-      subtitle: "Core Tokyo Live Jazz Venues (Plus Blue Note / Cotton Club)",
+      title: "Shinjuku Pit Inn · Alfie (Roppongi) · Blue Note / Cotton Club",
+      subtitle: "Verified Open Tokyo Live Jazz Venues (Body & Soul Closed Sep 2026)",
       img: "assets/omoide-yokocho.jpg",
       costEur2: 65,
-      costLabel: "€40–€75 for 2 (Pit Inn €35–€58 · Body & Soul €60–€75)",
-      localPrice: "¥3,000–¥5,500/pp + drinks",
-      summary: "Shinjuku Pit Inn (est. 1965) is a pure listening room for Japanese modern jazz (matinees from €8/pp). Body & Soul in Shibuya offers a custom-acoustic basement where one music charge covers both sets.",
+      costLabel: "Pit Inn €35–€58 · Alfie €55–€80 · Blue Note/Cotton Club €85–€175 for 2",
+      localPrice: "¥3,000–¥6,600/pp + drinks",
+      summary: "Shinjuku Pit Inn (est. 1965) is Tokyo's unpretentious shrine to serious Japanese modern jazz (matinees from €8/pp). Alfie (Roppongi) hosts intimate nightly acoustic trios and vocalists; Blue Note Tokyo (Aoyama) and Cotton Club (Marunouchi) bring top global headliners.",
       details: [
-        "Supper-club alternative for international headliners: Blue Note Tokyo (Aoyama, €80–€175 for 2 + food/drinks) or Cotton Club Tokyo.",
-        "Local jam-session alternative: Jazz Spot Intro (Takadanobaba, €24–€40 for 2)."
+        "Closure note: Legendary Body & Soul Shibuya permanently closed Sep 26, 2026 after 52 years.",
+        "Blue Note Tokyo early-2027 roster includes Makoto Ozone, Kurt Rosenwinkel, Bill Charlap, and Ben Wendel (strict advance online booking).",
+        "Raw local jam-session option: Jazz Spot Intro (Takadanobaba, €24–€40 for 2; Sat 10-hour all-night practice jam 18:30–04:30)."
       ],
       links: [
         { label: "Pit Inn", url: "http://pit-inn.com/" },
-        { label: "Body & Soul", url: "https://www.bodyandsoul.co.jp/" },
-        { label: "Blue Note", url: "https://www.bluenote.co.jp/" }
+        { label: "Alfie Roppongi", url: "https://alfie.tokyo/" },
+        { label: "Blue Note", url: "https://www.bluenote.co.jp/" },
+        { label: "Cotton Club", url: "https://www.cottonclubjapan.co.jp/" }
       ]
     },
     {
