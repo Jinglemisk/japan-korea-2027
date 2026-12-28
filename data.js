@@ -51,6 +51,20 @@ window.TRIP_DATA = {
       label: "LOGISTICS & CLOSURES",
       title: "Airport tax-free refunds, Bukchon curfew, Monday closures",
       body: "Since Nov 2026, Japan tax-free (min ¥5,500) is refunded digitally at the airport before baggage drop (carry passport). Bukchon Red Zone enforces a 10:00–17:00 curfew (₩100,000 fine). Most museums in both countries close Mondays (Mar 1 and Mar 8)."
+    },
+    {
+      id: "alert-wave2-closures",
+      severity: "warn",
+      label: "SUMO, ART & ROPEWAY 2027",
+      title: "Osaka Sumo opens Mar 14 (1 day after trip); Miho & MoMAK closed; Shosha ropeway closed",
+      body: "Haru Basho opens Sun Mar 14 (catch Osaka pre-basho stable practice Mar 2–12 and free Dohyo-matsuri Mar 13). Miho Museum stays closed through Mar 12; MoMAK Kyoto closes Jan 18–Mar 31; Shoshazan Ropeway closes Feb 5–Oct 28 (Engyo-ji reachable on foot only)."
+    },
+    {
+      id: "alert-lotteries",
+      severity: "danger",
+      label: "UPCOMING DROP DATES",
+      title: "Jan 2027 booking drops: teamLab (Jan 1), Yamazaki lottery (Jan 13–17), Benfiddich (Jan 20)",
+      body: "Suntory Yamazaki March tour lottery runs Jan 13–17, 2027 (zero walk-ins). Bar Benfiddich TableCheck drops around the 20th of the prior month. National Noh Theatre March tickets open Feb 10."
     }
   ],
 
@@ -334,15 +348,23 @@ window.TRIP_DATA = {
         }
       ]
     },
-    popovNote: "Checked English, Japanese (ガヴリール・ポポーフ), Korean, and Wise Music calendars. Confirmed zero performances of Gavriil Popov in Japan or South Korea during Feb–Mar 2027 (the only global 2027 listing is Chamber Symphony Op. 2 at Carnegie Hall NY in June). Major Shostakovich, Sibelius, and Debussy subscriptions fall just outside your window (Feb 19–20 and Mar 19–28), leaving two Mahler symphonies, Ravel, Prokofiev, Stravinsky, and Bach's St. Matthew Passion as the primary orchestral targets."
+    popovNote: "Checked English, Japanese (ガヴリール・ポポーフ), Korean, and Wise Music calendars. Confirmed zero performances of Gavriil Popov in Japan or South Korea during Feb–Mar 2027 (the only global 2027 listing is Chamber Symphony Op. 2 at Carnegie Hall NY in June). Major Shostakovich, Sibelius, and Debussy subscriptions fall just outside your window (Feb 19–20 and Mar 19–28), leaving two Mahler symphonies, Ravel, Prokofiev, Stravinsky, and Bach's St. Matthew Passion as the primary orchestral targets.",
+    artClosureNote: "2027 exclusions verified: Miho Museum (I.M. Pei, Shiga) stays closed for winter through Mar 12 (reopens Mar 13, departure day). MoMAK (Kyoto) is closed Jan 18–Mar 31 for renovation. Tokyo Teien Art Museum is open indoors but has garden and restaurant renovation closures through Mar 31.",
+    sumoNote: "2027 Osaka March Grand Sumo Tournament (Haru Basho) officially runs Sun Mar 14 – Sun Mar 28 (starting 1 day after your Mar 13 departure). Tokyo's Arashio-beya window practice is also closed in March because stables relocate to Osaka around Mar 1 — making Osaka pre-basho stable practice (Mar 2–12) and the free Mar 13 Dohyo-matsuri ring blessing your actual sumo options."
   },
 
   categories: [
     { id: "classical", label: "Classical & Kabuki" },
     { id: "dining", label: "Dining & Jazz" },
+    { id: "drinks", label: "Cocktails, Whisky & Sake" },
     { id: "history", label: "Sengoku & Kamakura" },
+    { id: "art", label: "Architecture & Art" },
+    { id: "crafts", label: "Sumo, Noh & Workshops" },
     { id: "vinyl", label: "Vinyl & FromSoftware" },
     { id: "nature", label: "Nature, Blossoms & Fuji" },
+    { id: "walks", label: "Neighborhood Walks" },
+    { id: "osaka", label: "Osaka Detour (30m)" },
+    { id: "towns", label: "Hidden Towns (<= 2h)" },
     { id: "seoul", label: "Seoul (3 Nights)" }
   ],
 
@@ -1254,6 +1276,762 @@ window.TRIP_DATA = {
       links: [
         { label: "Cimer Spa", url: "https://www.p-city.com" },
         { label: "Sulwhasoo", url: "https://www.sulwhasoo.com" }
+      ]
+    },
+
+    // ======================== COCKTAILS, WHISKY & SAKE ========================
+    {
+      id: "drk-benfiddich",
+      category: "drinks",
+      region: "Tokyo",
+      subtag: "BOTANICAL APOTHECARY BAR",
+      dateAnchor: "TableCheck drops ~Jan 20 & Feb 20",
+      title: "Bar Benfiddich (Nishi-Shinjuku)",
+      subtitle: "Hiroyasu Kayama · Farm-to-Glass Herbs, House Absinthe & Amari · Non-Smoking",
+      img: "assets/benfiddich.jpg",
+      costEur2: 86,
+      costLabel: "€69–€104 for 2 (cover + 2 bespoke drinks each)",
+      localPrice: "¥1,000 cover + ¥2,500–¥3,800/drink",
+      summary: "Menu-free 15-seat apothecary bar where Hiroyasu Kayama builds bespoke cocktails from herbs grown on his Saitama farm, mortar-crushed botanicals, and house-distilled spirits.",
+      details: [
+        "Mandatory TableCheck reservation across three 1h50m seatings (19:00, 21:00, 23:00); irregular monthly closures.",
+        "Booking drop: Check Instagram and TableCheck around Jan 20 (for late Feb) and Feb 20 (for March). Auto-cancelled if >15 min late (¥5,000/pp penalty).",
+        "Non-smoking; avoid strong fragrance."
+      ],
+      urgency: "TABLECHECK DROP",
+      links: [
+        { label: "Benfiddich", url: "https://benfiddich.tokyo/" },
+        { label: "TableCheck", url: "https://www.tablecheck.com/en/shops/benfiddich/reserve" }
+      ]
+    },
+    {
+      id: "drk-highfive",
+      category: "drinks",
+      region: "Tokyo",
+      subtag: "CLASSIC GINZA BESPOKE BAR",
+      title: "Bar High Five (Ginza)",
+      subtitle: "Hidetsugu Ueno's Team · Hand-Carved Diamond Ice & Hard-Shake Precision",
+      img: "assets/old-fashioned.jpg",
+      costEur2: 75,
+      costLabel: "€64–€87 for 2 (cover + 2 bespoke drinks each)",
+      localPrice: "¥1,000 cover + ¥2,200–¥3,200/drink",
+      summary: "Quintessential non-smoking Ginza cocktail sanctuary (3 min from Ginza Station). No written menu — state your preferred base spirit, dryness, or mood for bespoke classics over hand-carved ice.",
+      details: [
+        "Walk-in first-come, first-served (no advance online booking). Arrive 17:00–17:30 or call same-evening (+81 3-3571-5815).",
+        "Mon–Sat 17:00–01:00; closed Sundays and National Holidays. Smart-casual dress."
+      ],
+      links: [
+        { label: "Bar High Five", url: "https://www.barhighfive.com/" }
+      ]
+    },
+    {
+      id: "drk-zoetrope",
+      category: "drinks",
+      region: "Tokyo",
+      subtag: "300+ JAPANESE WHISKIES",
+      title: "Shot Bar Zoetrope (Nishi-Shinjuku)",
+      subtitle: "Rare & Vintage Japanese Whisky Library · Strictly Non-Smoking",
+      img: "assets/bar-whisky.jpg",
+      costEur2: 65,
+      costLabel: "€42–€88 for 2 (cover + 2 drams each; ultra-rares higher)",
+      localPrice: "¥600 cover + ¥1,500–¥3,500+/dram",
+      summary: "Intimate 16-seat Nishi-Shinjuku room run by Atsushi Horigami pouring 300+ rare and discontinued Japanese whiskies (Chichibu, Mars, Suntory, vintage single casks) beneath projected silent films.",
+      details: [
+        "Walk-in right at 17:00 opening (Tue–Sat ~17:00–23:00; closed Sun, holidays & irregular Mondays — check Facebook page first).",
+        "Strict house etiquette: small groups only (2 is ideal), never nose open bottles directly, ask before photographing bottles, quiet voices."
+      ],
+      links: [
+        { label: "Zoetrope Updates", url: "https://www.facebook.com/ShotBarZoetrope" }
+      ]
+    },
+    {
+      id: "drk-yamazaki",
+      category: "drinks",
+      region: "Kyoto",
+      subtag: "MALT WHISKY DISTILLERY · 15M FROM KYOTO",
+      dateAnchor: "Mar Lottery: Jan 13–17, 2027",
+      title: "Suntory Yamazaki Distillery (Between Kyoto & Osaka)",
+      subtitle: "Japan's First Malt Whisky Distillery · Guided Tour + Rare Paid Tasting Lounge",
+      img: "assets/yamazaki-distillery.jpg",
+      costEur2: 55,
+      costLabel: "€35–€74 for 2 (Monozukuri Tour + rare pours) · Museum-only €17–€58",
+      localPrice: "Tour ¥3,000/pp · Yamazaki 18 / Hibiki 21 pours ¥1.8k–¥3.4k",
+      summary: "Just 15 min southwest of Kyoto Station on the JR Kyoto Line. Tour copper pot stills and sample rare expressions (Yamazaki 18, Hibiki 21) at distillery-direct prices in the Tasting Lounge.",
+      details: [
+        "ZERO walk-ins allowed: neither the Museum nor Tasting Lounge can be entered without an advance reservation.",
+        "March 2027 paid tour lottery runs Jan 13 (10:00 JST) – Jan 17, 2027 (16:29 JST); results Jan 19. Backup: free Whisky Museum + Tasting Lounge slots open first-come ~1 month prior.",
+        "Passports checked against booking names; Tasting Lounge is strictly cashless; train access only (zero-tolerance driving law)."
+      ],
+      urgency: "LOTTERY JAN 13–17",
+      links: [
+        { label: "Yamazaki Distillery", url: "https://www.suntory.com/factory/yamazaki/" },
+        { label: "Booking Portal", url: "https://reserve.suntory.co.jp/" }
+      ]
+    },
+    {
+      id: "drk-fushimi-sake",
+      category: "drinks",
+      region: "Kyoto",
+      subtag: "SAKE BREWERY DISTRICT",
+      title: "Fushimi Sake District: Gekkeikan Museum & 18-Brewery Tasting Village",
+      subtitle: "15 Min South of Kyoto · Seamless 10-Min Train Hop After Fushimi Inari",
+      img: "assets/gekkeikan-fushimi.jpg",
+      costEur2: 36,
+      costLabel: "€26–€46 for 2 (Museum + shared 18-sake flight + snacks)",
+      localPrice: "Gekkeikan ¥600/pp · 18-Brewery Flight ¥3,280",
+      summary: "Historic willow-lined canal quarter famed for soft spring water and wooden kura breweries. Combine Gekkeikan Okura Sake Museum (3 tastings + souvenir cup) with the 18-brewery flight at Fushimi Sake Village.",
+      details: [
+        "Transit: 8–10 min southbound on Keihan Main Line from Fushimi-Inari Station to Chushojima Station (5 min walk).",
+        "Gekkeikan Museum (09:30–16:30): strictly cashless; book online slot 1–3 weeks ahead.",
+        "Fushimi Sake Village (~11:00–22:00): walk-in friendly; avoid Tuesdays (food stalls close Tuesday)."
+      ],
+      links: [
+        { label: "Gekkeikan Museum", url: "https://www.gekkeikan.com/museum/" },
+        { label: "Fushimi Sake Village", url: "https://fushimi-sakagura-kouji.com/" }
+      ]
+    },
+    {
+      id: "drk-rocking-chair",
+      category: "drinks",
+      region: "Kyoto",
+      subtag: "MACHIYA FIREPLACE BAR",
+      title: "Bar Rocking Chair (Central Kyoto)",
+      subtitle: "100-Year-Old Machiya, Real Wood Fireplace & Courtyard Garden · Asia's 50 Best",
+      img: "assets/rocking-chair-kyoto.jpg",
+      costEur2: 66,
+      costLabel: "€61–€72 for 2 (cover + 2 bespoke cocktails each)",
+      localPrice: "¥880 cover + ¥2,000–¥2,400/drink",
+      summary: "Restored century-old wooden townhouse with a crackling winter fireplace and quiet courtyard garden near Shijo/Karasuma. Menu-free bespoke classics tailored to taste.",
+      details: [
+        "No advance online reservations: phone same day (+81 75-496-8679) between 17:00–18:00 or ~30 min prior to arrival. Closed Tuesdays.",
+        "Caveat: Smoking and cigars are permitted inside; skip if sensitive to smoke."
+      ],
+      links: [
+        { label: "Bar Rocking Chair", url: "http://bar-rockingchair.jp/" }
+      ]
+    },
+
+    // ======================== ARCHITECTURE & ART ========================
+    {
+      id: "art-nezu",
+      category: "art",
+      region: "Tokyo",
+      subtag: "KENGO KUMA + PRIVATE GARDEN",
+      title: "Nezu Museum (Minami-Aoyama)",
+      subtitle: "Bamboo Approach · 17,000 sqm Garden with Late-Winter Plums · Pre-Modern Art",
+      img: "assets/nezu-museum.jpg",
+      costEur2: 16,
+      costLabel: "€16.20 for 2 online (€18.50 door; includes garden)",
+      localPrice: "¥1,400/pp online · ¥1,600 door",
+      summary: "Kengo Kuma's hushed bamboo-lined corridor transitions off Aoyama's avenues into East Asian sculpture galleries, a sprawling strolling garden with four teahouses and plum blossoms, and the glass-walled NEZUCAFE.",
+      details: [
+        "Verified 2027 exhibitions (open full window): Buddhist Sculptures (Jan 30 – Mar 28), Doro-e city paintings, and Spring Tea Ceremony Utensils.",
+        "10:00–17:00; closed Mondays (Mar 1 and Mar 8). Reserve online timed-entry 3–7 days ahead to save ¥200/pp and beat cafe lines."
+      ],
+      links: [
+        { label: "Nezu Museum", url: "https://www.nezu-muse.or.jp/en/" }
+      ]
+    },
+    {
+      id: "art-omotesando",
+      category: "art",
+      region: "Tokyo",
+      subtag: "PRITZKER ARCHITECTURE WALK",
+      title: "Omotesando & Minami-Aoyama Architecture Loop",
+      subtitle: "Herzog & de Meuron · Kengo Kuma · Toyo Ito · SANAA · MVRDV · Tadao Ando",
+      img: "assets/prada-aoyama.jpg",
+      costEur2: 0,
+      costLabel: "Free walk (optional €9–€17 SunnyHills tea / cake)",
+      localPrice: "¥0 (outdoor + boutiques)",
+      summary: "Highest concentration of Pritzker-level retail architecture in Asia, walking straight from Nezu Museum: Prada Aoyama glass diagrid, Kengo Kuma's nail-free timber SunnyHills, Toyo Ito's TOD'S concrete tree facade, SANAA's Dior, and MVRDV's Gyre.",
+      details: [
+        "SunnyHills (open daily 11:00–19:00) serves Taiwanese oolong tea with pineapple cake tastings inside Kuma's cypress latticework.",
+        "Walk weekday mornings (09:30–11:30) for unobstructed facade sightlines."
+      ],
+      links: [
+        { label: "SunnyHills", url: "https://www.sunnyhills.com.tw/store/en/" },
+        { label: "Gyre", url: "https://gyre-omotesando.com/" }
+      ]
+    },
+    {
+      id: "art-roppongi-triangle",
+      category: "art",
+      region: "Tokyo",
+      subtag: "TADAO ANDO · KUROKAWA · LATE-NIGHT ART",
+      title: "Roppongi Art Triangle: 21_21 DESIGN SIGHT · Mori Art Museum · Free NACT",
+      subtitle: "'Time' Design Show (Ando) + Mariko Mori Retrospective (Open to 22:00)",
+      img: "assets/design-sight-2121.jpg",
+      costEur2: 48,
+      costLabel: "€46–€50 for 2 combined (weekday online; NACT atrium free)",
+      localPrice: "21_21 ~¥1.5k + Mori ¥2.6k–¥2.8k/pp",
+      summary: "Three landmark buildings within 10 minutes on foot: Tadao Ando's folded-steel 21_21 DESIGN SIGHT ('Time', Feb 5–May 23), 53F Mori Art Museum ('Mariko Mori: All That Shines', open until 22:00), and free entry to Kisho Kurokawa's glass-wave NACT atrium.",
+      details: [
+        "Closures: 21_21 and NACT close Tuesdays (Mar 2 and Mar 9); Mori Art Museum is open daily (Wed–Mon to 22:00, Tue to 17:00).",
+        "Bonus Feb 27–28: NACT hosts the free 50th Tokyo Five Art Universities Joint Graduation Exhibition.",
+        "Book Mori timed-entry 3–7 days ahead online; optional Tokyo City View combo brings Mori to €52 for 2."
+      ],
+      links: [
+        { label: "21_21 Design Sight", url: "https://www.2121designsight.jp/en/" },
+        { label: "Mori Art Museum", url: "https://www.mori.art.museum/en/" },
+        { label: "NACT", url: "https://www.nact.jp/english/" }
+      ]
+    },
+    {
+      id: "art-teamlab-borderless",
+      category: "art",
+      region: "Tokyo",
+      subtag: "AZABUDAI HILLS · ZERO CLOSURES IN WINDOW",
+      dateAnchor: "Mar Tickets Open Jan 1, 2027",
+      title: "teamLab Borderless at Azabudai Hills (Beats Planets)",
+      subtitle: "Heatherwick Studio Urban Village + 50+ Migrating Digital Installations",
+      img: "assets/teamlab-borderless.jpg",
+      costEur2: 48,
+      costLabel: "€39–€67 for 2 (typical early-Mar weekday €44–€51)",
+      localPrice: "¥3,400–¥5,800/pp dynamic online",
+      summary: "Permanent flagship digital museum set inside Thomas Heatherwick's landscaped Azabudai Hills. Beats Toyosu's Planets for architecture-minded adults: nonlinear wandering without fixed queues or barefoot water wading.",
+      details: [
+        "Verified open every single day of Feb 27 – Mar 13, 2027 (scheduled closures fall Feb 17–18 and Mar 16).",
+        "Tickets release on the 1st of the month 2 months prior (Mar slots open Jan 1, 2027). Take 08:30/09:00 or post-19:00 slots for quietest rooms."
+      ],
+      urgency: "BOOK JAN 1",
+      links: [
+        { label: "teamLab Borderless", url: "https://www.teamlab.art/e/tokyo/" }
+      ]
+    },
+    {
+      id: "art-kyocera-kyoto",
+      category: "art",
+      region: "Kyoto",
+      subtag: "JUN AOKI RENOVATION + GARDEN",
+      title: "Kyoto City KYOCERA Museum of Art (Okazaki)",
+      subtitle: "1933 Heritage Shell + 2020 Sunken Glass Ribbon + Contemporary Cube",
+      img: "assets/kyocera-museum.jpg",
+      costEur2: 29,
+      costLabel: "€8.40 (Collection) · €29.20 for 2 (Collection + Cube) · Hall & Garden Free",
+      localPrice: "Collection ¥730 · Higashiyama Cube ¥1,800/pp",
+      summary: "Japan's oldest public art museum building, reimagined by Jun Aoki with a sunken Glass Ribbon entrance and serene rear pond garden beside Nanzen-ji. Verified 2027 shows: Raphael Zarka ('Geometry, Time and Skateboarding') and Modernity in Kyoto Lacquerware.",
+      details: [
+        "10:00–18:00; closed Mondays (Mar 1 and Mar 8). Walk-in friendly.",
+        "Central Hall, The Triangle contemporary gallery, and the Japanese pond garden are free."
+      ],
+      links: [
+        { label: "KYOCERA Museum", url: "https://kyotocity-kyocera.museum/en/" }
+      ]
+    },
+    {
+      id: "art-fukuda-kyoto",
+      category: "art",
+      region: "Kyoto",
+      subtag: "ARASHIYAMA REFUGE + ANDO BONUS",
+      title: "Fukuda Art Museum (Arashiyama) + Optional Tadao Ando Garden of Fine Arts",
+      subtitle: "Timber-and-Glass Engawa Overlooking Togetsukyo Bridge · 'Today ⇔ Edo' Show",
+      img: "assets/fukuda-museum.jpg",
+      costEur2: 18,
+      costLabel: "€17.30 for 2 (+ optional €2.30 Ando Garden in Kitayama)",
+      localPrice: "Fukuda ¥1,500/pp · Ando Garden ¥200/pp",
+      summary: "Calm architectural sanctuary right beside Togetsukyo Bridge escaping Arashiyama's street crowds, with a visitors-only panoramic riverfront cafe. 2027 exhibition pairs Kusama and Nara alongside Edo painting masterworks.",
+      details: [
+        "CRITICAL CLOSURE: Open daily 10:00–17:00 EXCEPT closed Tuesday, March 2, 2027 for maintenance.",
+        "Optional northern Kyoto add-on (30 min): Tadao Ando's open-air brutalist concrete Garden of Fine Arts in Kitayama (daily 09:00–17:00, €2.30 for 2)."
+      ],
+      links: [
+        { label: "Fukuda Art Museum", url: "https://fukuda-art-museum.jp/en/" }
+      ]
+    },
+
+    // ======================== SUMO, NOH & WORKSHOPS ========================
+    {
+      id: "crf-sumo-osaka",
+      category: "crafts",
+      region: "Osaka",
+      subtag: "PRE-BASHO TRAINING + RING BLESSING",
+      dateAnchor: "Asageiko Mar 2–12 · Dohyo-matsuri Sat Mar 13 (10:00)",
+      title: "Osaka Sumo Stable Practice (Asageiko) & Free Dohyo-matsuri Ritual",
+      subtitle: "Haru Basho Opens Sun Mar 14 (1 Day Post-Trip) — Catch Peak Training Week",
+      img: "assets/sumo-dohyo.jpg",
+      costEur2: 205,
+      costLabel: "Asageiko small-group tour €185–€231 for 2 · Dohyo-matsuri FREE",
+      localPrice: "Tour ¥16k–¥20k/pp · Ring Blessing ¥0",
+      summary: "All 45+ sumo stables relocate to temporary Osaka temples/shrines ~Mar 2–12 for intense pre-tournament morning sparring — closer and rawer than arena seats. Cap it with the free Shinto Dohyo-matsuri ring-consecration ritual at EDION Arena on Sat Mar 13.",
+      details: [
+        "2027 Osaka Haru Basho officially opens Sun Mar 14 (if extending 1 day, tickets drop Sat Feb 6 on sumo.pia.jp/en/ at €98–€150 for 2 arena chairs).",
+        "Book authorized Osaka asageiko small-group access 2–3 months ahead (walk-ins turned away at temporary quarters).",
+        "Dohyo-matsuri (Sat Mar 13, doors 09:45, ritual 10:00 sharp): free public entry, strict silence."
+      ],
+      urgency: "BOOK NOW",
+      links: [
+        { label: "Japan Sumo Assoc.", url: "https://www.sumo.or.jp/En/" },
+        { label: "Ticket Oosumo", url: "https://sumo.pia.jp/en/" }
+      ]
+    },
+    {
+      id: "crf-noh-tokyo",
+      category: "crafts",
+      region: "Tokyo",
+      subtag: "FREE BUILT-IN ENGLISH SEAT SCREENS",
+      dateAnchor: "Wed Mar 3 & Sat Mar 13, 13:00 (On Sale Feb 10)",
+      title: "National Noh Theatre (Sendagaya, Tokyo)",
+      subtitle: "Two Verified March 2027 Programs · Personal Seat-Back English Subtitles Included",
+      img: "assets/noh-stage.jpg",
+      costEur2: 54,
+      costLabel: "€40–€67 for 2 (Front-stage Shomen €67; English screen free)",
+      localPrice: "¥3,500–¥5,800/pp",
+      summary: "Best Noh theater in Japan for international visitors: every seat has a free personal English/Japanese screen displaying live translation and staging notes. Both verified March 2027 bills feature cherry-blossom classics plus comic Kyogen.",
+      details: [
+        "Wed Mar 3 (13:00): Kyogen Sado-gitsune + Noh Saigyo-zakura.",
+        "Sat Mar 13 (13:00): Introductory Noh Guide + Kyogen Kanazu + Noh Sakura-gawa.",
+        "General sales open Feb 10, 2027. (Kyoto backup: Kyoto Kanze Kaikan monthly Sunday Reikai, ¥7k–¥9k/pp + ¥1,000 tablet.)"
+      ],
+      links: [
+        { label: "National Noh Theatre", url: "https://www.ntj.jac.go.jp/en/theatre/noh/" }
+      ]
+    },
+    {
+      id: "crf-tea-uji",
+      category: "crafts",
+      region: "Kyoto",
+      subtag: "AUTHENTIC MUNICIPAL TEAHOUSE",
+      title: "Taiho-an Municipal Tea House (Uji) — Authentic Sukiya Tea Ceremony",
+      subtitle: "Zero Kimono-Factory Gimmicks · Rotating Licensed Urasenke / Omotesenke Masters",
+      img: "assets/taiho-an-uji.jpg",
+      costEur2: 21,
+      costLabel: "€17–€21 for 2 (walk-in usucha/gyokuro) · €42–€46 hands-on/koicha",
+      localPrice: "¥1,500–¥4,000/pp incl. wagashi sweet",
+      summary: "Operated directly by Uji City across from Byodo-in Temple (30 min from Kyoto on JR Nara Line). Genuine sukiya-style teahouse open every day of your trip (closed only Fri Feb 26).",
+      details: [
+        "Daily 10:00–16:00 (last entry 15:20–15:30). Walk-in for usucha/gyokuro; book 3+ days ahead for formal koicha or hands-on otemae whisking.",
+        "Central Kyoto English-led alternatives: En Tea Ceremony (private €89/2), Camellia Flower Teahouse (shared €46–€58/2), or Ippodo Kaboku Tearoom (€9–€14/2 walk-in; closed Wed Mar 10)."
+      ],
+      links: [
+        { label: "Uji Tourism / Taiho-an", url: "https://www.kyoto-uji-kankou.or.jp/" },
+        { label: "Ippodo Kyoto", url: "https://www.ippodo-tea.co.jp/" }
+      ]
+    },
+    {
+      id: "crf-kintsugi",
+      category: "crafts",
+      region: "Kyoto",
+      subtag: "REAL URUSHI LACQUER + 24K GOLD",
+      title: "Authentic Urushi Kintsugi Workshop — POJ Studio (Kyoto) / TsuguTsugu (Tokyo)",
+      subtitle: "Food-Safe Traditional Tree-Sap Lacquer & Gold Dusting (Zero Synthetic Epoxy)",
+      img: "assets/kintsugi-art.jpg",
+      costEur2: 185,
+      costLabel: "POJ Kyoto €139 (1h) / €185 (2h) for 2 · TsuguTsugu Tokyo €254 for 2",
+      localPrice: "¥12,000–¥22,000/pp",
+      summary: "Unlike synthetic resin tourist classes, POJ Studio (inside Maana Kiyomizu, Higashiyama) uses 100% natural urushi lacquer and 24K gold powder in a calm English-guided 2-hour session with tea, sending you home with your repaired ceramic piece.",
+      details: [
+        "Book 4–8 weeks ahead (tiny studio capacity).",
+        "Tokyo alternative: Kintsugi Studio TsuguTsugu (Ebisu / Asakusa, 90 min natural urushi + 23K gold, €254 for 2)."
+      ],
+      links: [
+        { label: "POJ Studio", url: "https://pojstudio.com/" },
+        { label: "TsuguTsugu", url: "https://kintsugi-kit.com/" }
+      ]
+    },
+    {
+      id: "crf-woodblock",
+      category: "crafts",
+      region: "Kyoto",
+      subtag: "1891 WOODBLOCK HOUSE",
+      title: "Takezasado Traditional Woodblock Printing (Kyoto, est. 1891)",
+      subtitle: "Carve & Hand-Print Your Own Mokuhanga Postcards in a Working Machiya",
+      img: "assets/woodblock-print.jpg",
+      costEur2: 46,
+      costLabel: "€46 for 2 (2 hrs, cash only, keep carved block & prints)",
+      localPrice: "¥4,000/pp cash",
+      summary: "With Tokyo's Mokuhankan print party permanently discontinued, 130-year-old Takezasado (8 min from Shijo) is Kyoto's authentic working woodblock workshop. Carve your own block and hand-print ~5 postcards with pigments and a baren.",
+      details: [
+        "2-hour sessions (10:00 or 14:00); minimum 2 participants; book at least 2 weeks ahead online.",
+        "Language note: Standard instruction is in Japanese — confirm English staff availability on the inquiry form."
+      ],
+      links: [
+        { label: "Takezasado", url: "https://takezasado.com/" }
+      ]
+    },
+    {
+      id: "crf-sakai-knives",
+      category: "crafts",
+      region: "Osaka",
+      subtag: "600-YEAR BLADE HERITAGE",
+      title: "Sakai Knife Museum (CUT) & Wada Shoten Blade Finishing Workshop",
+      subtitle: "20 Min South of Namba · Whetstone Sharpening & Burn-In Handle Fitting",
+      img: "assets/sakai-knives.jpg",
+      costEur2: 208,
+      costLabel: "Museum FREE · Wada Shoten Workshop ~€208 for 2 (incl. 2 forged knives)",
+      localPrice: "Museum ¥0 · Workshop ~¥18,000/pp incl. blade",
+      summary: "Sakai forges ~90% of Japan's professional chef blades. Pair the free Sakai Traditional Crafts Museum (live weekend sharpening demos) with 150-year-old Wada Shoten to sharpen on whetstones, burn-fit your own handle onto a forged blade, and keep a lifetime engraved Sakai knife.",
+      details: [
+        "Book Wada Shoten or English-guided Sakai blade-finishing packages 3–6 weeks ahead (optional interpreter adds ~€81).",
+        "Zero samurai cosplay; authentic working craft town."
+      ],
+      links: [
+        { label: "Sakai Knife Museum", url: "https://www.sakaidensan.jp/" },
+        { label: "Wada Shoten", url: "https://www.sakaiwada.com/" }
+      ]
+    },
+
+    // ======================== OSAKA DETOUR (30 MIN FROM KYOTO) ========================
+    {
+      id: "osa-sengoku-castle",
+      category: "osaka",
+      region: "Osaka",
+      subtag: "1614–1615 SIEGE OF OSAKA + PEAK PLUMS",
+      title: "Osaka Castle Siege Trail: Megalithic Walls, Free Plum Grove & Sanada Maru",
+      subtitle: "29 Min JR from Kyoto · 1,250 Blooming Plum Trees + Osaka Museum of History + Sanko Shrine",
+      img: "assets/osaka-castle.jpg",
+      costEur2: 21,
+      costLabel: "€21 for 2 (or €7 if skipping concrete tower interior)",
+      localPrice: "Castle ¥1,200 · History Museum ¥600 · Plum Grove & Sanko Free",
+      summary: "Skip treating Osaka Castle as a wooden original (keep is 1931 concrete); go for the colossal 1620s Tokugawa stone walls (108-ton Takoishi), the FREE 1,250-tree Plum Grove peaking late Feb–early Mar, Siege of Osaka screens, Osaka Museum of History, and Sanada Yukimura's Sanko Shrine.",
+      details: [
+        "Transit from Kyoto: JR Special Rapid (29 min, ¥580) or Keihan from Gion-Shijo direct to Temmabashi (50 min, ¥490).",
+        "Closures: Osaka Museum of History closes Tuesdays; Osaka Castle & Plum Grove open daily (Castle fee raised to ¥1,200 in Apr 2025)."
+      ],
+      links: [
+        { label: "Osaka Castle", url: "https://www.osakacastle.net/" },
+        { label: "History Museum", url: "https://www.osakamushis.jp/" }
+      ]
+    },
+    {
+      id: "osa-nakanoshima",
+      category: "osaka",
+      region: "Osaka",
+      subtag: "RIVERFRONT ARCHITECTURE ISLAND",
+      title: "Nakanoshima Architecture Island: NAKKA · Ando Book Forest · Central Public Hall",
+      subtitle: "Zero Tourist Crush · Matte-Black Museum + Tadao Ando Concrete Canyon + Optional Umeda Sky",
+      img: "assets/nakanoshima-museum.jpg",
+      costEur2: 24,
+      costLabel: "Architecture walk FREE · NAKKA exhibition €19–€29 · Umeda Sky €23",
+      localPrice: "NAKKA atrium ¥0 / exhibit ¥1.6k–¥2.5k · Umeda Sky ¥2,000",
+      summary: "Leafy river island directly off Keihan Kitahama/Yodoyabashi pairing Katsuhiko Endo's black-monolith Nakanoshima Museum of Art (2022), 1918 red-brick Central Public Hall, and Tadao Ando's curved concrete Children's Book Forest. Optional sunset at Hiroshi Hara's Umeda Sky Building.",
+      details: [
+        "Closures: NAKKA and Ando's Book Forest close Mondays (Book Forest requires free online booking 14 days ahead; ~50 walk-ins/slot).",
+        "Central Public Hall is open every day of Feb 27–Mar 13, 2027."
+      ],
+      links: [
+        { label: "NAKKA Museum", url: "https://nakka-art.jp/en/" },
+        { label: "Ando Book Forest", url: "https://kodomohonnomori.osaka/" },
+        { label: "Umeda Sky", url: "https://www.skybldg.co.jp/" }
+      ]
+    },
+    {
+      id: "osa-hozenji-uranamba",
+      category: "osaka",
+      region: "Osaka",
+      subtag: "EVENING FOOD CRAWL (SKIP KUROMON)",
+      title: "Hozenji Yokocho & Ura-Namba Standing-Bar Crawl",
+      subtitle: "Moss-Lantern Alley · Mizuno Bib Gourmand Okonomiyaki · Wanaka Takoyaki · Tachinomi",
+      img: "assets/hozenji-yokocho.jpg",
+      costEur2: 54,
+      costLabel: "€46–€61 for 2 (full multi-stop crawl; bring cash)",
+      localPrice: "Wanaka ¥1.5k · Mizuno ¥5k · Ura-Namba ¥4k",
+      summary: "Two minutes off Dotonbori's neon crush, wet cobblestone Hozenji Yokocho glows around moss-covered Mizukake Fudo. Hit Wanaka Sennichimae for molten takoyaki, 3-generation Mizuno for flourless yam okonomiyaki (go 16:30–17:30), then hop through Ura-Namba's local standing bars (Sakatoke, Hidezo, Yakiton Center).",
+      details: [
+        "Skip overpriced Kuromon Market; carry Japanese yen cash for Ura-Namba standing counters."
+      ],
+      links: [
+        { label: "Mizuno", url: "http://www.mizuno-osaka.com/" },
+        { label: "Wanaka Takoyaki", url: "https://takoyaki-wanaka.com/" }
+      ]
+    },
+    {
+      id: "osa-tenma",
+      category: "osaka",
+      region: "Osaka",
+      subtag: "LOCAL LANTERN-ALLEY NIGHTLIFE",
+      title: "Tenma & Ura-Tenma (Chochin Dori) Drinking Labyrinth",
+      subtitle: "1 Stop (2 Min) from JR Osaka · Japan's Longest Arcade + Kushikatsu Shichifukujin",
+      img: "assets/tenma-arcade.jpg",
+      costEur2: 43,
+      costLabel: "€38–€49 for 2 (kushikatsu + 2 lantern-alley standing bars)",
+      localPrice: "Skewers ¥110–¥385 · Highballs ¥300–¥500",
+      summary: "Osaka's authentic local senbero district just 2 min from JR Osaka (making the late Special Rapid back to Kyoto effortless). Walk Tenjinbashisuji Shotengai into Ura-Tenma's lantern alleys for crisp counter kushikatsu at Shichifukujin (beats Shinsekai queues) and tiny seafood standing bars.",
+      details: [
+        "Kushikatsu Shichifukujin closes Mondays (open Tue–Sun 11:30–22:00, walk-in only). Bring cash."
+      ],
+      links: [
+        { label: "Tenjinbashisuji", url: "http://www.tenjin123.com/" }
+      ]
+    },
+    {
+      id: "osa-horie-vinyl",
+      category: "osaka",
+      region: "Osaka",
+      subtag: "DESIGN · VINYL · FROMSOFT BACKUP",
+      title: "Horie Orange Street, Amerikamura Vinyl & TORCH TORCH Shinsaibashi",
+      subtitle: "15-Min Walkable Loop · King Kong & Time Bomb Records + BIOTOP / LiLo Coffee",
+      img: "assets/shinsaibashi-parco.jpg",
+      costEur2: 14,
+      costLabel: "Coffee €10–€15 for 2 + optional LPs / TORCH TORCH",
+      localPrice: "Used LPs ¥1.5k–¥4k · Coffee ¥700–¥1,000",
+      summary: "Compact afternoon loop uniting TORCH TORCH Shinsaibashi PARCO 6F (second stock check for FromSoftware rings/tees), Osaka's vinyl pillars King Kong Records (BIG STEP B1F) and Time Bomb Records (Minamihorie), and calm indie design/coffee along Orange Street (BIOTOP, LiLo Coffee open to 23:00).",
+      details: [
+        "All five stops operate daily (~11:00–20:00; LiLo Coffee to 23:00) and sit 10 min north of Hozenji Yokocho for an easy evening pairing."
+      ],
+      links: [
+        { label: "TORCH TORCH", url: "https://torchtorch.jp/en/store/" },
+        { label: "Time Bomb", url: "https://www.timebomb.co.jp/" },
+        { label: "LiLo Coffee", url: "https://lilocoffee.shop/" }
+      ]
+    },
+
+    // ======================== NEIGHBORHOOD WALKS ========================
+    {
+      id: "wlk-yanesen",
+      category: "walks",
+      region: "Tokyo",
+      subtag: "PRE-WAR SHITAMACHI + FINAL SHOGUN",
+      title: "Yanaka, Nezu & Sendagi ('Yanesen') Historic Walk",
+      subtitle: "JR Nippori → Nezu Stn (3.5–4.5h) · Grave of Tokugawa Yoshinobu · Asakura Sculpture Museum",
+      img: "assets/yanaka-ginza.jpg",
+      costEur2: 30,
+      costLabel: "Admissions €5.80 for 2 · With coffee & Yanaka Beer Hall €26–€35",
+      localPrice: "Asakura Museum ¥500/pp · Nezu Shrine & SCAI Free",
+      summary: "Rare wooden Shitamachi district that survived WWII firebombing: visit the moss-covered Tokugawa precinct holding 15th Shogun Tokugawa Yoshinobu's grave, Fumio Asakura's 1935 concrete-and-sukiya courtyard studio, SCAI THE BATHHOUSE gallery, 1938 Kayaba Coffee, Yanaka Ginza sunset stairs, and 1706 Nezu Shrine.",
+      details: [
+        "Avoid Mondays and Thursdays: Asakura Museum closes Mon & Thu; Kayaba Coffee, Yanaka Beer Hall, and SCAI close Mondays (SCAI also Sun).",
+        "Walk Tue/Wed/Fri/Sat afternoon, timing Yuyake Dandan stairs ~30 min before sunset (~17:35)."
+      ],
+      links: [
+        { label: "Asakura Museum", url: "https://www.taitogeibun.net/asakura/" },
+        { label: "Nezu Shrine", url: "https://nedujinja.or.jp/" },
+        { label: "SCAI Bathhouse", url: "https://www.scaithebathhouse.com/" }
+      ]
+    },
+    {
+      id: "wlk-kagurazaka",
+      category: "walks",
+      region: "Tokyo",
+      subtag: "GEISHA COBBLESTONES & KENGO KUMA",
+      title: "Kagurazaka Backstreets, Akagi Shrine & Spincoaster Vinyl Bar",
+      subtitle: "Iidabashi → Kagurazaka Stn (3–4h, Late Afternoon to Dusk)",
+      img: "assets/kagurazaka-akagi.jpg",
+      costEur2: 22,
+      costLabel: "Walk free · Bakery/cafe €17–€23 · Adding Spincoaster vinyl bar €45–€62",
+      localPrice: "Spincoaster ¥900 cover + drinks (cashless)",
+      summary: "Former Meiji hanamachi geisha quarter with black-fenced cobblestone alleys (Hyogo & Kakurenbo Yokocho), Pain des Philosophes bakery, Kengo Kuma's glass-and-cypress Akagi Shrine and la kagu warehouse, finishing at audiophile vinyl bar Spincoaster.",
+      details: [
+        "Walk from 14:30 into dusk so black-walled ryotei lanes light up.",
+        "Akagi Cafe closes Tuesdays (and 2nd/4th Mondays)."
+      ],
+      links: [
+        { label: "Akagi Shrine", url: "https://www.akagi-jinja.jp/" },
+        { label: "Spincoaster Bar", url: "https://musicbar.spincoaster.com/" }
+      ]
+    },
+    {
+      id: "wlk-daikanyama",
+      category: "walks",
+      region: "Tokyo",
+      subtag: "MODERNIST DESIGN & CANAL VINYL",
+      title: "Daikanyama & Nakameguro: Hillside Terrace · 1919 Villa · T-Site · epulor",
+      subtitle: "Daikanyama → Nakameguro Stn (3–4h) · Quiet Pre-Sakura Winter Canal",
+      img: "assets/daikanyama-tsite.jpg",
+      costEur2: 34,
+      costLabel: "Admission €5.80 · With coffee & Anjin/epulor drinks €24–€43 for 2",
+      localPrice: "Former Asakura House ¥500/pp",
+      summary: "Low-rise design stroll linking Fumihiko Maki's Hillside Terrace, the serene 1919 wooden Former Asakura House and hillside garden, Daikanyama T-Site / Anjin library lounge, Meguro River indie boutiques (crowd-free before late-March sakura), Onibus Coffee, and tube-amp vinyl bar epulor.",
+      details: [
+        "Avoid Mondays (Former Asakura House and epulor close Mondays). Asakura House closes 16:30 in Feb / 18:00 from Mar 1."
+      ],
+      links: [
+        { label: "Daikanyama T-Site", url: "https://store.tsite.jp/daikanyama/english/" },
+        { label: "epulor", url: "https://epulor.jp/" }
+      ]
+    },
+    {
+      id: "wlk-kiyosumi",
+      category: "walks",
+      region: "Tokyo",
+      subtag: "CONTEMPORARY ART & ROASTERS",
+      title: "Kiyosumi-Shirakawa: Edo Garden · MOT (Open 2027) · Warehouse Roasters",
+      subtitle: "Kiyosumi-Shirakawa Loop (3.5–4.5h) · 2 Stops from Reopened Edo-Tokyo Museum",
+      img: "assets/kiyosumi-garden.jpg",
+      costEur2: 32,
+      costLabel: "Admissions €8–€18 · With Fukadaso/Arise €22–€38 · Mameya Omakase €63–€92",
+      localPrice: "Garden ¥150 · MOT ¥500–¥1,400/pp",
+      summary: "Quiet east-side canal quarter pairing Kiyosumi Garden's stepping-stone pond, 1962 warehouse cafe Fukadaso, Arise micro-roaster (or Koffee Mameya Kakeru tasting theater), and MOT — verified open Feb 27–Mar 13 with Hans Haacke and MOT Annual 2027.",
+      details: [
+        "Avoid Mondays (MOT and Arise close Mondays). Reserve Koffee Mameya Kakeru via TableCheck 1–2 months ahead if doing the coffee omakase.",
+        "Pairs directly with reopened Edo-Tokyo Museum (2 stops north on Toei Oedo Line)."
+      ],
+      links: [
+        { label: "MOT Tokyo", url: "https://www.mot-art-museum.jp/en/" },
+        { label: "Kiyosumi Garden", url: "https://www.tokyo-park.or.jp/teien/en/kiyosumi/index.html" }
+      ]
+    },
+    {
+      id: "wlk-kurama-kibune",
+      category: "walks",
+      region: "Kyoto",
+      subtag: "CEDAR RIDGE TRAIL + REOPENED ONSEN",
+      title: "Kurama to Kibune Mountain Forest Trail & Kurama Onsen",
+      subtitle: "30 Min Eizan Rail from Demachiyanagi (5–6h) · Reopened Outdoor Sulfur Baths",
+      img: "assets/kifune-steps.jpg",
+      costEur2: 45,
+      costLabel: "€38–€53 for 2 (rail + bus + temple + outdoor/full onsen)",
+      localPrice: "Temple ¥500 · Outdoor Onsen ¥1,400–¥1,600/pp",
+      summary: "Scenic mountain rail into northern Kyoto's cedar forest: climb Kurama-dera, cross the mossy Kinone-michi tree-root ridge (~2.5h) down to lantern-lined Kifune Shrine, and finish with a steaming outdoor winter soak at Kurama Onsen (verified reopened Nov 2024 with free station shuttle).",
+      details: [
+        "Winter trail note: Wear grippy waterproof shoes; if recent mountain snow makes the root descent icy, visit Kurama-dera + Kurama Onsen and ride Eizan Rail 1 stop + Bus #33 to Kifune Shrine instead.",
+        "Check kifunejinja.jp on Feb 27–28 for rare snowy-evening lantern illuminations."
+      ],
+      links: [
+        { label: "Kurama Onsen", url: "https://kurama-spa.com/" },
+        { label: "Kifune Shrine", url: "https://kifunejinja.jp/" }
+      ]
+    },
+    {
+      id: "wlk-kyoto-dawn",
+      category: "walks",
+      region: "Kyoto",
+      subtag: "ZERO-CROWD DAWN + YOSHIDA HILL",
+      title: "Kyoto Dawn & Backstreet Loop: Ninenzaka 06:15 · Shirakawa · Yoshida Hill",
+      subtitle: "Higashiyama Before Tour Buses → Kurodani, Mo-an Teahouse & Jazz Kissa",
+      img: "assets/yasaka-dawn.jpg",
+      costEur2: 24,
+      costLabel: "Walk & shrines FREE · Coffee/Mo-an/Jazz Kissa €17–€32 for 2",
+      localPrice: "Grounds ¥0 · Short Keihan hop ¥220/pp",
+      summary: "Walk Sannenzaka, Ninenzaka, and Yasaka Pagoda at 06:15–08:30 before buses arrive, cross Gion Shinbashi/Shirakawa Canal, then climb tranquil Yoshida Hill (859 AD shrine + 1920s wooden hilltop teahouse Mo-an) descending to vinyl jazz kissa Yamatoya or Lush Life.",
+      details: [
+        "Gion ordinance: Stay strictly on public thoroughfares (Hanamikoji main street, Shinbashi, Shirakawa); never enter signposted private side alleys.",
+        "Mo-an hilltop teahouse is strictly reservation-only (mo-an.com). Yamatoya closes Wed/Thu; Lush Life closes Tue."
+      ],
+      links: [
+        { label: "Mo-an Reservations", url: "https://www.mo-an.com/" },
+        { label: "Yoshida Shrine", url: "https://www.yoshidajinja.com/" }
+      ]
+    },
+
+    // ======================== HIDDEN TOWNS (<= 2 HOURS) ========================
+    {
+      id: "twn-nikko",
+      category: "towns",
+      region: "Day Trip (<=2h)",
+      subtag: "TOKYO BASE · 1H47M SPACIA X · TOKUGAWA + VINYL HISTORY",
+      title: "Nikko: Tokugawa Ieyasu Mausoleum & Japan's 1906 Gramophone Founder Villa",
+      subtitle: "Toshogu & Taiyuinbyo Shogun Tombs + Kanmangafuchi Gorge + Meiji no Yakata",
+      img: "assets/nikko-toshogu.jpg",
+      costEur2: 114,
+      costLabel: "€114 for 2 (SPACIA X RT + bus + entries; ~€154 w/ Meiji no Yakata lunch)",
+      localPrice: "SPACIA X ¥3,540 OW · Toshogu ¥1,600 (cash) · Taiyuinbyo ¥550",
+      summary: "Tokugawa Ieyasu's gilded UNESCO forest mausoleum and 3rd Shogun Iemitsu's quieter black-and-gold Taiyuinbyo, plus moss Jizo statues along Kanmangafuchi Abyss. Hidden vinyl hook: lunch at Meiji no Yakata, the 1906 granite villa of F.W. Horn, founder of Nippon Columbia / Japan's record industry.",
+      details: [
+        "Transit: 1h47m–1h55m direct Asakusa → Tobu-Nikko on Tobu SPACIA X (reserve 1 month ahead; JR Pass not valid).",
+        "Winter hours (Nov–Mar): Toshogu & Taiyuinbyo close at 16:00 (last entry 15:30). Toshogu counter requires cash. Pack grippy boots for icy steps."
+      ],
+      links: [
+        { label: "Tobu SPACIA X", url: "https://www.tobu.co.jp/spaciax/" },
+        { label: "Visit Nikko", url: "https://www.visitnikko.jp/" },
+        { label: "Meiji no Yakata", url: "https://www.meiji-yakata.com/" }
+      ]
+    },
+    {
+      id: "twn-sawara",
+      category: "towns",
+      region: "Day Trip (<=2h)",
+      subtag: "TOKYO BASE · 1H50M RAIL · BEATS CROWDED KAWAGOE",
+      title: "Sawara (Chiba): Zero-Crowd Edo Canal, Winter Kotatsu Boats & Katori Jingu",
+      subtitle: "Heated Canal Boats (Thru Mid-Mar) + 1804 Sake Brewery + Tokugawa Martial Shrine",
+      img: "assets/sawara-canal.jpg",
+      costEur2: 81,
+      costLabel: "€81 for 2 (JR RT + Katori taxi + kotatsu boat + Ino Museum)",
+      localPrice: "JR ¥1,782 OW · Kotatsu boat ¥1,300 · Ino Museum ¥500",
+      summary: "Genuinely overlooked Edo merchant canal town without Kawagoe's tour-bus crush. Ride flat-bottom wooden boats fitted with heated kotatsu tables (thru mid-March), visit cartographer Ino Tadataka's home and 1804 Tokun Sake Brewery (free tours), plus Tokugawa-built black-lacquer Katori Jingu.",
+      details: [
+        "Transit: 1h50m JR Sobu/Narita from Tokyo Station (check hourly Narita→Sawara train) or 1h35m direct Yaesu Highway Bus (¥1,900 OW).",
+        "Go Tue–Sun (Ino Museum closes Mondays); kotatsu boats run 10:00–15:00 in winter."
+      ],
+      links: [
+        { label: "Suigo Sawara", url: "https://www.suigo-sawara.ne.jp/" },
+        { label: "Tokun Brewery", url: "https://www.tokun.co.jp/" }
+      ]
+    },
+    {
+      id: "twn-atami-moa",
+      category: "towns",
+      region: "Day Trip (<=2h)",
+      subtag: "TOKYO BASE · 37–48M SHINKANSEN · 2027 HOKUSAI SHOW",
+      dateAnchor: "Hokusai Red Fuji & Blue Wave: Feb 26 – Apr 2, 2027",
+      title: "Atami: Hiroshi Sugimoto's MOA Museum of Art, Kiunkaku Villa & Plum Garden",
+      subtitle: "2027 Hokusai Thirty-Six Views Show + Hideyoshi Golden Tea Room + 1919 Villa",
+      img: "assets/atami-moa.jpg",
+      costEur2: 127,
+      costLabel: "€127 for 2 via Shinkansen (€86 via JR local) incl. all 3 entries",
+      localPrice: "Shinkansen ¥3,740 OW · MOA ¥2,000 · Kiunkaku ¥610",
+      summary: "Most visitors skip Atami as an old hot-spring resort, missing Hiroshi Sugimoto's charred-cedar MOA Museum perched above Sagami Bay — opening 'Hokusai: Red Fuji & Blue Wave' on Feb 26, 2027, alongside Hideyoshi's recreated Golden Tea Room, 1919 Kiunkaku Villa, and Atami Plum Festival (thru ~Mar 8).",
+      details: [
+        "Transit: 37–48 min direct Shinkansen from Tokyo Station (or 1h45m JR Tokaido local for half price).",
+        "Golden rule: Visit Fri–Tue only (Kiunkaku closes Wednesdays; MOA Museum closes Thursdays)."
+      ],
+      links: [
+        { label: "MOA Museum", url: "https://www.moaart.or.jp/" },
+        { label: "Kiunkaku Villa", url: "https://www.kiunkaku.jp/" }
+      ]
+    },
+    {
+      id: "twn-inuyama",
+      category: "towns",
+      region: "Day Trip (<=2h)",
+      subtag: "KYOTO BASE · 1H10M RAIL · 1537 OLDEST KEEP + FRANK LLOYD WRIGHT",
+      title: "Inuyama: Japan's Oldest Wooden Keep (1537) & Frank Lloyd Wright's Imperial Hotel",
+      subtitle: "Built by Nobunaga's Uncle + Nobunaga's Brother's NT Teahouse + Meiji-Mura",
+      img: "assets/inuyama-castle.jpg",
+      costEur2: 196,
+      costLabel: "€196 for 2 (Shinkansen + Meitetsu + bus + Castle/Urakuen + Meiji-Mura)",
+      localPrice: "Castle+Urakuen combo ¥2,000 · Meiji-Mura ¥2,500/pp",
+      summary: "Small riverside castle town packing three staggering landmarks: Inuyama Castle (1537, built by Oda Nobunaga's uncle — Japan's oldest original wooden keep), Oda Uraku's National Treasure Jo-an teahouse at its foot, and Museum Meiji-Mura preserving Frank Lloyd Wright's 1923 Imperial Hotel Lobby.",
+      details: [
+        "Transit: 34m Shinkansen Kyoto→Nagoya + 26m Meitetsu Inuyama Line (+ 21m local bus to Meiji-Mura).",
+        "Schedule in March (Thu–Tue): Meiji-Mura runs full 09:30–17:00 daily hours from March 1 (shorter hours & Mon/Tue closures in Feb); Urakuen closes Wednesdays."
+      ],
+      links: [
+        { label: "Inuyama Castle", url: "https://inuyama-castle.jp/" },
+        { label: "Museum Meiji-Mura", url: "https://www.meijimura.com/" }
+      ]
+    },
+    {
+      id: "twn-omihachiman",
+      category: "towns",
+      region: "Day Trip (<=2h)",
+      subtag: "KYOTO BASE · 35M DIRECT JR · 1 STOP FROM AZUCHI",
+      title: "Omihachiman: 1585 Canal, Terunobu Fujimori's La Collina & Omi Beef",
+      subtitle: "3 Architectural Eras in One Lakeside Town (Pairs Effortlessly with Azuchi)",
+      img: "assets/omihachiman-lacollina.jpg",
+      costEur2: 36,
+      costLabel: "€36 for 2 (JR RT + buses + ropeway; ~€121 with Omi beef sukiyaki)",
+      localPrice: "JR ¥690 OW · Ropeway ¥950 · La Collina Free",
+      summary: "Just 35 min direct from Kyoto (and 3 min from Azuchi Castle ruins): Toyotomi Hidetsugu's 1585 stone-walled Hachiman-bori canal, 1920s W.M. Vories Western buildings, Terunobu Fujimori's grass-roofed La Collina pastry campus, Hachimanyama Ropeway, and authentic Omi beef sukiyaki.",
+      details: [
+        "Open daily (canal boats best Fri–Sun / by reservation in winter). Hachimanyama Ropeway inspection ends mid-Feb.",
+        "Omi beef lunch picks: Restaurant Morishima or Tiffany near the station (€58–€92 for 2)."
+      ],
+      links: [
+        { label: "La Collina", url: "https://taneya.jp/la_collina/" },
+        { label: "Omihachiman Guide", url: "https://www.omi8.com/" }
+      ]
+    },
+    {
+      id: "twn-himeji-shosha",
+      category: "towns",
+      region: "Day Trip (<=2h)",
+      subtag: "KYOTO BASE · 43M SHINKANSEN · DESERTED 2027 TEMPLE",
+      dateAnchor: "Shosha Ropeway Closed Feb 5–Oct 28 (Foot Trail Only)",
+      title: "Himeji Castle + Foot-Only Mt. Shosha Engyo-ji Temple",
+      subtitle: "Grandest Original Sengoku/Edo White Castle + 1,000-Year Cedar Mountaintop Complex",
+      img: "assets/himeji-castle.jpg",
+      costEur2: 156,
+      costLabel: "€156 for 2 via Shinkansen (€97 via 1h32m direct JR Special Rapid)",
+      localPrice: "Castle+Koko-en combo ¥2,600 · Engyo-ji ¥800/pp",
+      summary: "Rebuilt 1601–1609 by Tokugawa's son-in-law Ikeda Terumasa, Himeji is Japan's supreme surviving wooden castle. Its 2027 twist: Shoshazan Ropeway is closed for renovation, leaving 1,000-year-old Engyo-ji (Last Samurai setting) unusually quiet for anyone willing to hike the 45-min forest trail.",
+      details: [
+        "Mar 2026 pricing update: Non-resident castle entry is ¥2,500 — always buy the ¥2,600 Castle + Koko-en Garden combo (adds 9 walled Edo gardens for ¥100).",
+        "No-hike / rain backup in Himeji: Nadagiku Sake Brewery (est. 1910, free tours & Himeji ginger-soy oden)."
+      ],
+      links: [
+        { label: "Visit Himeji", url: "https://www.visit-himeji.com/" },
+        { label: "Shosha Ropeway Status", url: "https://www.mt-shosha.info/" },
+        { label: "Engyo-ji", url: "https://www.shosha.or.jp/" }
       ]
     }
   ]

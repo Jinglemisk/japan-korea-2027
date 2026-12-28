@@ -497,8 +497,10 @@
       { id: "all", label: "All Areas" },
       { id: "Tokyo", label: "Tokyo" },
       { id: "Kyoto", label: "Kyoto" },
+      { id: "Osaka", label: "Osaka" },
       { id: "Lake Biwa & Nagoya", label: "Biwa / Nagoya" },
       { id: "Kamakura & Fuji", label: "Kamakura / Fuji" },
+      { id: "Day Trip (<=2h)", label: "Towns (<=2h)" },
       { id: "Seoul", label: "Seoul" }
     ];
     const statuses = [
@@ -607,6 +609,22 @@
           <div class="callout" style="margin-bottom:14px;">
             <div class="callout-label">COMPOSER SCAN &amp; GAVRIIL POPOV CHECK</div>
             <div class="callout-body">${esc(DATA.comparisons.popovNote)}</div>
+          </div>
+        `;
+      }
+      if (c.id === "art" && !isFiltered) {
+        html += `
+          <div class="callout warn" style="margin-bottom:14px;">
+            <div class="callout-label">2027 WINTER EXCLUSIONS VERIFIED</div>
+            <div class="callout-body">${esc(DATA.comparisons.artClosureNote)}</div>
+          </div>
+        `;
+      }
+      if (c.id === "crafts" && !isFiltered) {
+        html += `
+          <div class="callout warn" style="margin-bottom:14px;">
+            <div class="callout-label">2027 OSAKA HARU BASHO TIMING</div>
+            <div class="callout-body">${esc(DATA.comparisons.sumoNote)}</div>
           </div>
         `;
       }
@@ -1178,8 +1196,10 @@
     const fallbackImg = {
       Tokyo: "assets/shibuya-parco.jpg",
       Kyoto: "assets/pontocho.jpg",
+      Osaka: "assets/osaka-castle.jpg",
       "Lake Biwa & Nagoya": "assets/azuchi-ruins.jpg",
       "Kamakura & Fuji": "assets/enoshima-fuji.jpg",
+      "Day Trip (<=2h)": "assets/inuyama-castle.jpg",
       Seoul: "assets/seongsu.jpg"
     }[region] || "assets/nijo-castle.jpg";
 
