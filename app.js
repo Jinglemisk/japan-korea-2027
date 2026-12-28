@@ -114,12 +114,25 @@
       .replace(/"/g, "&quot;");
   }
 
-  function toast(msg) {
+  let lastDismissed = null;
+
+  function toast(msg, opts) {
     const el = document.getElementById("toast");
-    el.textContent = msg;
+    const duration = (opts && opts.duration) || 2400;
+    if (opts && opts.undoId) {
+      el.innerHTML = `
+        <span class="toast-msg">${esc(msg)}</span>
+        <span class="toast-actions">
+          <button class="toast-btn" id="toastUndoBtn" data-undo-id="${esc(opts.undoId)}">Undo</button>
+          <button class="toast-link" id="toastArchiveBtn">Archive</button>
+        </span>
+      `;
+    } else {
+      el.innerHTML = `<span class="toast-msg">${esc(msg)}</span>`;
+    }
     el.classList.add("show");
     clearTimeout(toast._t);
-    toast._t = setTimeout(() => el.classList.remove("show"), 2000);
+    toast._t = setTimeout(() => el.classList.remove("show"), duration);
   }
 
   function computeBudget() {
@@ -173,6 +186,8 @@
     document.getElementById("sidebarBudgetVal").textContent = fmt(b.total);
     document.getElementById("sidebarBudgetSub").textContent = `${b.approvedItems.length} approved · ${b.maybeItems.length} maybe`;
     document.getElementById("mobileBudgetVal").textContent = fmt(b.total);
+    const arcCount = document.getElementById("sidebarArchiveCount");
+    if (arcCount) arcCount.textContent = String(b.dismissedItems.length);
   }
 
   function renderSidebarNav() {
@@ -508,7 +523,7 @@
       { id: "approved", label: "Approved" },
       { id: "maybe", label: "Maybe" },
       { id: "undecided", label: "Undecided" },
-      { id: "dismissed", label: "Dismissed" }
+      { id: "dismissed", label: `Archived (${items.filter(i => getStatus(i.id) === "dismissed").length})` }
     ];
 
     const isFiltered =
@@ -1077,13 +1092,41 @@
       return;
     }
 
+    if (e.target.id === "jumpArchiveBtn" || e.target.id === "toastArchiveBtn") {
+      closeMobileSidebar();
+      document.getElementById("toast").classList.remove("show");
+      document.getElementById("sec-archive")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    if (e.target.id === "toastUndoBtn") {
+      if (lastDismissed) {
+        const { id, prevStatus, title } = lastDismissed;
+        state.statuses[id] = prevStatus || "undecided";
+        lastDismissed = null;
+        saveState();
+        const y = window.scrollY;
+        renderAll();
+        window.scrollTo(0, y);
+        toast(`Restored "${title}"`);
+      }
+      return;
+    }
+
     const restoreBtn = e.target.closest("[data-restore-item]");
     if (restoreBtn) {
       const [id, targetStatus] = restoreBtn.dataset.restoreItem.split(":");
+      const itemObj = allItems().find(i => i.id === id);
       state.statuses[id] = targetStatus;
       saveState();
+      const y = window.scrollY;
       renderAll();
-      toast(targetStatus === "approved" ? "Moved from archive to Approved" : "Restored from archive");
+      window.scrollTo(0, y);
+      toast(
+        targetStatus === "approved"
+          ? `Approved "${itemObj ? itemObj.title : "item"}"`
+          : `Restored "${itemObj ? itemObj.title : "item"}"`
+      );
       return;
     }
 
@@ -1098,6 +1141,16 @@
       renderChrome();
       renderSidebarNav();
       updateMetricStrip();
+
+      if (nowDismissed) {
+        const itemObj = allItems().find(i => i.id === id);
+        const title = itemObj ? itemObj.title : "Item";
+        lastDismissed = { id, prevStatus: cur, title };
+        toast(`"${title}" has been archived`, { undoId: id, duration: 6000 });
+      } else if (prevWasDismissed) {
+        const itemObj = allItems().find(i => i.id === id);
+        toast(`Restored "${itemObj ? itemObj.title : "item"}"`);
+      }
 
       if (prevWasDismissed !== nowDismissed || state.statusFilter !== "all") {
         const y = window.scrollY;

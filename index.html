@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <!-- Mobile Compact Top Bar (<= 860px only) -->
@@ -48,8 +48,9 @@
         <div class="sidebar-tools">
           <button class="tool-link" data-open-modal="notesModal">Notes</button>
           <button class="tool-link" data-open-modal="addModal">+ Add Item</button>
+          <button class="tool-link" id="jumpArchiveBtn">Archive (<span id="sidebarArchiveCount" class="num">0</span>)</button>
           <button class="tool-link accent" id="quickShareBtn">Share Link</button>
-          <button class="tool-link" data-open-modal="exportModal">Export</button>
+          <button class="tool-link" data-open-modal="exportModal" style="grid-column:1 / -1;">Export &amp; Google Maps (.kml)</button>
         </div>
       </div>
     </aside>
@@ -160,7 +161,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script src="data.js?v=5"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

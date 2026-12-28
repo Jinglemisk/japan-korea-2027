@@ -1000,19 +1000,55 @@ table.data-table th.num { text-align: right; }
 
 .toast {
   position: fixed;
-  bottom: 16px;
-  right: 16px;
+  bottom: 18px;
+  right: 18px;
   z-index: 80;
   background: var(--fg);
   color: var(--bg);
-  padding: 8px 13px;
-  font-size: 12.5px;
-  font-family: var(--font-mono);
+  border: 1px solid var(--fg);
+  padding: 10px 14px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(440px, calc(100vw - 28px));
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.15s ease;
+  transform: translateY(6px);
+  transition: opacity 0.16s ease, transform 0.16s ease;
 }
-.toast.show { opacity: 1; }
+.toast.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.toast-msg {
+  line-height: 1.35;
+}
+.toast-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.toast-btn {
+  padding: 3px 9px;
+  border: 1px solid rgba(239, 238, 236, 0.55);
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.toast-btn:hover {
+  background: var(--bg);
+  color: var(--fg);
+}
+.toast-link {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: #c4d6f5;
+  text-decoration: underline;
+}
 
 /* Responsive Collapse (<= 860px Mobile & Tablet) */
 @media (max-width: 860px) {
