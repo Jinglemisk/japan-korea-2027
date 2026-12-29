@@ -1,6 +1,6 @@
 (() => {
   const STORAGE_KEY = "jk2027_trip_workbench_v1";
-  const CHUNK_VER = "9";
+  const CHUNK_VER = "10";
   const CORE = window.TRIP_CORE;
   window.TRIP_CHUNKS = window.TRIP_CHUNKS || {};
 
@@ -172,7 +172,10 @@
     };
     const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload))))
       .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-    return location.origin + location.pathname + "#picks=" + b64;
+    const base = location.protocol === "file:"
+      ? "https://jinglemisk.github.io/japan-korea-2027/"
+      : (location.origin + location.pathname);
+    return base + "#picks=" + b64;
   }
 
   function computeBudget() {
@@ -1117,6 +1120,8 @@
           <button class="btn" id="downloadKmlBtn">Google Maps (.kml)</button>
           <button class="btn" id="copyExportBtn">Copy Summary</button>
           <button class="btn" id="downloadJsonBtn">JSON Backup</button>
+          <button class="btn" id="importJsonBtn">Import JSON</button>
+          <input type="file" id="importJsonInput" accept="application/json" style="display:none;" />
         </div>
         <button class="btn danger" id="resetAllBtn">Reset Triage</button>
       </div>
@@ -1430,6 +1435,11 @@
       return;
     }
 
+    if (e.target.id === "importJsonBtn") {
+      document.getElementById("importJsonInput")?.click();
+      return;
+    }
+
     if (e.target.id === "downloadJsonBtn") {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
@@ -1511,6 +1521,33 @@
   });
 
   document.addEventListener("change", (e) => {
+    if (e.target.id === "importJsonInput") {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          state = {
+            ...structuredClone(DEFAULT_STATE),
+            ...parsed,
+            nights: { ...DEFAULT_STATE.nights, ...(parsed.nights || {}) },
+            hotels: { ...DEFAULT_STATE.hotels, ...(parsed.hotels || {}) },
+            statuses: { ...(parsed.statuses || {}) },
+            itemNotes: { ...(parsed.itemNotes || {}) },
+            customItems: Array.isArray(parsed.customItems) ? parsed.customItems : []
+          };
+          saveState();
+          renderAll(false);
+          closeModal("exportModal");
+          toast("Imported picks and notes from JSON");
+        } catch {
+          toast("Invalid JSON backup file");
+        }
+      };
+      reader.readAsText(file);
+      return;
+    }
     if (e.target.id === "toggleMaybeBudget") {
       state.includeMaybeInBudget = e.target.checked;
       saveState();
