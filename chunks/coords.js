@@ -371,5 +371,9 @@ window.TRIP_CHUNKS.coords = {
   "osa-expo70-minpaku": [
     34.8095,
     135.5323
+  ],
+  "his-kiyomizu-dera": [
+    34.9949,
+    135.785
   ]
 };

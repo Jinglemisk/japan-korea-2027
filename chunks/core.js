@@ -810,6 +810,16 @@ window.TRIP_CORE = {
       "localPrice": "Nijo ¥1,300 · Honno-ji ¥700 · Ryozen ¥1,000/pp"
     },
     {
+      "id": "his-kiyomizu-dera",
+      "category": "history",
+      "region": "Kyoto",
+      "title": "Kiyomizu-dera Temple (Higashiyama, Kyoto)",
+      "subtitle": "13m Nail-Free Wooden Stage · Opens 06:00 AM Daily · Pair with Dawn Ninenzaka Walk",
+      "costEur2": 6,
+      "dateAnchor": "",
+      "localPrice": "¥500/adult"
+    },
+    {
       "id": "his-edo-tokyo",
       "category": "history",
       "region": "Tokyo",

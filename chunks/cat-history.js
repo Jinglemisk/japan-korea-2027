@@ -144,6 +144,30 @@ window.TRIP_CHUNKS["history"] = [
     ]
   },
   {
+    "id": "his-kiyomizu-dera",
+    "category": "history",
+    "region": "Kyoto",
+    "subtag": "UNESCO · 1633 TOKUGAWA IEMITSU STAGE",
+    "title": "Kiyomizu-dera Temple (Higashiyama, Kyoto)",
+    "subtitle": "13m Nail-Free Wooden Stage · Opens 06:00 AM Daily · Pair with Dawn Ninenzaka Walk",
+    "img": "assets/kiyomizu-dera.jpg",
+    "costEur2": 6,
+    "costLabel": "€5.80 for 2 (pay at gate; no advance reservation needed)",
+    "localPrice": "¥500/adult",
+    "summary": "Kyoto's iconic hillside temple founded in 778 AD, with its famous 13-meter nail-free wooden veranda rebuilt in 1633 by 3rd Shogun Tokugawa Iemitsu overlooking the city. Opens at 06:00 AM daily — visit 06:15–07:30 before tour buses arrive.",
+    "details": [
+      "Hours: Daily 06:00–18:00 (no advance tickets; ¥500 at gate).",
+      "2027 Night Illumination Note: Spring Special Night Viewing runs Mar 26 – Apr 4, 2027 (after your departure), making early dawn the top viewing window.",
+      "Pairs seamlessly with Sannenzaka, Ninenzaka, Yasaka Pagoda, and Kikunoi Honten right down the slope."
+    ],
+    "links": [
+      {
+        "label": "Kiyomizu-dera",
+        "url": "https://www.kiyomizudera.or.jp/en/"
+      }
+    ]
+  },
+  {
     "id": "his-edo-tokyo",
     "category": "history",
     "region": "Tokyo",

@@ -1,6 +1,6 @@
 (() => {
   const STORAGE_KEY = "jk2027_trip_workbench_v1";
-  const CHUNK_VER = "10";
+  const CHUNK_VER = "11";
   const CORE = window.TRIP_CORE;
   window.TRIP_CHUNKS = window.TRIP_CHUNKS || {};
 
