@@ -157,5 +157,37 @@ window.TRIP_CHUNKS["nature"] = [
         "url": "https://www.byodoin.or.jp/en/"
       }
     ]
+  },
+  {
+    "id": "nat-chureito-pagoda",
+    "category": "nature",
+    "region": "Kamakura & Fuji",
+    "subtag": "MT. FUJI TEMPLE DAY TRIP · 1H42M SHINJUKU",
+    "title": "Mt. Fuji Temple: Arakurayama Sengen Park (Chureito Pagoda) & Kitaguchi Hongu Shrine",
+    "subtitle": "Iconic Red 5-Story Pagoda + Mt. Fuji · Honcho Street · Optional Lake Kawaguchiko",
+    "img": "assets/chureito-pagoda.jpg",
+    "costEur2": 93,
+    "costLabel": "Entry FREE · JR Fuji Excursion RT €93 for 2 (Highway Bus RT €50)",
+    "localPrice": "Shrine ¥0 · JR Fuji Excursion ¥4,010 OW · Bus ¥2,150 OW",
+    "summary": "The signature red five-story pagoda perched 398 steps above Arakura Fuji Sengen Shrine framing snow-capped Mt. Fuji. Pair with Honcho Street's retro Fuji vista, ancient cedar-lined Kitaguchi Hongu Fuji Sengen Shrine (historic pilgrim gate), and Lake Kawaguchiko (15 min away).",
+    "details": [
+      "Direct rail: JR Fuji Excursion from Shinjuku → Shimoyoshida (1h42m, Cars 1–3 only, all-reserved; opens 1 month ahead 10:00 JST and sells out fast). Bus backup from Busta Shinjuku (~1h45m, €50 RT for 2).",
+      "Best timing: 07:30–10:30 morning for clearest late-winter air before midday clouds. Shaded stairs can hold snow/ice in late Feb — wear high-traction shoes.",
+      "Central Tokyo mini-note: Edo-era artificial Mt. Fuji mounds (Fujizuka) exist at Shinagawa Shrine and Komagome Fuji Shrine if wanting a 15-min in-city historical curiosity."
+    ],
+    "links": [
+      {
+        "label": "Arakura Sengen",
+        "url": "https://www.arakurafujisengen.com/"
+      },
+      {
+        "label": "Fujiyoshida Guide",
+        "url": "https://fujiyoshida.net/spot/12"
+      },
+      {
+        "label": "Kitaguchi Hongu",
+        "url": "https://www.sengenjinja.jp/english/"
+      }
+    ]
   }
 ];

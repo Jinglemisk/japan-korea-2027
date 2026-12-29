@@ -204,5 +204,28 @@ window.TRIP_CHUNKS["dining"] = [
         "url": "https://manzara.co.jp/"
       }
     ]
+  },
+  {
+    "id": "din-ichiran-tokyo",
+    "category": "dining",
+    "region": "Tokyo",
+    "subtag": "24H TONKOTSU SOLO BOOTHS",
+    "title": "Ichiran Ramen (Tokyo — Shibuya / Shinjuku 24h)",
+    "subtitle": "Customizable Fukuoka Tonkotsu Broth in Private Focus Booths",
+    "img": "assets/ichiran-ramen.jpg",
+    "costEur2": 17,
+    "costLabel": "€14–€19 for 2 (base bowl + egg/chashu add-ons)",
+    "localPrice": "Base bowl ¥1,080–¥1,180 (+¥100 late night)",
+    "summary": "Cult Fukuoka-style tonkotsu ramen served in individual wooden focus booths with paper customization sheets (broth richness, garlic, red chili dashi, noodle firmness). Major Shibuya and Shinjuku branches run 24/7 — effortless jet-lag or late-night stop.",
+    "details": [
+      "Avoid peak 12:00–13:30 and 19:00–21:00 rushes where lines can hit 30–45 min; mid-afternoon or late night moves fast.",
+      "Order via ticket machine at the entrance; extra noodles (kaedama), soft-boiled egg, and chashu run ¥150–¥260 each."
+    ],
+    "links": [
+      {
+        "label": "Ichiran Locations",
+        "url": "https://en.ichiran.com/shop/area-tokyo.html"
+      }
+    ]
   }
 ];

@@ -445,6 +445,40 @@ h3.subhead {
   background: var(--surface);
 }
 
+.route-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.route-grid .route-col {
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.route-grid .route-col:nth-child(2n) { border-right: none; }
+.route-grid .route-col:nth-last-child(-n+2) { border-bottom: none; }
+
+.route-tier-note {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--fg-secondary);
+  line-height: 1.4;
+}
+
+.route-specs {
+  font-size: 12px;
+  color: var(--fg-secondary);
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  padding: 7px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  line-height: 1.4;
+}
+.route-specs strong { color: var(--fg); }
+
 .route-col {
   padding: 13px 14px;
   border-right: 1px solid var(--border);
@@ -1155,14 +1189,14 @@ table.data-table th.num { text-align: right; }
   .stat-cell:nth-child(2) { border-right: none; }
   .stat-cell:nth-child(1), .stat-cell:nth-child(2) { border-bottom: 1px solid var(--border); }
 
-  .split-3, .split-2, .platform-cols {
+  .split-3, .split-2, .route-grid, .platform-cols {
     grid-template-columns: 1fr;
   }
-  .route-col, .platform-col {
+  .route-col, .platform-col, .route-grid .route-col {
     border-right: none;
     border-bottom: 1px solid var(--border);
   }
-  .route-col:last-child, .platform-col:last-child { border-bottom: none; }
+  .route-col:last-child, .platform-col:last-child, .route-grid .route-col:last-child { border-bottom: none; }
 
   .nights-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -1,15 +1,15 @@
 window.TRIP_CORE = {
   "meta": {
     "title": "Japan & Seoul 2027",
-    "dates": "27 Feb – 13 Mar 2027",
+    "dates": "27/28 Feb – 13/14 Mar 2027",
     "nightsTotal": 14,
     "guests": 2,
     "origin": "Istanbul (IST)",
     "fx": {
-      "TRY": 55.19,
+      "TRY": 55.1,
       "JPY": 173.21,
       "KRW": 1427.52,
-      "updated": "ECB Dec 24, 2026"
+      "updated": "Live Dec 28, 2026"
     }
   },
   "alerts": [
@@ -65,61 +65,155 @@ window.TRIP_CORE = {
   ],
   "flightRoutes": [
     {
-      "id": "route-b",
-      "tag": "RECOMMENDED",
-      "name": "Route B — Japan First, Seoul Finale",
-      "routing": "IST → HND · Shinkansen → Kyoto · KIX → GMP · ICN → IST",
-      "carriers": "Turkish Airlines / ANA direct IST–HND · Korean Air KIX–GMP (23 kg incl.) · TK direct ICN–IST",
-      "costLow": 1940,
-      "costMid": 2300,
-      "costHigh": 2690,
+      "id": "route-b-cn",
+      "tag": "BEST VALUE · VIA CHINA (<24H)",
+      "name": "Route B (China Southern) — Japan First, Seoul Finale",
+      "routing": "IST → CAN → NRT/HND · Shinkansen → Kyoto · KIX → GMP · ICN → CAN → IST",
+      "carriers": "China Southern direct ticket (CZ8066/CZ8101 or CZ385 + CZ3062/CZ8065) · Korean Air KIX–GMP (€148/pp)",
+      "dates": "Sun Feb 28 → Sun Mar 14 (or Sat Mar 13 +€84/pp)",
+      "schedule": "Out: Feb 28 14:25 → Mar 1 13:15 NRT (2h45m CAN, 16h50m) / 13:35 HND (3h25m CAN, 17h10m) · Ret: Mar 14 ICN 16:15 → CAN (5h35m) → IST 07:10+1 (20h55m)",
+      "luggage": "CZ: 2 × 23 kg checked + 8 kg carry-on (entire trip) · KE KIX–GMP: 1 × 23 kg + 10 kg carry-on (2nd bag +$100)",
+      "searchUrl": "https://www.google.com/travel/flights/search?tfs=CBwQAho_EgoyMDI3LTAyLTI4MgJDQTICQ1oyAk1VMgIzVTICSFUyAkhPMgJNRmoHCAESA0lTVHIMCAMSCC9tLzA3ZGZrGjoSCjIwMjctMDMtMTQyAkNBMgJDWjICTVUyAjNVMgJIVTICSE8yAk1GagcIARIDSUNOcgcIARIDSVNUQAFIAXABggELCP___________wGYAQM&hl=en&curr=EUR",
+      "costLow": 1748,
+      "costMid": 1908,
+      "costHigh": 2076,
+      "tierNote": "Low: NRT Mar 14 (€726×2 + €296 KE) · Mid: HND Mar 14 (€806×2 + €296) · High: HND Mar 13 (€890×2 + €296)",
       "pros": [
-        "No domestic backtracking; close-in airports (HND 20 min, GMP 25 min) save 2–3 hrs",
-        "Shorter direct westbound return ICN → IST (11h45 vs 13h50 from HND)",
-        "Fits Tokyo Ravel (Mar 3), Kawazu-zakura (to Mar 7), Kabukiza (from Mar 5), and milder mid-March Seoul"
+        "Saves €840–€1,000 for 2 adults vs. THY nonstop HND while including 2 × 23 kg checked bags on both long-haul legs",
+        "All Guangzhou (CAN) layovers are 2h45m–5h35m — well under China's 24h visa-free transit (TWOV) cap on a single PNR",
+        "Afternoon 16:15 ICN departure gives a full last morning in Seoul before overnight B787 return to IST (07:10 AM)"
       ],
       "cons": [
-        "Misses Seoul Phil Mahler 5 (Mar 4–6) unless Seoul is moved earlier",
-        "Japan purchases travel on KIX–GMP (covered by Korean Air 23 kg baggage)"
+        "Must depart Sun Feb 28 (arrives Mon Mar 1 afternoon — misses Suntory Hall Feb 28 finale); Sat Feb 27 PKX is €1,406–€1,490/pp",
+        "Korean Air KIX–GMP caps free bags at 1 × 23 kg (use 2nd free CZ bag slot for Seoul purchases on ICN–IST)"
+      ]
+    },
+    {
+      "id": "route-b",
+      "tag": "DIRECT NONSTOP · SUNTORY HALL",
+      "name": "Route B (THY Direct) — Japan First, Seoul Finale",
+      "routing": "IST → HND/NRT · Shinkansen → Kyoto · KIX → GMP · ICN → IST",
+      "carriers": "Turkish Airlines nonstop (TK198/TK91) · Korean Air KIX–GMP (€148/pp, KE2116)",
+      "dates": "Sat Feb 27 → Sat Mar 13 (Mar 14 +€163/pp · Sun Feb 28 HND surges to €1,912/pp)",
+      "schedule": "Out: Sat Feb 27 TK198 IST 02:30 → HND 19:45 SAME DAY (11h15m) · Ret: Sat Mar 13 TK91 ICN 00:05 → IST 05:55 (11h50m; TK21 10:40 = €1,389/pp)",
+      "luggage": "TK EcoFly (€1,226) / ExtraFly (€1,272): 1 × 23 kg + 8 kg + 4 kg · FlexFly (€1,384): 2 × 23 kg · KE KIX–GMP: 1 × 23 kg",
+      "searchUrl": "https://www.google.com/travel/flights/search?tfs=CBwQAhojEgoyMDI3LTAyLTI3agcIARIDSVNUcgwIAxIIL20vMDdkZmsaHhIKMjAyNy0wMy0xM2oHCAESA0lDTnIHCAESA0lTVEABSAFwAYIBCwj___________8BmAED&hl=en&curr=EUR",
+      "costLow": 2686,
+      "costMid": 2748,
+      "costHigh": 3074,
+      "tierNote": "Low: TK NRT Feb 28–Mar 13 (€1,195×2 + €296) · Mid: TK HND Feb 27–Mar 13 EcoFly (€1,226×2 + €296) · High: Mar 14 EcoFly / FlexFly 2×23 (€1,389×2 + €296)",
+      "pros": [
+        "Only option landing HND on Sat Feb 27 evening (19:45) — makes Suntory Hall's Sun Feb 28 finale effortless",
+        "Zero China transit / TWOV paperwork; shortest travel times (11h15m out, 11h50m back) into close-in Haneda",
+        "Cheaper than China Southern on Saturday Feb 27 (€1,226 vs. €1,406–€1,490)"
+      ],
+      "cons": [
+        "€840–€1,000 more for 2 adults than China Southern Sun Feb 28 → Sun Mar 14 (and only 1 × 23 kg on EcoFly)",
+        "TK91 departs ICN at 00:05 AM on Mar 13 (requires Fri Mar 12 night airport check-in); Sun Feb 28 HND spikes to €1,912/pp"
       ]
     },
     {
       "id": "route-a",
-      "tag": "MAHLER DOUBLE / SHOPPING",
-      "name": "Route A — Seoul First, Japan Finale",
-      "routing": "IST → ICN · GMP → KIX · Kyoto → Shinkansen → Tokyo · HND → IST",
-      "carriers": "TK / Korean Air direct IST–ICN · Korean Air GMP–KIX · TK / ANA direct HND–IST",
-      "costLow": 1940,
-      "costMid": 2320,
-      "costHigh": 2700,
+      "tag": "KOREA FIRST · MAHLER DOUBLE",
+      "name": "Route A — Seoul First, Japan Finale (Via China or Direct)",
+      "routing": "IST → ICN · GMP → KIX · Kyoto → Shinkansen → Tokyo · HND/NRT → IST",
+      "carriers": "China Southern via CAN (€898–€922/pp) OR Korean Air / TK direct (€1,162–€1,345/pp) · KE GMP–KIX (€115/pp)",
+      "dates": "Sun Feb 28 (or Sat Feb 27) → Sat Mar 13 / Sun Mar 14",
+      "schedule": "CZ Feb 28: IST 14:25 → CAN (5h30m) → ICN 15:15+1 (18h50m) · Ret: CZ386/8065 HND 15:05 → CAN (5h40m) → IST 07:10+1 (22h05m) · KE nonstop: 10h00m",
+      "luggage": "CZ Route A: 1 × 23 kg out to ICN, 2 × 23 kg home from HND (zero KE 2nd-bag fee!) · KE/TK direct: 1 × 23 kg",
+      "searchUrl": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAyLTI4agcIARIDSVNUcgcIARIDSUNOGiMSCjIwMjctMDMtMTRqDAgDEggvbS8wN2Rma3IHCAESA0lTVEABSAFwAYIBCwj___________8BmAED&hl=en&curr=EUR",
+      "costLow": 2026,
+      "costMid": 2554,
+      "costHigh": 2920,
+      "tierNote": "Low: CZ Feb 28–Mar 13 (€898×2 + €230 GMP–KIX) · Mid: Korean Air nonstop (€1,162×2 + €230) · High: TK nonstop (€1,345×2 + €230)",
       "pros": [
-        "Tokyo LP and FromSoftware shopping happens at the end, directly onto HND → IST",
-        "Enables both Mahler concerts: Seoul Mahler 5 (Thu Mar 4) and Tokyo Mahler 1 (Sun Mar 7)",
-        "ANA operates direct IST–HND on Saturdays (matches Sat Mar 13); identical UTC+9 jet lag"
+        "Best baggage math for vinyl & FromSoftware shopping: 1 × 23 kg outbound + GMP–KIX, then 2 × 23 kg free home on CZ HND–IST",
+        "Enables both Mahler concerts: Seoul Phil Mahler 5 (Thu Mar 4) and Tokyo Mahler 1 (Sun Mar 7)",
+        "GMP–KIX Korean Air is cheaper (€115/pp vs. €148/pp reverse)"
       ],
       "cons": [
-        "Colder Seoul window Feb 28 – Mar 3 (highs 5–7°C, lows -3°C)",
-        "Longer westbound flight HND → IST (13h50)"
+        "Colder Seoul start (Feb 28 – Mar 3: highs 5–7°C, lows -3°C); Sat Feb 27 CZ single-ticket is €1,156/pp (13h30m PKX layover)",
+        "Longer westbound return from Tokyo to Istanbul (13h50m direct or 22h05m via CAN)"
       ]
     },
     {
       "id": "route-c",
-      "tag": "PROMO FALLBACK ONLY",
-      "name": "Route C — Round-Trip IST ↔ ICN + Separate Japan Hops",
-      "routing": "IST ↔ ICN + separate ICN → TYO and KIX → ICN",
-      "carriers": "TK or Korean Air RT + ZIPAIR / Peach / Korean Air regional",
-      "costLow": 1680,
-      "costMid": 2150,
-      "costHigh": 2680,
+      "tag": "ALT 1-STOP · ETIHAD / CHINA RT",
+      "name": "Route C — Etihad 1-Stop (Feb 27) or Air China / CZ Round-Trip",
+      "routing": "Etihad IST–AUH–NRT + ICN–AUH–IST OR Air China HND RT / CZ ICN RT + 2 regional hops",
+      "carriers": "Etihad (€782/pp Basic 0-bag) · Air China HND RT (€839/pp, 2×23 kg) · CZ ICN RT (€636–€659/pp, 1×23 kg)",
+      "dates": "Etihad: Sat Feb 27 → Sat Mar 13 · Air China / CZ RT: Sun Feb 28 → Sun Mar 14",
+      "schedule": "Etihad Feb 27: EY542/800 IST 13:55 → AUH (1h40m) → NRT 11:50+1 (15h55m) · Ret: EY827/541 ICN 01:15 → AUH (2h15m) → IST 12:50 (17h35m)",
+      "luggage": "Etihad €782 = 0 checked bags (7 kg carry-on; +~€140/pp w/ bag) · Air China RT = 2 × 23 kg + 5 kg carry-on · China Eastern RT €972 = 0 bags",
+      "searchUrl": "https://www.google.com/travel/flights/search?tfs=CBwQAho_EgoyMDI3LTAyLTI4MgJDQTICQ1oyAk1VMgIzVTICSFUyAkhPMgJNRmoHCAESA0lTVHIMCAMSCC9tLzA3ZGZrGj8SCjIwMjctMDMtMTQyAkNBMgJDWjICTVUyAjNVMgJIVTICSE8yAk1GagwIAxIIL20vMDdkZmtyBwgBEgNJU1RAAUgBcAGCAQsI____________AZgBAQ&hl=en&curr=EUR",
+      "costLow": 1860,
+      "costMid": 2140,
+      "costHigh": 2350,
+      "tierNote": "Low: Etihad carry-on only (€782×2 + €296 KE) · Mid: Etihad w/ est. 1 checked bag (~€922×2 + €296) · High: Air China HND RT (€839×2) + 2 regional hops",
       "pros": [
-        "Saves €150–€300 only if IST–ICN drops to a deep promo fare (~€650/pax)"
+        "Etihad offers short AUH layovers (1h40m / 2h15m) on Sat Feb 27 with zero China transit rules",
+        "Air China RT (IST–PEK–HND) gives Haneda + 2 × 23 kg at €839/pp; CZ ICN RT drops to €622–€659/pp"
       ],
       "cons": [
-        "Requires two regional flights instead of one (+4–6 hrs in airports and immigration)",
-        "Self-transfer risk and extra LCC baggage fees; skip unless €400+ cheaper"
+        "Etihad €782 and China Eastern €972 Basic fares include ZERO checked bags; Air China caps cabin carry-on at 5 kg",
+        "Pure round-trips require 2 separate regional flights (+4–6 hrs in airports) and rarely beat China Southern's €726/€806 open-jaw"
       ]
     }
   ],
+  "flightAudit": {
+    "verifiedDate": "Live Google Flights verified 28 Dec 2026 (EUR · 1 EUR = ₺55.10)",
+    "reportUrl": "flights-china-audit.html",
+    "summary": "China Southern via Guangzhou (CAN) on Sun Feb 28 → Sun Mar 14 is the live winner (€726/pp NRT, €806/pp HND, 2 × 23 kg included on both legs, 2h45m–5h35m CAN layovers). Avoid Sat Feb 27 on China carriers (no CAN flight; PKX jumps to €1,406–€1,490/pp) and avoid Sichuan Airlines TFU (28h15m layover exceeds 24h TWOV). Air China and China Eastern do not price Japan+Korea open-jaws in GDS.",
+    "luggageMatrix": [
+      {
+        "carrier": "China Southern (Route B Open-Jaw)",
+        "fare": "€726 NRT / €806 HND (Direct)",
+        "checked": "2 × 23 kg (both legs)",
+        "carry": "1 × 8 kg + personal",
+        "note": "Japan sector triggers 2-piece zone across entire single-PNR trip"
+      },
+      {
+        "carrier": "China Southern (Route A / ICN RT)",
+        "fare": "€898–€1,156 / €659 RT",
+        "checked": "ICN: 1 × 23 kg · HND: 2 × 23 kg",
+        "carry": "1 × 8 kg + personal",
+        "note": "Live booking screen splits Korea (1 pc) and Japan (2 pc)"
+      },
+      {
+        "carrier": "Turkish Airlines (IST–HND + ICN–IST)",
+        "fare": "€1,226 EcoFly / €1,384 FlexFly",
+        "checked": "Eco/Extra: 1 × 23 kg · Flex: 2 × 23 kg",
+        "carry": "1 × 8 kg + 4 kg personal",
+        "note": "Piece concept on Japan/Korea; abs single-bag cap 32 kg"
+      },
+      {
+        "carrier": "Korean Air (KIX ↔ GMP)",
+        "fare": "€148 / €115 Economy Saver",
+        "checked": "1 × 23 kg",
+        "carry": "1 × 10 kg + personal",
+        "note": "2nd checked bag costs USD 100 (~€92) per bag on regional hop"
+      },
+      {
+        "carrier": "Air China (IST ↔ HND RT)",
+        "fare": "€839 Gotogate / €845 Turna",
+        "checked": "2 × 23 kg",
+        "carry": "1 × 5 kg (strict!)",
+        "note": "Watch 5 kg cabin cap; RT only (no Korea open-jaw in GDS)"
+      },
+      {
+        "carrier": "Etihad / China Eastern Basic",
+        "fare": "€782 EY / €972 MU",
+        "checked": "0 checked bags",
+        "carry": "7 kg (EY) / 8 kg (MU)",
+        "note": "Live booking screens confirm zero checked bags in base fare"
+      }
+    ],
+    "chinaRules": [
+      "Turkish ordinary passports are NOT on China's 240h visa-free list — must use 24-hour Airside TWOV (strictly <24h, single PNR, third-country routing IST→CAN→TYO and ICN→CAN→IST).",
+      "Safe 24h TWOV hubs: CAN, PKX, PEK, PVG, TFU. Strictly avoid Ürümqi (URC), multi-airport swaps (PVG→SHA), and Sichuan Airlines TFU (28h15m layover).",
+      "Chinese security confiscates powerbanks without a clearly printed Wh/mAh label (carry-on only, <100 Wh); airport Wi-Fi blocks Google/WhatsApp without roaming eSIM."
+    ]
+  },
   "transitBaseline": {
     "costFor2": 360,
     "jrPassCost2": 924,
@@ -277,6 +371,16 @@ window.TRIP_CORE = {
         "img": "assets/hakone-ashi.jpg",
         "why": "One-night hot-spring ryokan stay (half-board dinner, breakfast, private bath) between Tokyo and Kyoto with winter Mt. Fuji or Kawazu-zakura access.",
         "url": "https://www.hakoneyutowa-hotel.jp/en/"
+      },
+      {
+        "id": "htl-osaka-zentis",
+        "name": "Zentis Osaka / Cross Hotel / Candeo Sky Spa",
+        "area": "Dojimahama (Umeda) or Shinsaibashi",
+        "priceNight": 170,
+        "range": "€125–€200/nt",
+        "img": "assets/nakanoshima-museum.jpg",
+        "why": "Optional 1–2 night Osaka base if you want late-night Ura-Namba/Tenma/Craftroom bars or early Sumo asageiko without a 29-min Kyoto commute. (Candeo adds a 31F open-air skyline onsen.)",
+        "url": "https://zentishotels.com/en/osaka/"
       }
     ],
     "seoul": [
@@ -423,7 +527,7 @@ window.TRIP_CORE = {
     },
     {
       "id": "osaka",
-      "label": "Osaka Detour (30m)"
+      "label": "Osaka (Full Pool)"
     },
     {
       "id": "towns",
@@ -586,6 +690,76 @@ window.TRIP_CORE = {
       "localPrice": "¥1,400–¥9,922/pp"
     },
     {
+      "id": "din-ichiran-tokyo",
+      "category": "dining",
+      "region": "Tokyo",
+      "title": "Ichiran Ramen (Tokyo — Shibuya / Shinjuku 24h)",
+      "subtitle": "Customizable Fukuoka Tonkotsu Broth in Private Focus Booths",
+      "costEur2": 17,
+      "dateAnchor": "",
+      "localPrice": "Base bowl ¥1,080–¥1,180 (+¥100 late night)"
+    },
+    {
+      "id": "drk-benfiddich",
+      "category": "drinks",
+      "region": "Tokyo",
+      "title": "Bar Benfiddich (Nishi-Shinjuku)",
+      "subtitle": "Hiroyasu Kayama · Farm-to-Glass Herbs, House Absinthe & Amari · Non-Smoking",
+      "costEur2": 86,
+      "dateAnchor": "TableCheck drops ~Jan 20 & Feb 20",
+      "localPrice": "¥1,000 cover + ¥2,500–¥3,800/drink"
+    },
+    {
+      "id": "drk-highfive",
+      "category": "drinks",
+      "region": "Tokyo",
+      "title": "Bar High Five (Ginza)",
+      "subtitle": "Hidetsugu Ueno's Team · Hand-Carved Diamond Ice & Hard-Shake Precision",
+      "costEur2": 75,
+      "dateAnchor": "",
+      "localPrice": "¥1,000 cover + ¥2,200–¥3,200/drink"
+    },
+    {
+      "id": "drk-zoetrope",
+      "category": "drinks",
+      "region": "Tokyo",
+      "title": "Shot Bar Zoetrope (Nishi-Shinjuku)",
+      "subtitle": "Rare & Vintage Japanese Whisky Library · Strictly Non-Smoking",
+      "costEur2": 65,
+      "dateAnchor": "",
+      "localPrice": "¥600 cover + ¥1,500–¥3,500+/dram"
+    },
+    {
+      "id": "drk-yamazaki",
+      "category": "drinks",
+      "region": "Kyoto",
+      "title": "Suntory Yamazaki Distillery (Between Kyoto & Osaka)",
+      "subtitle": "Japan's First Malt Whisky Distillery · Guided Tour + Rare Paid Tasting Lounge",
+      "costEur2": 55,
+      "dateAnchor": "Mar Lottery: Jan 13–17, 2027",
+      "localPrice": "Tour ¥3,000/pp · Yamazaki 18 / Hibiki 21 pours ¥1.8k–¥3.4k"
+    },
+    {
+      "id": "drk-fushimi-sake",
+      "category": "drinks",
+      "region": "Kyoto",
+      "title": "Fushimi Sake District: Gekkeikan Museum & 18-Brewery Tasting Village",
+      "subtitle": "15 Min South of Kyoto · Seamless 10-Min Train Hop After Fushimi Inari",
+      "costEur2": 36,
+      "dateAnchor": "",
+      "localPrice": "Gekkeikan ¥600/pp · 18-Brewery Flight ¥3,280"
+    },
+    {
+      "id": "drk-rocking-chair",
+      "category": "drinks",
+      "region": "Kyoto",
+      "title": "Bar Rocking Chair (Central Kyoto)",
+      "subtitle": "100-Year-Old Machiya, Real Wood Fireplace & Courtyard Garden · Asia's 50 Best",
+      "costEur2": 66,
+      "dateAnchor": "",
+      "localPrice": "¥880 cover + ¥2,000–¥2,400/drink"
+    },
+    {
       "id": "his-azuchi",
       "category": "history",
       "region": "Lake Biwa & Nagoya",
@@ -654,6 +828,156 @@ window.TRIP_CORE = {
       "costEur2": 42,
       "dateAnchor": "",
       "localPrice": "JR ¥1,040 OW · Temples ¥300–¥500"
+    },
+    {
+      "id": "art-nezu",
+      "category": "art",
+      "region": "Tokyo",
+      "title": "Nezu Museum (Minami-Aoyama)",
+      "subtitle": "Bamboo Approach · 17,000 sqm Garden with Late-Winter Plums · Pre-Modern Art",
+      "costEur2": 16,
+      "dateAnchor": "",
+      "localPrice": "¥1,400/pp online · ¥1,600 door"
+    },
+    {
+      "id": "art-omotesando",
+      "category": "art",
+      "region": "Tokyo",
+      "title": "Omotesando & Minami-Aoyama Architecture Loop",
+      "subtitle": "Herzog & de Meuron · Kengo Kuma · Toyo Ito · SANAA · MVRDV · Tadao Ando",
+      "costEur2": 0,
+      "dateAnchor": "",
+      "localPrice": "¥0 (outdoor + boutiques)"
+    },
+    {
+      "id": "art-roppongi-triangle",
+      "category": "art",
+      "region": "Tokyo",
+      "title": "Roppongi Art Triangle: 21_21 DESIGN SIGHT · Mori Art Museum · Free NACT",
+      "subtitle": "'Time' Design Show (Ando) + Mariko Mori Retrospective (Open to 22:00)",
+      "costEur2": 48,
+      "dateAnchor": "",
+      "localPrice": "21_21 ~¥1.5k + Mori ¥2.6k–¥2.8k/pp"
+    },
+    {
+      "id": "art-teamlab-borderless",
+      "category": "art",
+      "region": "Tokyo",
+      "title": "teamLab Borderless at Azabudai Hills (Beats Planets)",
+      "subtitle": "Heatherwick Studio Urban Village + 50+ Migrating Digital Installations",
+      "costEur2": 48,
+      "dateAnchor": "Mar Tickets Open Jan 1, 2027",
+      "localPrice": "¥3,400–¥5,800/pp dynamic online"
+    },
+    {
+      "id": "art-kyocera-kyoto",
+      "category": "art",
+      "region": "Kyoto",
+      "title": "Kyoto City KYOCERA Museum of Art (Okazaki)",
+      "subtitle": "1933 Heritage Shell + 2020 Sunken Glass Ribbon + Contemporary Cube",
+      "costEur2": 29,
+      "dateAnchor": "",
+      "localPrice": "Collection ¥730 · Higashiyama Cube ¥1,800/pp"
+    },
+    {
+      "id": "art-fukuda-kyoto",
+      "category": "art",
+      "region": "Kyoto",
+      "title": "Fukuda Art Museum (Arashiyama) + Optional Tadao Ando Garden of Fine Arts",
+      "subtitle": "Timber-and-Glass Engawa Overlooking Togetsukyo Bridge · 'Today ⇔ Edo' Show",
+      "costEur2": 18,
+      "dateAnchor": "",
+      "localPrice": "Fukuda ¥1,500/pp · Ando Garden ¥200/pp"
+    },
+    {
+      "id": "art-teamlab-planets",
+      "category": "art",
+      "region": "Tokyo",
+      "title": "teamLab Planets TOKYO (Toyosu — Expanded 2025 Edition)",
+      "subtitle": "Barefoot Water Wading + Live Orchids + New Athletics & Extinct Forests + Vegan Ramen UZU",
+      "costEur2": 49,
+      "dateAnchor": "CLOSED Thu Mar 11, 2027 (Open all other days)",
+      "localPrice": "¥3,600–¥5,800/pp dynamic"
+    },
+    {
+      "id": "art-tokyo-tower",
+      "category": "art",
+      "region": "Tokyo",
+      "title": "Tokyo Tower — Top Deck Tour (250m) & Main Deck (150m)",
+      "subtitle": "Mirrored Geometric 250m Deck + Welcome Drink + Audio Guide + Mt. Fuji / Dusk Skyline",
+      "costEur2": 38,
+      "dateAnchor": "",
+      "localPrice": "Top Deck ¥3,300 web / ¥3,500 door · Main ¥1,500/pp"
+    },
+    {
+      "id": "art-tokyo-toilet",
+      "category": "art",
+      "region": "Tokyo",
+      "title": "THE TOKYO TOILET Architectural Walk (Shibuya & Yoyogi)",
+      "subtitle": "Free 1.5h 5-Stop Loop: Shigeru Ban · Tadao Ando · Kengo Kuma · Toyo Ito",
+      "costEur2": 0,
+      "dateAnchor": "",
+      "localPrice": "¥0 self-guided (Shuttle ¥7,150/pp for half the sites)"
+    },
+    {
+      "id": "crf-sumo-osaka",
+      "category": "crafts",
+      "region": "Osaka",
+      "title": "Osaka Sumo Stable Practice (Asageiko) & Free Dohyo-matsuri Ritual",
+      "subtitle": "Haru Basho Opens Sun Mar 14 (1 Day Post-Trip) — Catch Peak Training Week",
+      "costEur2": 205,
+      "dateAnchor": "Asageiko Mar 2–12 · Dohyo-matsuri Sat Mar 13 (10:00)",
+      "localPrice": "Tour ¥16k–¥20k/pp · Ring Blessing ¥0"
+    },
+    {
+      "id": "crf-noh-tokyo",
+      "category": "crafts",
+      "region": "Tokyo",
+      "title": "National Noh Theatre (Sendagaya, Tokyo)",
+      "subtitle": "Two Verified March 2027 Programs · Personal Seat-Back English Subtitles Included",
+      "costEur2": 54,
+      "dateAnchor": "Wed Mar 3 & Sat Mar 13, 13:00 (On Sale Feb 10)",
+      "localPrice": "¥3,500–¥5,800/pp"
+    },
+    {
+      "id": "crf-tea-uji",
+      "category": "crafts",
+      "region": "Kyoto",
+      "title": "Taiho-an Municipal Tea House (Uji) — Authentic Sukiya Tea Ceremony",
+      "subtitle": "Zero Kimono-Factory Gimmicks · Rotating Licensed Urasenke / Omotesenke Masters",
+      "costEur2": 21,
+      "dateAnchor": "",
+      "localPrice": "¥1,500–¥4,000/pp incl. wagashi sweet"
+    },
+    {
+      "id": "crf-kintsugi",
+      "category": "crafts",
+      "region": "Kyoto",
+      "title": "Authentic Urushi Kintsugi Workshop — POJ Studio (Kyoto) / TsuguTsugu (Tokyo)",
+      "subtitle": "Food-Safe Traditional Tree-Sap Lacquer & Gold Dusting (Zero Synthetic Epoxy)",
+      "costEur2": 185,
+      "dateAnchor": "",
+      "localPrice": "¥12,000–¥22,000/pp"
+    },
+    {
+      "id": "crf-woodblock",
+      "category": "crafts",
+      "region": "Kyoto",
+      "title": "Takezasado Traditional Woodblock Printing (Kyoto, est. 1891)",
+      "subtitle": "Carve & Hand-Print Your Own Mokuhanga Postcards in a Working Machiya",
+      "costEur2": 46,
+      "dateAnchor": "",
+      "localPrice": "¥4,000/pp cash"
+    },
+    {
+      "id": "crf-sakai-knives",
+      "category": "crafts",
+      "region": "Osaka",
+      "title": "Sakai Knife Museum (CUT) & Wada Shoten Blade Finishing Workshop",
+      "subtitle": "20 Min South of Namba · Whetstone Sharpening & Burn-In Handle Fitting",
+      "costEur2": 208,
+      "dateAnchor": "",
+      "localPrice": "Museum ¥0 · Workshop ~¥18,000/pp incl. blade"
     },
     {
       "id": "vin-ochanomizu",
@@ -766,6 +1090,306 @@ window.TRIP_CORE = {
       "localPrice": "Tenryu-ji ¥500 · Otagi ¥1,000 · Byodo-in ¥700"
     },
     {
+      "id": "nat-chureito-pagoda",
+      "category": "nature",
+      "region": "Kamakura & Fuji",
+      "title": "Mt. Fuji Temple: Arakurayama Sengen Park (Chureito Pagoda) & Kitaguchi Hongu Shrine",
+      "subtitle": "Iconic Red 5-Story Pagoda + Mt. Fuji · Honcho Street · Optional Lake Kawaguchiko",
+      "costEur2": 93,
+      "dateAnchor": "",
+      "localPrice": "Shrine ¥0 · JR Fuji Excursion ¥4,010 OW · Bus ¥2,150 OW"
+    },
+    {
+      "id": "wlk-yanesen",
+      "category": "walks",
+      "region": "Tokyo",
+      "title": "Yanaka, Nezu & Sendagi ('Yanesen') Historic Walk",
+      "subtitle": "JR Nippori → Nezu Stn (3.5–4.5h) · Grave of Tokugawa Yoshinobu · Asakura Sculpture Museum",
+      "costEur2": 30,
+      "dateAnchor": "",
+      "localPrice": "Asakura Museum ¥500/pp · Nezu Shrine & SCAI Free"
+    },
+    {
+      "id": "wlk-kagurazaka",
+      "category": "walks",
+      "region": "Tokyo",
+      "title": "Kagurazaka Backstreets, Akagi Shrine & Spincoaster Vinyl Bar",
+      "subtitle": "Iidabashi → Kagurazaka Stn (3–4h, Late Afternoon to Dusk)",
+      "costEur2": 22,
+      "dateAnchor": "",
+      "localPrice": "Spincoaster ¥900 cover + drinks (cashless)"
+    },
+    {
+      "id": "wlk-daikanyama",
+      "category": "walks",
+      "region": "Tokyo",
+      "title": "Daikanyama & Nakameguro: Hillside Terrace · 1919 Villa · T-Site · epulor",
+      "subtitle": "Daikanyama → Nakameguro Stn (3–4h) · Quiet Pre-Sakura Winter Canal",
+      "costEur2": 34,
+      "dateAnchor": "",
+      "localPrice": "Former Asakura House ¥500/pp"
+    },
+    {
+      "id": "wlk-kiyosumi",
+      "category": "walks",
+      "region": "Tokyo",
+      "title": "Kiyosumi-Shirakawa: Edo Garden · MOT (Open 2027) · Warehouse Roasters",
+      "subtitle": "Kiyosumi-Shirakawa Loop (3.5–4.5h) · 2 Stops from Reopened Edo-Tokyo Museum",
+      "costEur2": 32,
+      "dateAnchor": "",
+      "localPrice": "Garden ¥150 · MOT ¥500–¥1,400/pp"
+    },
+    {
+      "id": "wlk-kurama-kibune",
+      "category": "walks",
+      "region": "Kyoto",
+      "title": "Kurama to Kibune Mountain Forest Trail & Kurama Onsen",
+      "subtitle": "30 Min Eizan Rail from Demachiyanagi (5–6h) · Reopened Outdoor Sulfur Baths",
+      "costEur2": 45,
+      "dateAnchor": "",
+      "localPrice": "Temple ¥500 · Outdoor Onsen ¥1,400–¥1,600/pp"
+    },
+    {
+      "id": "wlk-kyoto-dawn",
+      "category": "walks",
+      "region": "Kyoto",
+      "title": "Kyoto Dawn & Backstreet Loop: Ninenzaka 06:15 · Shirakawa · Yoshida Hill",
+      "subtitle": "Higashiyama Before Tour Buses → Kurodani, Mo-an Teahouse & Jazz Kissa",
+      "costEur2": 24,
+      "dateAnchor": "",
+      "localPrice": "Grounds ¥0 · Short Keihan hop ¥220/pp"
+    },
+    {
+      "id": "osa-sengoku-castle",
+      "category": "osaka",
+      "region": "Osaka",
+      "title": "Osaka Castle Siege Trail: Megalithic Walls, Free Plum Grove & Sanada Maru",
+      "subtitle": "29 Min JR from Kyoto · 1,250 Blooming Plum Trees + Osaka Museum of History + Sanko Shrine",
+      "costEur2": 21,
+      "dateAnchor": "",
+      "localPrice": "Castle ¥1,200 · History Museum ¥600 · Plum Grove & Sanko Free"
+    },
+    {
+      "id": "osa-nakanoshima",
+      "category": "osaka",
+      "region": "Osaka",
+      "title": "Nakanoshima Architecture Island: NAKKA · Ando Book Forest · Central Public Hall",
+      "subtitle": "Zero Tourist Crush · Matte-Black Museum + Tadao Ando Concrete Canyon + Optional Umeda Sky",
+      "costEur2": 24,
+      "dateAnchor": "",
+      "localPrice": "NAKKA atrium ¥0 / exhibit ¥1.6k–¥2.5k · Umeda Sky ¥2,000"
+    },
+    {
+      "id": "osa-hozenji-uranamba",
+      "category": "osaka",
+      "region": "Osaka",
+      "title": "Hozenji Yokocho & Ura-Namba Standing-Bar Crawl",
+      "subtitle": "Moss-Lantern Alley · Mizuno Bib Gourmand Okonomiyaki · Wanaka Takoyaki · Tachinomi",
+      "costEur2": 54,
+      "dateAnchor": "",
+      "localPrice": "Wanaka ¥1.5k · Mizuno ¥5k · Ura-Namba ¥4k"
+    },
+    {
+      "id": "osa-tenma",
+      "category": "osaka",
+      "region": "Osaka",
+      "title": "Tenma & Ura-Tenma (Chochin Dori) Drinking Labyrinth",
+      "subtitle": "1 Stop (2 Min) from JR Osaka · Japan's Longest Arcade + Kushikatsu Shichifukujin",
+      "costEur2": 43,
+      "dateAnchor": "",
+      "localPrice": "Skewers ¥110–¥385 · Highballs ¥300–¥500"
+    },
+    {
+      "id": "osa-horie-vinyl",
+      "category": "osaka",
+      "region": "Osaka",
+      "title": "Horie Orange Street, Amerikamura Vinyl & TORCH TORCH Shinsaibashi",
+      "subtitle": "15-Min Walkable Loop · King Kong & Time Bomb Records + BIOTOP / LiLo Coffee",
+      "costEur2": 14,
+      "dateAnchor": "",
+      "localPrice": "Used LPs ¥1.5k–¥4k · Coffee ¥700–¥1,000"
+    },
+    {
+      "id": "osa-rikuro-cheesecake",
+      "category": "osaka",
+      "region": "Osaka",
+      "title": "Rikuro's Ojisan Freshly Baked Fluffy Cheesecake (Namba Main Store)",
+      "subtitle": "Whole 18cm Jiggly Oven-Fresh Japanese Cheesecake (€6.75) + 2F Riku Cafe",
+      "costEur2": 7,
+      "dateAnchor": "",
+      "localPrice": "Whole cake ¥1,165 tax incl."
+    },
+    {
+      "id": "osa-craftroom",
+      "category": "osaka",
+      "region": "Osaka",
+      "title": "Craftroom (Umeda / Kitashinchi) + Kitashinchi Bar Trio",
+      "subtitle": "10-Seat Basement Craft Counter by Ryu Fujii (Plus Bar K, Bar Juniper, Bible Club)",
+      "costEur2": 58,
+      "dateAnchor": "",
+      "localPrice": "Cover ¥550 + cocktails ¥2,000–¥2,500"
+    },
+    {
+      "id": "osa-bar-nayuta",
+      "category": "osaka",
+      "region": "Osaka",
+      "title": "Bar Nayuta (Nishi-Shinsaibashi / Amerikamura)",
+      "subtitle": "Hidden 5F Menu-Less Bespoke Cocktail Hideout · Walk-In Only · Open to 03:00",
+      "costEur2": 46,
+      "dateAnchor": "",
+      "localPrice": "Cocktails ~¥1,800 each"
+    },
+    {
+      "id": "osa-jazz-sub",
+      "category": "osaka",
+      "region": "Osaka",
+      "title": "Jazz Cafe Sub (Tanimachi 9-chome) + Osaka Live Jazz Guide",
+      "subtitle": "15-Seat Underground Acoustic Room (2 Stops from Namba) · Mister Kelly's Closed",
+      "costEur2": 35,
+      "dateAnchor": "",
+      "localPrice": "¥3,000/pp 1 set · ¥5,000 2 sets incl. drinks"
+    },
+    {
+      "id": "osa-inc-sons",
+      "category": "osaka",
+      "region": "Osaka",
+      "title": "INC & SONS (Kitahama / Awajimachi)",
+      "subtitle": "Subterranean Brick Audiophile Bar · Vintage Tube Amps, Jazz/Soul LPs & Oysters",
+      "costEur2": 49,
+      "dateAnchor": "",
+      "localPrice": "Cocktails ¥1,400–¥1,500 · Plates ¥800–¥2,000"
+    },
+    {
+      "id": "osa-horumon-sora",
+      "category": "osaka",
+      "region": "Osaka",
+      "title": "Yakiniku Horumon Sora (Tsuruhashi) + Cult Osaka Ramen",
+      "subtitle": "Half-Portion Charcoal Beef & Offal Cuts in Garlic-Soy Tare (Walk-In)",
+      "costEur2": 49,
+      "dateAnchor": "",
+      "localPrice": "Half-plates ¥400–¥650"
+    },
+    {
+      "id": "osa-kizu-mel",
+      "category": "osaka",
+      "region": "Osaka",
+      "title": "Kizu Wholesale Market Breakfast & Mel Coffee Roasters",
+      "subtitle": "300-Year-Old Seafood Market (Beats Tourist Kuromon) + Shinmachi Specialty Pour-Over",
+      "costEur2": 40,
+      "dateAnchor": "",
+      "localPrice": "Kaisendon ¥1.5k–¥2.8k · Pour-over ¥600–¥1.2k"
+    },
+    {
+      "id": "osa-sumiyoshi-shitennoji",
+      "category": "osaka",
+      "region": "Osaka",
+      "title": "Sumiyoshi Taisha & Shitenno-ji via Vintage Hankai Streetcar",
+      "subtitle": "Pre-Buddhist Drum Bridge + Japan's Oldest State Temple + Single-Car Tram",
+      "costEur2": 15,
+      "dateAnchor": "",
+      "localPrice": "Hankai ¥240/ride · Shitenno-ji ¥500 + Garden ¥300"
+    },
+    {
+      "id": "osa-nakazakicho",
+      "category": "osaka",
+      "region": "Osaka",
+      "title": "Nakazakicho Retro Alleys, Book Cafes & Showa Kissaten",
+      "subtitle": "WWII-Survivor Wooden Row Houses · Cafe Arabiq · Salon de AManTo · Utena Cafe",
+      "costEur2": 19,
+      "dateAnchor": "",
+      "localPrice": "Coffee & cake ¥1,300–¥2,000 for 2"
+    },
+    {
+      "id": "osa-shinsekai-harukas",
+      "category": "osaka",
+      "region": "Osaka",
+      "title": "Shinsekai, Janjan Yokocho & Abeno Harukas 300",
+      "subtitle": "Retro Standing Oden/Kushikatsu Counters + Enclosed 300m Sunset Observatory",
+      "costEur2": 52,
+      "dateAnchor": "",
+      "localPrice": "Harukas ¥1,980 web / ¥2,200 door (updated Jul 2026)"
+    },
+    {
+      "id": "osa-kaiyukan",
+      "category": "osaka",
+      "region": "Osaka",
+      "title": "Osaka Aquarium Kaiyukan (Tempozan Harbor)",
+      "subtitle": "Peter Chermayeff Darkened Spiral · 9m Whale-Shark Tank · 'Night Kaiyukan' at 17:00",
+      "costEur2": 34,
+      "dateAnchor": "",
+      "localPrice": "¥2,700–¥3,500/pp dynamic"
+    },
+    {
+      "id": "osa-expo70-minpaku",
+      "category": "osaka",
+      "region": "Osaka",
+      "title": "Expo '70 Park: Tower of the Sun Interior, Minpaku & Plum Festival",
+      "subtitle": "Taro Okamoto's 41m Psychedelic Tree of Life + Kisho Kurokawa Museum + 600 Plum Trees",
+      "costEur2": 22,
+      "dateAnchor": "",
+      "localPrice": "Set ticket ¥1,080/pp · Minpaku ¥780/pp"
+    },
+    {
+      "id": "twn-nikko",
+      "category": "towns",
+      "region": "Day Trip (<=2h)",
+      "title": "Nikko: Tokugawa Ieyasu Mausoleum & Japan's 1906 Gramophone Founder Villa",
+      "subtitle": "Toshogu & Taiyuinbyo Shogun Tombs + Kanmangafuchi Gorge + Meiji no Yakata",
+      "costEur2": 114,
+      "dateAnchor": "",
+      "localPrice": "SPACIA X ¥3,540 OW · Toshogu ¥1,600 (cash) · Taiyuinbyo ¥550"
+    },
+    {
+      "id": "twn-sawara",
+      "category": "towns",
+      "region": "Day Trip (<=2h)",
+      "title": "Sawara (Chiba): Zero-Crowd Edo Canal, Winter Kotatsu Boats & Katori Jingu",
+      "subtitle": "Heated Canal Boats (Thru Mid-Mar) + 1804 Sake Brewery + Tokugawa Martial Shrine",
+      "costEur2": 81,
+      "dateAnchor": "",
+      "localPrice": "JR ¥1,782 OW · Kotatsu boat ¥1,300 · Ino Museum ¥500"
+    },
+    {
+      "id": "twn-atami-moa",
+      "category": "towns",
+      "region": "Day Trip (<=2h)",
+      "title": "Atami: Hiroshi Sugimoto's MOA Museum of Art, Kiunkaku Villa & Plum Garden",
+      "subtitle": "2027 Hokusai Thirty-Six Views Show + Hideyoshi Golden Tea Room + 1919 Villa",
+      "costEur2": 127,
+      "dateAnchor": "Hokusai Red Fuji & Blue Wave: Feb 26 – Apr 2, 2027",
+      "localPrice": "Shinkansen ¥3,740 OW · MOA ¥2,000 · Kiunkaku ¥610"
+    },
+    {
+      "id": "twn-inuyama",
+      "category": "towns",
+      "region": "Day Trip (<=2h)",
+      "title": "Inuyama: Japan's Oldest Wooden Keep (1537) & Frank Lloyd Wright's Imperial Hotel",
+      "subtitle": "Built by Nobunaga's Uncle + Nobunaga's Brother's NT Teahouse + Meiji-Mura",
+      "costEur2": 196,
+      "dateAnchor": "",
+      "localPrice": "Castle+Urakuen combo ¥2,000 · Meiji-Mura ¥2,500/pp"
+    },
+    {
+      "id": "twn-omihachiman",
+      "category": "towns",
+      "region": "Day Trip (<=2h)",
+      "title": "Omihachiman: 1585 Canal, Terunobu Fujimori's La Collina & Omi Beef",
+      "subtitle": "3 Architectural Eras in One Lakeside Town (Pairs Effortlessly with Azuchi)",
+      "costEur2": 36,
+      "dateAnchor": "",
+      "localPrice": "JR ¥690 OW · Ropeway ¥950 · La Collina Free"
+    },
+    {
+      "id": "twn-himeji-shosha",
+      "category": "towns",
+      "region": "Day Trip (<=2h)",
+      "title": "Himeji Castle + Foot-Only Mt. Shosha Engyo-ji Temple",
+      "subtitle": "Grandest Original Sengoku/Edo White Castle + 1,000-Year Cedar Mountaintop Complex",
+      "costEur2": 156,
+      "dateAnchor": "Shosha Ropeway Closed Feb 5–Oct 28 (Foot Trail Only)",
+      "localPrice": "Castle+Koko-en combo ¥2,600 · Engyo-ji ¥800/pp"
+    },
+    {
       "id": "sel-kbbq",
       "category": "seoul",
       "region": "Seoul",
@@ -844,356 +1468,6 @@ window.TRIP_CORE = {
       "costEur2": 140,
       "dateAnchor": "",
       "localPrice": "Cimer ₩40k–₩70k · Head Spa ₩80k–₩150k/pp"
-    },
-    {
-      "id": "drk-benfiddich",
-      "category": "drinks",
-      "region": "Tokyo",
-      "title": "Bar Benfiddich (Nishi-Shinjuku)",
-      "subtitle": "Hiroyasu Kayama · Farm-to-Glass Herbs, House Absinthe & Amari · Non-Smoking",
-      "costEur2": 86,
-      "dateAnchor": "TableCheck drops ~Jan 20 & Feb 20",
-      "localPrice": "¥1,000 cover + ¥2,500–¥3,800/drink"
-    },
-    {
-      "id": "drk-highfive",
-      "category": "drinks",
-      "region": "Tokyo",
-      "title": "Bar High Five (Ginza)",
-      "subtitle": "Hidetsugu Ueno's Team · Hand-Carved Diamond Ice & Hard-Shake Precision",
-      "costEur2": 75,
-      "dateAnchor": "",
-      "localPrice": "¥1,000 cover + ¥2,200–¥3,200/drink"
-    },
-    {
-      "id": "drk-zoetrope",
-      "category": "drinks",
-      "region": "Tokyo",
-      "title": "Shot Bar Zoetrope (Nishi-Shinjuku)",
-      "subtitle": "Rare & Vintage Japanese Whisky Library · Strictly Non-Smoking",
-      "costEur2": 65,
-      "dateAnchor": "",
-      "localPrice": "¥600 cover + ¥1,500–¥3,500+/dram"
-    },
-    {
-      "id": "drk-yamazaki",
-      "category": "drinks",
-      "region": "Kyoto",
-      "title": "Suntory Yamazaki Distillery (Between Kyoto & Osaka)",
-      "subtitle": "Japan's First Malt Whisky Distillery · Guided Tour + Rare Paid Tasting Lounge",
-      "costEur2": 55,
-      "dateAnchor": "Mar Lottery: Jan 13–17, 2027",
-      "localPrice": "Tour ¥3,000/pp · Yamazaki 18 / Hibiki 21 pours ¥1.8k–¥3.4k"
-    },
-    {
-      "id": "drk-fushimi-sake",
-      "category": "drinks",
-      "region": "Kyoto",
-      "title": "Fushimi Sake District: Gekkeikan Museum & 18-Brewery Tasting Village",
-      "subtitle": "15 Min South of Kyoto · Seamless 10-Min Train Hop After Fushimi Inari",
-      "costEur2": 36,
-      "dateAnchor": "",
-      "localPrice": "Gekkeikan ¥600/pp · 18-Brewery Flight ¥3,280"
-    },
-    {
-      "id": "drk-rocking-chair",
-      "category": "drinks",
-      "region": "Kyoto",
-      "title": "Bar Rocking Chair (Central Kyoto)",
-      "subtitle": "100-Year-Old Machiya, Real Wood Fireplace & Courtyard Garden · Asia's 50 Best",
-      "costEur2": 66,
-      "dateAnchor": "",
-      "localPrice": "¥880 cover + ¥2,000–¥2,400/drink"
-    },
-    {
-      "id": "art-nezu",
-      "category": "art",
-      "region": "Tokyo",
-      "title": "Nezu Museum (Minami-Aoyama)",
-      "subtitle": "Bamboo Approach · 17,000 sqm Garden with Late-Winter Plums · Pre-Modern Art",
-      "costEur2": 16,
-      "dateAnchor": "",
-      "localPrice": "¥1,400/pp online · ¥1,600 door"
-    },
-    {
-      "id": "art-omotesando",
-      "category": "art",
-      "region": "Tokyo",
-      "title": "Omotesando & Minami-Aoyama Architecture Loop",
-      "subtitle": "Herzog & de Meuron · Kengo Kuma · Toyo Ito · SANAA · MVRDV · Tadao Ando",
-      "costEur2": 0,
-      "dateAnchor": "",
-      "localPrice": "¥0 (outdoor + boutiques)"
-    },
-    {
-      "id": "art-roppongi-triangle",
-      "category": "art",
-      "region": "Tokyo",
-      "title": "Roppongi Art Triangle: 21_21 DESIGN SIGHT · Mori Art Museum · Free NACT",
-      "subtitle": "'Time' Design Show (Ando) + Mariko Mori Retrospective (Open to 22:00)",
-      "costEur2": 48,
-      "dateAnchor": "",
-      "localPrice": "21_21 ~¥1.5k + Mori ¥2.6k–¥2.8k/pp"
-    },
-    {
-      "id": "art-teamlab-borderless",
-      "category": "art",
-      "region": "Tokyo",
-      "title": "teamLab Borderless at Azabudai Hills (Beats Planets)",
-      "subtitle": "Heatherwick Studio Urban Village + 50+ Migrating Digital Installations",
-      "costEur2": 48,
-      "dateAnchor": "Mar Tickets Open Jan 1, 2027",
-      "localPrice": "¥3,400–¥5,800/pp dynamic online"
-    },
-    {
-      "id": "art-kyocera-kyoto",
-      "category": "art",
-      "region": "Kyoto",
-      "title": "Kyoto City KYOCERA Museum of Art (Okazaki)",
-      "subtitle": "1933 Heritage Shell + 2020 Sunken Glass Ribbon + Contemporary Cube",
-      "costEur2": 29,
-      "dateAnchor": "",
-      "localPrice": "Collection ¥730 · Higashiyama Cube ¥1,800/pp"
-    },
-    {
-      "id": "art-fukuda-kyoto",
-      "category": "art",
-      "region": "Kyoto",
-      "title": "Fukuda Art Museum (Arashiyama) + Optional Tadao Ando Garden of Fine Arts",
-      "subtitle": "Timber-and-Glass Engawa Overlooking Togetsukyo Bridge · 'Today ⇔ Edo' Show",
-      "costEur2": 18,
-      "dateAnchor": "",
-      "localPrice": "Fukuda ¥1,500/pp · Ando Garden ¥200/pp"
-    },
-    {
-      "id": "crf-sumo-osaka",
-      "category": "crafts",
-      "region": "Osaka",
-      "title": "Osaka Sumo Stable Practice (Asageiko) & Free Dohyo-matsuri Ritual",
-      "subtitle": "Haru Basho Opens Sun Mar 14 (1 Day Post-Trip) — Catch Peak Training Week",
-      "costEur2": 205,
-      "dateAnchor": "Asageiko Mar 2–12 · Dohyo-matsuri Sat Mar 13 (10:00)",
-      "localPrice": "Tour ¥16k–¥20k/pp · Ring Blessing ¥0"
-    },
-    {
-      "id": "crf-noh-tokyo",
-      "category": "crafts",
-      "region": "Tokyo",
-      "title": "National Noh Theatre (Sendagaya, Tokyo)",
-      "subtitle": "Two Verified March 2027 Programs · Personal Seat-Back English Subtitles Included",
-      "costEur2": 54,
-      "dateAnchor": "Wed Mar 3 & Sat Mar 13, 13:00 (On Sale Feb 10)",
-      "localPrice": "¥3,500–¥5,800/pp"
-    },
-    {
-      "id": "crf-tea-uji",
-      "category": "crafts",
-      "region": "Kyoto",
-      "title": "Taiho-an Municipal Tea House (Uji) — Authentic Sukiya Tea Ceremony",
-      "subtitle": "Zero Kimono-Factory Gimmicks · Rotating Licensed Urasenke / Omotesenke Masters",
-      "costEur2": 21,
-      "dateAnchor": "",
-      "localPrice": "¥1,500–¥4,000/pp incl. wagashi sweet"
-    },
-    {
-      "id": "crf-kintsugi",
-      "category": "crafts",
-      "region": "Kyoto",
-      "title": "Authentic Urushi Kintsugi Workshop — POJ Studio (Kyoto) / TsuguTsugu (Tokyo)",
-      "subtitle": "Food-Safe Traditional Tree-Sap Lacquer & Gold Dusting (Zero Synthetic Epoxy)",
-      "costEur2": 185,
-      "dateAnchor": "",
-      "localPrice": "¥12,000–¥22,000/pp"
-    },
-    {
-      "id": "crf-woodblock",
-      "category": "crafts",
-      "region": "Kyoto",
-      "title": "Takezasado Traditional Woodblock Printing (Kyoto, est. 1891)",
-      "subtitle": "Carve & Hand-Print Your Own Mokuhanga Postcards in a Working Machiya",
-      "costEur2": 46,
-      "dateAnchor": "",
-      "localPrice": "¥4,000/pp cash"
-    },
-    {
-      "id": "crf-sakai-knives",
-      "category": "crafts",
-      "region": "Osaka",
-      "title": "Sakai Knife Museum (CUT) & Wada Shoten Blade Finishing Workshop",
-      "subtitle": "20 Min South of Namba · Whetstone Sharpening & Burn-In Handle Fitting",
-      "costEur2": 208,
-      "dateAnchor": "",
-      "localPrice": "Museum ¥0 · Workshop ~¥18,000/pp incl. blade"
-    },
-    {
-      "id": "osa-sengoku-castle",
-      "category": "osaka",
-      "region": "Osaka",
-      "title": "Osaka Castle Siege Trail: Megalithic Walls, Free Plum Grove & Sanada Maru",
-      "subtitle": "29 Min JR from Kyoto · 1,250 Blooming Plum Trees + Osaka Museum of History + Sanko Shrine",
-      "costEur2": 21,
-      "dateAnchor": "",
-      "localPrice": "Castle ¥1,200 · History Museum ¥600 · Plum Grove & Sanko Free"
-    },
-    {
-      "id": "osa-nakanoshima",
-      "category": "osaka",
-      "region": "Osaka",
-      "title": "Nakanoshima Architecture Island: NAKKA · Ando Book Forest · Central Public Hall",
-      "subtitle": "Zero Tourist Crush · Matte-Black Museum + Tadao Ando Concrete Canyon + Optional Umeda Sky",
-      "costEur2": 24,
-      "dateAnchor": "",
-      "localPrice": "NAKKA atrium ¥0 / exhibit ¥1.6k–¥2.5k · Umeda Sky ¥2,000"
-    },
-    {
-      "id": "osa-hozenji-uranamba",
-      "category": "osaka",
-      "region": "Osaka",
-      "title": "Hozenji Yokocho & Ura-Namba Standing-Bar Crawl",
-      "subtitle": "Moss-Lantern Alley · Mizuno Bib Gourmand Okonomiyaki · Wanaka Takoyaki · Tachinomi",
-      "costEur2": 54,
-      "dateAnchor": "",
-      "localPrice": "Wanaka ¥1.5k · Mizuno ¥5k · Ura-Namba ¥4k"
-    },
-    {
-      "id": "osa-tenma",
-      "category": "osaka",
-      "region": "Osaka",
-      "title": "Tenma & Ura-Tenma (Chochin Dori) Drinking Labyrinth",
-      "subtitle": "1 Stop (2 Min) from JR Osaka · Japan's Longest Arcade + Kushikatsu Shichifukujin",
-      "costEur2": 43,
-      "dateAnchor": "",
-      "localPrice": "Skewers ¥110–¥385 · Highballs ¥300–¥500"
-    },
-    {
-      "id": "osa-horie-vinyl",
-      "category": "osaka",
-      "region": "Osaka",
-      "title": "Horie Orange Street, Amerikamura Vinyl & TORCH TORCH Shinsaibashi",
-      "subtitle": "15-Min Walkable Loop · King Kong & Time Bomb Records + BIOTOP / LiLo Coffee",
-      "costEur2": 14,
-      "dateAnchor": "",
-      "localPrice": "Used LPs ¥1.5k–¥4k · Coffee ¥700–¥1,000"
-    },
-    {
-      "id": "wlk-yanesen",
-      "category": "walks",
-      "region": "Tokyo",
-      "title": "Yanaka, Nezu & Sendagi ('Yanesen') Historic Walk",
-      "subtitle": "JR Nippori → Nezu Stn (3.5–4.5h) · Grave of Tokugawa Yoshinobu · Asakura Sculpture Museum",
-      "costEur2": 30,
-      "dateAnchor": "",
-      "localPrice": "Asakura Museum ¥500/pp · Nezu Shrine & SCAI Free"
-    },
-    {
-      "id": "wlk-kagurazaka",
-      "category": "walks",
-      "region": "Tokyo",
-      "title": "Kagurazaka Backstreets, Akagi Shrine & Spincoaster Vinyl Bar",
-      "subtitle": "Iidabashi → Kagurazaka Stn (3–4h, Late Afternoon to Dusk)",
-      "costEur2": 22,
-      "dateAnchor": "",
-      "localPrice": "Spincoaster ¥900 cover + drinks (cashless)"
-    },
-    {
-      "id": "wlk-daikanyama",
-      "category": "walks",
-      "region": "Tokyo",
-      "title": "Daikanyama & Nakameguro: Hillside Terrace · 1919 Villa · T-Site · epulor",
-      "subtitle": "Daikanyama → Nakameguro Stn (3–4h) · Quiet Pre-Sakura Winter Canal",
-      "costEur2": 34,
-      "dateAnchor": "",
-      "localPrice": "Former Asakura House ¥500/pp"
-    },
-    {
-      "id": "wlk-kiyosumi",
-      "category": "walks",
-      "region": "Tokyo",
-      "title": "Kiyosumi-Shirakawa: Edo Garden · MOT (Open 2027) · Warehouse Roasters",
-      "subtitle": "Kiyosumi-Shirakawa Loop (3.5–4.5h) · 2 Stops from Reopened Edo-Tokyo Museum",
-      "costEur2": 32,
-      "dateAnchor": "",
-      "localPrice": "Garden ¥150 · MOT ¥500–¥1,400/pp"
-    },
-    {
-      "id": "wlk-kurama-kibune",
-      "category": "walks",
-      "region": "Kyoto",
-      "title": "Kurama to Kibune Mountain Forest Trail & Kurama Onsen",
-      "subtitle": "30 Min Eizan Rail from Demachiyanagi (5–6h) · Reopened Outdoor Sulfur Baths",
-      "costEur2": 45,
-      "dateAnchor": "",
-      "localPrice": "Temple ¥500 · Outdoor Onsen ¥1,400–¥1,600/pp"
-    },
-    {
-      "id": "wlk-kyoto-dawn",
-      "category": "walks",
-      "region": "Kyoto",
-      "title": "Kyoto Dawn & Backstreet Loop: Ninenzaka 06:15 · Shirakawa · Yoshida Hill",
-      "subtitle": "Higashiyama Before Tour Buses → Kurodani, Mo-an Teahouse & Jazz Kissa",
-      "costEur2": 24,
-      "dateAnchor": "",
-      "localPrice": "Grounds ¥0 · Short Keihan hop ¥220/pp"
-    },
-    {
-      "id": "twn-nikko",
-      "category": "towns",
-      "region": "Day Trip (<=2h)",
-      "title": "Nikko: Tokugawa Ieyasu Mausoleum & Japan's 1906 Gramophone Founder Villa",
-      "subtitle": "Toshogu & Taiyuinbyo Shogun Tombs + Kanmangafuchi Gorge + Meiji no Yakata",
-      "costEur2": 114,
-      "dateAnchor": "",
-      "localPrice": "SPACIA X ¥3,540 OW · Toshogu ¥1,600 (cash) · Taiyuinbyo ¥550"
-    },
-    {
-      "id": "twn-sawara",
-      "category": "towns",
-      "region": "Day Trip (<=2h)",
-      "title": "Sawara (Chiba): Zero-Crowd Edo Canal, Winter Kotatsu Boats & Katori Jingu",
-      "subtitle": "Heated Canal Boats (Thru Mid-Mar) + 1804 Sake Brewery + Tokugawa Martial Shrine",
-      "costEur2": 81,
-      "dateAnchor": "",
-      "localPrice": "JR ¥1,782 OW · Kotatsu boat ¥1,300 · Ino Museum ¥500"
-    },
-    {
-      "id": "twn-atami-moa",
-      "category": "towns",
-      "region": "Day Trip (<=2h)",
-      "title": "Atami: Hiroshi Sugimoto's MOA Museum of Art, Kiunkaku Villa & Plum Garden",
-      "subtitle": "2027 Hokusai Thirty-Six Views Show + Hideyoshi Golden Tea Room + 1919 Villa",
-      "costEur2": 127,
-      "dateAnchor": "Hokusai Red Fuji & Blue Wave: Feb 26 – Apr 2, 2027",
-      "localPrice": "Shinkansen ¥3,740 OW · MOA ¥2,000 · Kiunkaku ¥610"
-    },
-    {
-      "id": "twn-inuyama",
-      "category": "towns",
-      "region": "Day Trip (<=2h)",
-      "title": "Inuyama: Japan's Oldest Wooden Keep (1537) & Frank Lloyd Wright's Imperial Hotel",
-      "subtitle": "Built by Nobunaga's Uncle + Nobunaga's Brother's NT Teahouse + Meiji-Mura",
-      "costEur2": 196,
-      "dateAnchor": "",
-      "localPrice": "Castle+Urakuen combo ¥2,000 · Meiji-Mura ¥2,500/pp"
-    },
-    {
-      "id": "twn-omihachiman",
-      "category": "towns",
-      "region": "Day Trip (<=2h)",
-      "title": "Omihachiman: 1585 Canal, Terunobu Fujimori's La Collina & Omi Beef",
-      "subtitle": "3 Architectural Eras in One Lakeside Town (Pairs Effortlessly with Azuchi)",
-      "costEur2": 36,
-      "dateAnchor": "",
-      "localPrice": "JR ¥690 OW · Ropeway ¥950 · La Collina Free"
-    },
-    {
-      "id": "twn-himeji-shosha",
-      "category": "towns",
-      "region": "Day Trip (<=2h)",
-      "title": "Himeji Castle + Foot-Only Mt. Shosha Engyo-ji Temple",
-      "subtitle": "Grandest Original Sengoku/Edo White Castle + 1,000-Year Cedar Mountaintop Complex",
-      "costEur2": 156,
-      "dateAnchor": "Shosha Ropeway Closed Feb 5–Oct 28 (Foot Trail Only)",
-      "localPrice": "Castle+Koko-en combo ¥2,600 · Engyo-ji ¥800/pp"
     }
   ]
 };

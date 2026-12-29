@@ -152,5 +152,87 @@ window.TRIP_CHUNKS["art"] = [
         "url": "https://fukuda-art-museum.jp/en/"
       }
     ]
+  },
+  {
+    "id": "art-teamlab-planets",
+    "category": "art",
+    "region": "Tokyo",
+    "subtag": "TOYOSU · 2025 EXPANDED FORESTS",
+    "dateAnchor": "CLOSED Thu Mar 11, 2027 (Open all other days)",
+    "title": "teamLab Planets TOKYO (Toyosu — Expanded 2025 Edition)",
+    "subtitle": "Barefoot Water Wading + Live Orchids + New Athletics & Extinct Forests + Vegan Ramen UZU",
+    "img": "assets/teamlab-planets.jpg",
+    "costEur2": 49,
+    "costLabel": "€42–€67 for 2 dynamic online (typical €49)",
+    "localPrice": "¥3,600–¥5,800/pp dynamic",
+    "summary": "Extended through end of 2027 and expanded 1.5x in Jan 2025 with Athletics Forest, Catching & Collecting Extinct Forest, Orchid Glass House, and Vegan Ramen UZU. Tactile barefoot water-and-garden path contrasting with Borderless's dry labyrinth.",
+    "details": [
+      "CRITICAL CLOSURE: Scheduled maintenance closure on Thursday, March 11, 2027 (avoid Mar 11). Open 08:00–22:00 all other trip days.",
+      "Clothing & footwear rule: Barefoot with rollable pants (or free rental shorts) for knee-deep water + mirror floors; closed-toe sneakers required afterward for Athletics Forest.",
+      "Book timed-entry 3–6 weeks ahead via teamlabplanets.dmm.com/en. Transit: Shin-Toyosu Stn (Yurikamome, 2 min)."
+    ],
+    "urgency": "BOOK 3–6 WKS",
+    "links": [
+      {
+        "label": "teamLab Planets",
+        "url": "https://www.teamlab.art/e/planets/"
+      },
+      {
+        "label": "Official Tickets",
+        "url": "https://teamlabplanets.dmm.com/en"
+      }
+    ]
+  },
+  {
+    "id": "art-tokyo-tower",
+    "category": "art",
+    "region": "Tokyo",
+    "subtag": "250M TOP DECK TOUR · 10M FROM BORDERLESS",
+    "title": "Tokyo Tower — Top Deck Tour (250m) & Main Deck (150m)",
+    "subtitle": "Mirrored Geometric 250m Deck + Welcome Drink + Audio Guide + Mt. Fuji / Dusk Skyline",
+    "img": "assets/tokyo-tower.jpg",
+    "costEur2": 38,
+    "costLabel": "Top Deck Tour WEB €38.15 for 2 (Door €40.46) · Main Deck alone €17.34",
+    "localPrice": "Top Deck ¥3,300 web / ¥3,500 door · Main ¥1,500/pp",
+    "summary": "Renewed Oct 2024 Top Deck Tour (150m + 250m) runs on capped 15-minute timed slots with glass express elevators, mirrored 250m deck, welcome drink, multilingual audio guide, and photo card. Sits a 10–15 min walk from Azabudai Hills / teamLab Borderless.",
+    "details": [
+      "Best slot: Book 09:00–10:30 for clear winter Mt. Fuji, OR 16:45 / 17:00 for golden hour into night (sunset shifts 17:34 Feb 27 → 17:46 Mar 13).",
+      "Strict punctuality: arriving late invalidates timed entry with no refund. Book 2–4 weeks ahead for sunset slots.",
+      "Transit: Akabanebashi Stn (5 min) or Kamiyacho Stn (7 min, connected to Azabudai Hills)."
+    ],
+    "links": [
+      {
+        "label": "Tokyo Tower",
+        "url": "https://www.tokyotower.co.jp/en/"
+      },
+      {
+        "label": "Top Deck Booking",
+        "url": "https://tdt.tokyotower.co.jp/en/"
+      }
+    ]
+  },
+  {
+    "id": "art-tokyo-toilet",
+    "category": "art",
+    "region": "Tokyo",
+    "subtag": "SHIBUYA ARCHITECTURE WALK · PERFECT DAYS",
+    "title": "THE TOKYO TOILET Architectural Walk (Shibuya & Yoyogi)",
+    "subtitle": "Free 1.5h 5-Stop Loop: Shigeru Ban · Tadao Ando · Kengo Kuma · Toyo Ito",
+    "img": "assets/tokyo-toilet.jpg",
+    "costEur2": 0,
+    "costLabel": "Self-guided walk FREE (skip the €83 NearMe shuttle)",
+    "localPrice": "¥0 self-guided (Shuttle ¥7,150/pp for half the sites)",
+    "summary": "The 17 acclaimed Pritzker-architect public restrooms featured in Wim Wenders' film Perfect Days. Walk 5 highlights in ~1.5 hours from Yoyogi-Hachiman to Shibuya: Toyo Ito's Three Mushrooms, Shigeru Ban's two smart-glass pavilions, Kengo Kuma's cedar village (Nabeshima Shoto), and Tadao Ando's Amayadori (Jingu-Dori Park).",
+    "details": [
+      "Winter smart-glass quirk verified: Shibuya City disables the transparent-to-opaque switch on Shigeru Ban's glass toilets from mid-Oct to mid-May because cold temperatures slow the liquid-crystal film — they stay frosted in Feb/Mar but still glow like colored lanterns at dusk.",
+      "Pairs cleanly with Fuglen Tokyo coffee (2 min from Shigeru Ban's parks) and Miyashita Park / Shibuya (3 min from Tadao Ando's stop).",
+      "Skip the NearMe Shuttle Tour (~€83 for 2, Thu/Sat only, covers only half the sites)."
+    ],
+    "links": [
+      {
+        "label": "THE TOKYO TOILET Map",
+        "url": "https://tokyotoilet.jp/en/"
+      }
+    ]
   }
 ];

@@ -1,6 +1,6 @@
 (() => {
   const STORAGE_KEY = "jk2027_trip_workbench_v1";
-  const CHUNK_VER = "7";
+  const CHUNK_VER = "9";
   const CORE = window.TRIP_CORE;
   window.TRIP_CHUNKS = window.TRIP_CHUNKS || {};
 
@@ -12,7 +12,7 @@
     regionFilter: "all",
     statusFilter: "all",
     search: "",
-    flightRouteId: "route-b",
+    flightRouteId: "route-b-cn",
     flightTier: "mid",
     nights: { tokyo: 6, kyoto: 4, transit: 1, seoul: 3 },
     hotels: {
@@ -492,7 +492,7 @@
           </div>
         </div>
 
-        <div class="split-3">
+        <div class="route-grid">
           ${CORE.flightRoutes.map(r => {
             const sel = state.flightRouteId === r.id;
             const p = state.flightTier === "low" ? r.costLow : state.flightTier === "high" ? r.costHigh : r.costMid;
@@ -506,9 +506,18 @@
                 <div class="route-path">${esc(r.routing)}</div>
                 <div class="route-price num">
                   <span>${fmt(p)}</span>
-                  <span style="font-size:11.5px;font-weight:400;color:var(--fg-muted);">${fmt(r.costLow)}–${fmt(r.costHigh)}</span>
+                  <span style="font-size:11.5px;font-weight:400;color:var(--fg-muted);">${fmt(r.costLow)}–${fmt(r.costHigh)} (2 pax)</span>
                 </div>
+                ${r.tierNote ? `<div class="route-tier-note">${esc(r.tierNote)}</div>` : ""}
                 <div style="font-size:11.5px;color:var(--fg-muted);">${esc(r.carriers)}</div>
+                ${r.schedule || r.luggage ? `
+                  <div class="route-specs">
+                    ${r.dates ? `<div><strong>Dates:</strong> ${esc(r.dates)}</div>` : ""}
+                    ${r.schedule ? `<div><strong>Times:</strong> ${esc(r.schedule)}</div>` : ""}
+                    ${r.luggage ? `<div><strong>Bags:</strong> ${esc(r.luggage)}</div>` : ""}
+                    ${r.searchUrl ? `<div><a href="${esc(r.searchUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open live Google Flights</a></div>` : ""}
+                  </div>
+                ` : ""}
                 <ul class="route-list">
                   ${r.pros.map(x => `<li><strong style="color:var(--accent-ok);">+</strong> ${esc(x)}</li>`).join("")}
                   ${r.cons.map(x => `<li><strong style="color:var(--accent-danger);">−</strong> ${esc(x)}</li>`).join("")}
@@ -517,6 +526,42 @@
             `;
           }).join("")}
         </div>
+
+        ${CORE.flightAudit ? `
+          <div class="callout ok" style="margin-top:12px;">
+            <div class="callout-label" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span>${esc(CORE.flightAudit.verifiedDate)}</span>
+              <a href="${esc(CORE.flightAudit.reportUrl)}" target="_blank" rel="noopener" style="font-weight:600;">Open Full Flight &amp; Luggage Audit →</a>
+            </div>
+            <div class="callout-body">${esc(CORE.flightAudit.summary)}</div>
+          </div>
+
+          <h3 class="subhead">Verified Luggage Rules &amp; China &lt;24h Transit Conditions</h3>
+          <div class="table-wrap" style="margin-bottom:12px;">
+            <table class="data-table">
+              <thead>
+                <tr><th>Carrier &amp; Route</th><th>Verified Fare</th><th>Checked Bags</th><th>Carry-On</th><th>Booking-Screen Note</th></tr>
+              </thead>
+              <tbody>
+                ${CORE.flightAudit.luggageMatrix.map(row => `
+                  <tr>
+                    <td><strong>${esc(row.carrier)}</strong></td>
+                    <td class="mono" style="font-size:11.5px;white-space:nowrap;">${esc(row.fare)}</td>
+                    <td class="mono" style="font-size:11.5px;">${esc(row.checked)}</td>
+                    <td class="mono" style="font-size:11.5px;">${esc(row.carry)}</td>
+                    <td style="font-size:12px;color:var(--fg-secondary);">${esc(row.note)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+          <div class="callout warn" style="margin-bottom:16px;">
+            <div class="callout-label">CHINA &lt;24H TRANSIT RULES (TURKISH PASSPORT)</div>
+            <ul class="route-list" style="margin-top:4px;">
+              ${CORE.flightAudit.chinaRules.map(rule => `<li>${esc(rule)}</li>`).join("")}
+            </ul>
+          </div>
+        ` : ""}
 
         <div class="nights-panel">
           <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
@@ -903,6 +948,7 @@
         <div>
           <strong>Flights (${esc(b.route.name)})</strong>
           <div style="font-size:12px;color:var(--fg-muted);">${esc(b.route.routing)} (${state.flightTier} tier)</div>
+          ${b.route.luggage ? `<div style="font-size:11.5px;color:var(--fg-secondary);margin-top:2px;">Bags: ${esc(b.route.luggage)}</div>` : ""}
         </div>
         <strong class="num">${fmt(b.flightCost)}</strong>
       </div>
